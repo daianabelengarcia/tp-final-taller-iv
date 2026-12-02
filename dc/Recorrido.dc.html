@@ -11,6 +11,9 @@
 body{margin:0;background:#0a0a07}
 .stage:focus{outline:none}
 .bg{image-rendering:pixelated}
+.led{-webkit-mask-image:radial-gradient(circle,#000 56%,transparent 64%);-webkit-mask-size:3px 3px;mask-image:radial-gradient(circle,#000 56%,transparent 64%);mask-size:3px 3px}
+.hires{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased;image-rendering:auto}
+.px8{background-image:url(assets/img/sprites-px8.png)!important}.px12{background-image:url(assets/img/sprites-px12.png)!important}.px16{background-image:url(assets/img/sprites-px16.png)!important}
 .spr{position:absolute;width:48px;height:80px;background-image:url(assets/img/sprites.png);background-size:288px 1920px;background-repeat:no-repeat;image-rendering:pixelated;transform-origin:50% 100%}
 .shadow{position:absolute;height:8px;border-radius:50%;background:rgba(10,10,6,.34)}
 .restart{all:unset;cursor:pointer;box-sizing:border-box;padding:10px 16px;min-height:44px;display:flex;align-items:center;gap:10px;background:#14150f;box-shadow:3px 0 0 0 #3b3d2c,-3px 0 0 0 #3b3d2c,0 3px 0 0 #3b3d2c,0 -3px 0 0 #3b3d2c;font-family:'Silkscreen',monospace;font-size:12px;color:#e6dfc0}
@@ -60,7 +63,10 @@ body{margin:0;background:#0a0a07}
 .pbtn:focus-visible{box-shadow:0 0 0 2px #3b3d2c,0 0 0 4px #e8b33a !important;outline:none}
 </style>
 </helmet>
-<div class="stage" role="application" tabIndex="0" ref="{{stageRef}}" onKeyDown="{{keyDown}}" onKeyUp="{{keyUp}}" onPointerDown="{{pointerDown}}" onPointerMove="{{pointerMove}}" onPointerUp="{{pointerUp}}" onPointerCancel="{{pointerUp}}" aria-label="Recorrido jugable: flechas o clic para caminar, espacio o clic sostenido para actuar, Escape para cerrar o pausar" style="width: 1280px; height: 720px; position: relative; overflow: hidden; font-family: 'VT323', monospace; color: #e6dfc0; background: #0a0a07; cursor: {{cursor}}; touch-action: none; user-select: none; -webkit-user-select: none">
+<div class="stage" role="application" tabIndex="0" ref="{{stageRef}}" onKeyDown="{{keyDown}}" onKeyUp="{{keyUp}}" onPointerDown="{{pointerDown}}" onPointerMove="{{pointerMove}}" onPointerUp="{{pointerUp}}" onPointerCancel="{{pointerUp}}" aria-label="Recorrido jugable: flechas o clic para caminar, quedate quieto para mirar, M abre la mochila y B la billetera, Escape para cerrar o pausar" style="width: 1280px; height: 720px; position: relative; overflow: hidden; font-family: 'VT323', monospace; color: #e6dfc0; background: #0a0a07; cursor: {{cursor}}; touch-action: none; user-select: none; -webkit-user-select: none">
+
+<!-- Filtros de pixelado: lo que no mirás se ve en baja resolución -->
+<svg aria-hidden="true" width="0" height="0" style="position: absolute"><defs><filter id="px2" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feFlood x="1" y="1" width="1" height="1"></feFlood><feComposite width="2" height="2"></feComposite><feTile result="a"></feTile><feComposite in="SourceGraphic" in2="a" operator="in"></feComposite><feMorphology operator="dilate" radius="1.0"></feMorphology></filter><filter id="px3" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feFlood x="1" y="1" width="1" height="1"></feFlood><feComposite width="3" height="3"></feComposite><feTile result="a"></feTile><feComposite in="SourceGraphic" in2="a" operator="in"></feComposite><feMorphology operator="dilate" radius="1.5"></feMorphology></filter><filter id="px4" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feFlood x="2" y="2" width="1" height="1"></feFlood><feComposite width="4" height="4"></feComposite><feTile result="a"></feTile><feComposite in="SourceGraphic" in2="a" operator="in"></feComposite><feMorphology operator="dilate" radius="2.0"></feMorphology></filter><filter id="px6" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feFlood x="3" y="3" width="1" height="1"></feFlood><feComposite width="6" height="6"></feComposite><feTile result="a"></feTile><feComposite in="SourceGraphic" in2="a" operator="in"></feComposite><feMorphology operator="dilate" radius="3.0"></feMorphology></filter><filter id="px8" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feFlood x="4" y="4" width="1" height="1"></feFlood><feComposite width="8" height="8"></feComposite><feTile result="a"></feTile><feComposite in="SourceGraphic" in2="a" operator="in"></feComposite><feMorphology operator="dilate" radius="4.0"></feMorphology></filter><filter id="wpx12" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feFlood x="6" y="6" width="1" height="1"></feFlood><feComposite width="12" height="12"></feComposite><feTile result="a"></feTile><feComposite in="SourceGraphic" in2="a" operator="in"></feComposite><feMorphology operator="dilate" radius="6.0"></feMorphology></filter><filter id="wpx6" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feFlood x="3" y="3" width="1" height="1"></feFlood><feComposite width="6" height="6"></feComposite><feTile result="a"></feTile><feComposite in="SourceGraphic" in2="a" operator="in"></feComposite><feMorphology operator="dilate" radius="3.0"></feMorphology></filter></defs></svg>
 
 <!-- El mundo: un solo recorrido de la A a la H. La cámara sigue al personaje -->
 <div style="position: absolute; left: 0; top: 0; width: 8960px; height: 720px; transform-origin: 0 0; transform: translate({{wx}}, {{wy}}) scale({{zoom}}); filter: {{worldFilter}}">
@@ -69,7 +75,7 @@ body{margin:0;background:#0a0a07}
 </sc-for>
 <sc-if value="{{showTrain}}" hint-placeholder-val="{{ false }}"><img class="layer" src="assets/img/tren-a.png" alt="Tren de la línea A que se va" style="left: {{trainX}}"></sc-if>
 <!-- Reloj de la estación (hall): misma hora que el celular -->
-<div role="img" aria-label="Reloj de la estación: {{phoneTime}}" style="position: absolute; left: 5884px; top: 94px; width: 80px; height: 40px; background: #111210; display: flex; align-items: center; justify-content: center; font-family: 'VT323', monospace; font-size: 34px; line-height: 1; color: #e05a4a; text-shadow: 0 0 6px rgba(224,90,74,.7)">{{phoneTime}}</div>
+<div role="img" aria-label="Reloj de la estación: {{phoneTime}}" style="position: absolute; left: 5884px; top: 94px; width: 80px; height: 40px; background: #111210; display: flex; align-items: center; justify-content: center; font-family: 'VT323', monospace; font-size: 38px; line-height: 1; color: #e05a4a; text-shadow: 0 0 6px rgba(224,90,74,.7)"><span class="led">{{phoneTime}}</span></div>
 <sc-if value="{{showTrainH}}" hint-placeholder-val="{{ false }}"><img class="layer" src="assets/img/tren-h.png" alt="Tren de la línea H en el andén" style="left: {{trainHX}}"></sc-if>
 
 
@@ -118,11 +124,15 @@ body{margin:0;background:#0a0a07}
 </sc-if>
 <!-- Café que le dejaste a quien duerme -->
 <sc-if value="{{showBlanket}}" hint-placeholder-val="{{ false }}">
-<svg aria-hidden="true" style="position: absolute; left: 1398px; top: 314px; z-index: 347" width="80" height="28" viewBox="0 0 20 7" shape-rendering="crispEdges"><rect x="1" y="0" width="18" height="1" fill="#14130f"></rect><rect x="0" y="1" width="20" height="5" fill="#14130f"></rect><rect x="1" y="1" width="18" height="4" fill="#8a3a4a"></rect><rect x="1" y="2" width="18" height="1" fill="#a85060"></rect><rect x="4" y="1" width="1" height="4" fill="#6c2a38"></rect><rect x="10" y="1" width="1" height="4" fill="#6c2a38"></rect><rect x="15" y="1" width="1" height="4" fill="#6c2a38"></rect></svg>
+<svg aria-hidden="true" style="position: absolute; left: 1402px; top: 316px; z-index: 347" width="72" height="26" viewBox="0 0 18 6" shape-rendering="crispEdges"><rect x="0" y="1" width="18" height="5" fill="#14130f"></rect><rect x="1" y="1" width="16" height="4" fill="#3a5a8a"></rect><rect x="1" y="1" width="16" height="1" fill="#4a6a9a"></rect><rect x="8" y="1" width="1" height="4" fill="#24324a"></rect><rect x="4" y="3" width="1" height="1" fill="#8ec8f0"></rect><rect x="12" y="3" width="1" height="1" fill="#8ec8f0"></rect><rect x="0" y="0" width="4" height="2" fill="#2f4c78"></rect></svg>
 </sc-if>
 <sc-if value="{{showCup}}" hint-placeholder-val="{{ false }}">
-<svg aria-hidden="true" style="position: absolute; left: 1556px; top: 330px; z-index: 341" width="16" height="20" viewBox="0 0 4 5" shape-rendering="crispEdges"><rect x="0" y="0" width="4" height="1" fill="#f4f0dc"></rect><rect x="0" y="1" width="4" height="4" fill="#c9a26a"></rect><rect x="0" y="2" width="4" height="1" fill="#7a5a3a"></rect></svg>
+<svg aria-hidden="true" style="position: absolute; left: 1486px; top: 334px; z-index: 353" width="16" height="20" viewBox="0 0 4 5" shape-rendering="crispEdges"><rect x="0" y="0" width="4" height="1" fill="#f4f0dc"></rect><rect x="0" y="1" width="4" height="4" fill="#c9a26a"></rect><rect x="0" y="2" width="4" height="1" fill="#7a5a3a"></rect></svg>
 </sc-if>
+
+<!-- Lo que se cayó al piso o quedó arriba del tacho -->
+<sc-if value="{{trashDrop}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: {{tdL}}; top: 352px; z-index: 353; transform: rotate(80deg)"><sc-if value="{{tdFood}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="4" fill="#e0a24a"></rect><rect x="8" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="1" fill="#f0c070"></rect><rect x="3" y="8" width="6" height="1" fill="#a86a2a"></rect><rect x="5" y="5" width="1" height="2" fill="#a86a2a"></rect></svg></sc-if><sc-if value="{{tdWater}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="2" fill="#3bb3e6"></rect><rect x="4" y="2" width="4" height="1" fill="#8ec8f0"></rect><rect x="3" y="3" width="6" height="8" fill="#8ec8f0"></rect><rect x="4" y="5" width="4" height="4" fill="#3b8fd0"></rect><rect x="3" y="11" width="6" height="1" fill="#5a7aa0"></rect></svg></sc-if><sc-if value="{{tdCoins}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="5" width="6" height="6" fill="#b88a20"></rect><rect x="2" y="6" width="4" height="4" fill="#e8b33a"></rect><rect x="5" y="2" width="6" height="6" fill="#b88a20"></rect><rect x="6" y="3" width="4" height="4" fill="#e8b33a"></rect><rect x="7" y="4" width="2" height="2" fill="#b88a20"></rect></svg></sc-if></div></sc-if>
+<sc-if value="{{onBin}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 2690px; top: 308px; z-index: 362"><sc-if value="{{tdFood}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="4" fill="#e0a24a"></rect><rect x="8" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="1" fill="#f0c070"></rect><rect x="3" y="8" width="6" height="1" fill="#a86a2a"></rect><rect x="5" y="5" width="1" height="2" fill="#a86a2a"></rect></svg></sc-if><sc-if value="{{tdWater}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="2" fill="#3bb3e6"></rect><rect x="4" y="2" width="4" height="1" fill="#8ec8f0"></rect><rect x="3" y="3" width="6" height="8" fill="#8ec8f0"></rect><rect x="4" y="5" width="4" height="4" fill="#3b8fd0"></rect><rect x="3" y="11" width="6" height="1" fill="#5a7aa0"></rect></svg></sc-if><sc-if value="{{tdCoins}}" hint-placeholder-val="{{ false }}"><svg width="22" height="22" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="5" width="6" height="6" fill="#b88a20"></rect><rect x="2" y="6" width="4" height="4" fill="#e8b33a"></rect><rect x="5" y="2" width="6" height="6" fill="#b88a20"></rect><rect x="6" y="3" width="4" height="4" fill="#e8b33a"></rect><rect x="7" y="4" width="2" height="2" fill="#b88a20"></rect></svg></sc-if></div></sc-if>
 
 <!-- Pulso de "alguien te necesita" -->
 <sc-if value="{{showPulse}}" hint-placeholder-val="{{ false }}">
@@ -133,7 +143,7 @@ body{margin:0;background:#0a0a07}
 <!-- Gente -->
 <sc-for list="{{actors}}" as="p" hint-placeholder-count="10">
 <div class="shadow" style="left: {{p.sl}}; top: {{p.st}}; width: {{p.sw}}; z-index: {{p.z}}"></div>
-<div class="spr" role="img" aria-label="{{p.label}}" style="left: {{p.l}}; top: {{p.t}}; z-index: {{p.z}}; background-position: {{p.bp}}; transform: {{p.tr}}; filter: {{p.filter}}"></div>
+<div class="spr {{p.cls}}" role="img" aria-label="{{p.label}}" style="left: {{p.l}}; top: {{p.t}}; z-index: {{p.z}}; background-position: {{p.bp}}; transform: {{p.tr}}; filter: {{p.filter}}"></div>
 </sc-for>
 
 <!-- Destino del clic -->
@@ -159,7 +169,7 @@ body{margin:0;background:#0a0a07}
 <sc-if value="{{tg.note}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="1" width="6" height="2" fill="#c9d97a"></rect><rect x="4" y="3" width="1" height="5" fill="#c9d97a"></rect><rect x="9" y="3" width="1" height="4" fill="#c9d97a"></rect><rect x="2" y="7" width="3" height="3" fill="#c9d97a"></rect><rect x="7" y="6" width="3" height="3" fill="#c9d97a"></rect></svg></sc-if>
 <sc-if value="{{tg.coin}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="2" width="8" height="8" fill="#e8b33a"></rect><rect x="5" y="4" width="2" height="4" fill="#b88a20"></rect></svg></sc-if>
 <sc-if value="{{tg.rec}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="2" width="8" height="6" fill="#bdb795"></rect><rect x="3" y="3" width="4" height="4" fill="#e05a4a"></rect></svg></sc-if>
-<sc-if value="{{tg.tear}}" hint-placeholder-val="{{ false }}"><svg width="10" height="14" viewBox="0 0 5 7" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="0" width="1" height="2" fill="#8ec8f0"></rect><rect x="1" y="2" width="3" height="3" fill="#8ec8f0"></rect><rect x="2" y="5" width="1" height="1" fill="#8ec8f0"></rect></svg></sc-if>
+<sc-if value="{{tg.candy}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="4" width="4" height="4" fill="#e05a4a"></rect><rect x="5" y="5" width="2" height="2" fill="#f4f0dc"></rect><rect x="2" y="4" width="2" height="1" fill="#f2c200"></rect><rect x="1" y="3" width="1" height="3" fill="#f2c200"></rect><rect x="8" y="7" width="2" height="1" fill="#f2c200"></rect><rect x="10" y="6" width="1" height="3" fill="#f2c200"></rect></svg></sc-if><sc-if value="{{tg.hungry}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="5" width="2" height="3" fill="#7a6a4a"></rect><rect x="4" y="4" width="4" height="4" fill="#8a7a5a"></rect><rect x="8" y="5" width="2" height="3" fill="#7a6a4a"></rect><rect x="1" y="1" width="10" height="1" fill="#e05a4a"></rect><rect x="1" y="1" width="1" height="10" fill="#00000000"></rect></svg></sc-if><sc-if value="{{tg.clap}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="4" width="3" height="5" fill="#e6dfc0"></rect><rect x="7" y="4" width="3" height="5" fill="#e6dfc0"></rect><rect x="5" y="2" width="1" height="2" fill="#e8b33a"></rect><rect x="6" y="2" width="1" height="2" fill="#e8b33a"></rect><rect x="1" y="2" width="1" height="1" fill="#e8b33a"></rect><rect x="10" y="2" width="1" height="1" fill="#e8b33a"></rect></svg></sc-if><sc-if value="{{tg.cold}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="12" fill="#8ec8f0"></rect><rect x="0" y="5" width="12" height="2" fill="#8ec8f0"></rect><rect x="2" y="2" width="2" height="2" fill="#8ec8f0"></rect><rect x="8" y="2" width="2" height="2" fill="#8ec8f0"></rect><rect x="2" y="8" width="2" height="2" fill="#8ec8f0"></rect><rect x="8" y="8" width="2" height="2" fill="#8ec8f0"></rect></svg></sc-if><sc-if value="{{tg.tear}}" hint-placeholder-val="{{ false }}"><svg width="10" height="14" viewBox="0 0 5 7" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="0" width="1" height="2" fill="#8ec8f0"></rect><rect x="1" y="2" width="3" height="3" fill="#8ec8f0"></rect><rect x="2" y="5" width="1" height="1" fill="#8ec8f0"></rect></svg></sc-if>
 </div>
 </sc-for>
 
@@ -172,14 +182,39 @@ body{margin:0;background:#0a0a07}
 <div style="position: absolute; left: {{q.l}}; top: {{q.t}}; width: {{q.s}}; height: {{q.s}}; background: {{q.c}}; opacity: {{q.o}}; z-index: 940; pointer-events: none"></div>
 </sc-for>
 
-<!-- Ritmo: anillo que se cierra sobre el personaje -->
-<sc-if value="{{rhythmOn}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; left: {{rtL}}; top: {{rtT}}; width: 44px; height: 44px; border-radius: 50%; border: 3px solid #e6dfc0; box-sizing: border-box; pointer-events: none; z-index: 950"></div>
-<div style="position: absolute; left: {{rrL}}; top: {{rrT}}; width: {{rrS}}; height: {{rrS}}; border-radius: 50%; border: 3px solid #c9d97a; box-sizing: border-box; pointer-events: none; z-index: 950"></div>
-<div style="position: absolute; left: {{rdL}}; top: {{rdT}}; display: flex; gap: 5px; pointer-events: none; z-index: 950">
-<sc-for list="{{rhythmDots}}" as="d" hint-placeholder-count="4"><div style="width: 8px; height: 8px; background: {{d.bg}}; box-shadow: 0 0 0 2px #070705"></div></sc-for>
+<!-- Lo que tenés en la mano: aros tenues donde sirve, y uno fuerte cuando estás encima -->
+<sc-for list="{{bagHints}}" as="hn" hint-placeholder-count="0"><div style="position: absolute; left: {{hn.l}}; top: {{hn.t}}; width: {{hn.s}}; height: {{hn.s}}; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(232,179,58,.45); pointer-events: none; z-index: 959"></div></sc-for>
+<sc-if value="{{bTon}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: {{bTL}}; top: {{bTT}}; width: {{bTS}}; height: {{bTS}}; border-radius: 50%; box-shadow: inset 0 0 0 3px #e8b33a, 0 0 14px rgba(232,179,58,.6); pointer-events: none; z-index: 960; overflow: hidden"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{bAcc}}; background: rgba(232,179,58,.45)"></div></div></sc-if>
+<sc-if value="{{bagHeld}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: {{bhL}}; top: {{bhT}}; z-index: 962; pointer-events: none; filter: drop-shadow(2px 2px 0 #070705)"><sc-if value="{{hManta}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="1" width="6" height="2" fill="#24324a"></rect><rect x="2" y="2" width="8" height="8" fill="#3a5a8a"></rect><rect x="0" y="3" width="2" height="7" fill="#3a5a8a"></rect><rect x="10" y="3" width="2" height="7" fill="#2f4c78"></rect><rect x="5" y="2" width="2" height="8" fill="#24324a"></rect><rect x="3" y="5" width="1" height="2" fill="#8ec8f0"></rect><rect x="8" y="5" width="1" height="2" fill="#8ec8f0"></rect><rect x="2" y="10" width="8" height="1" fill="#24324a"></rect></svg></sc-if><sc-if value="{{hCafe}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="0" width="1" height="2" fill="#bdb795"></rect><rect x="6" y="1" width="1" height="2" fill="#bdb795"></rect><rect x="2" y="3" width="7" height="1" fill="#f4f0dc"></rect><rect x="2" y="4" width="7" height="6" fill="#c9a26a"></rect><rect x="2" y="6" width="7" height="1" fill="#7a5a3a"></rect><rect x="9" y="5" width="2" height="1" fill="#c9a26a"></rect><rect x="10" y="6" width="1" height="2" fill="#c9a26a"></rect><rect x="9" y="8" width="2" height="1" fill="#c9a26a"></rect></svg></sc-if><sc-if value="{{hFood}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="4" fill="#e0a24a"></rect><rect x="8" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="1" fill="#f0c070"></rect><rect x="3" y="8" width="6" height="1" fill="#a86a2a"></rect><rect x="5" y="5" width="1" height="2" fill="#a86a2a"></rect></svg></sc-if><sc-if value="{{hWater}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="2" fill="#3bb3e6"></rect><rect x="4" y="2" width="4" height="1" fill="#8ec8f0"></rect><rect x="3" y="3" width="6" height="8" fill="#8ec8f0"></rect><rect x="4" y="5" width="4" height="4" fill="#3b8fd0"></rect><rect x="3" y="11" width="6" height="1" fill="#5a7aa0"></rect></svg></sc-if><sc-if value="{{hCandy}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="4" width="4" height="4" fill="#e05a4a"></rect><rect x="5" y="5" width="2" height="2" fill="#f4f0dc"></rect><rect x="2" y="4" width="2" height="1" fill="#f2c200"></rect><rect x="1" y="3" width="1" height="3" fill="#f2c200"></rect><rect x="8" y="7" width="2" height="1" fill="#f2c200"></rect><rect x="10" y="6" width="1" height="3" fill="#f2c200"></rect></svg></sc-if><sc-if value="{{hDni}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#d8d0b0"></rect><rect x="2" y="4" width="3" height="4" fill="#7d7a62"></rect><rect x="6" y="5" width="4" height="1" fill="#7d7a62"></rect><rect x="6" y="7" width="3" height="1" fill="#7d7a62"></rect></svg></sc-if><sc-if value="{{hSube}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#2f7d6d"></rect><rect x="1" y="3" width="10" height="1" fill="#24645a"></rect><rect x="1" y="7" width="10" height="1" fill="#e8b33a"></rect><rect x="2" y="4" width="2" height="2" fill="#d8c27a"></rect></svg></sc-if><sc-if value="{{hCoins}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="5" width="6" height="6" fill="#b88a20"></rect><rect x="2" y="6" width="4" height="4" fill="#e8b33a"></rect><rect x="5" y="2" width="6" height="6" fill="#b88a20"></rect><rect x="6" y="3" width="4" height="4" fill="#e8b33a"></rect><rect x="7" y="4" width="2" height="2" fill="#b88a20"></rect></svg></sc-if><sc-if value="{{hBill}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="3" width="12" height="6" fill="#3a6a4a"></rect><rect x="1" y="4" width="10" height="4" fill="#7fb48a"></rect><rect x="5" y="5" width="2" height="2" fill="#3a6a4a"></rect><rect x="2" y="5" width="1" height="2" fill="#3a6a4a"></rect><rect x="9" y="5" width="1" height="2" fill="#3a6a4a"></rect></svg></sc-if></div></sc-if>
+<!-- El cuadro de quien filma, marcado en el piso: si te parás adentro, te ve a vos y baja el celular -->
+<sc-if value="{{frameOn}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: {{frL}}; top: {{frT}}; width: {{frW}}; height: {{frH}}; clip-path: {{frPoly}}; background: rgba(142,200,240,{{frOp}}); box-shadow: inset 0 0 0 2px rgba(142,200,240,.5); pointer-events: none; z-index: 300"></div></sc-if>
+<!-- La pantalla del celular: lo único en alta definición -->
+<sc-if value="{{phoneOn}}" hint-placeholder-val="{{ false }}"><div class="hires" role="img" aria-label="Celular grabando la pelea" style="position: absolute; left: {{phL}}; top: {{phT}}; width: 52px; height: 36px; border-radius: 7px; background: #0c0d10; box-shadow: 0 0 0 2px #2b2e36, 0 6px 14px rgba(0,0,0,.45); overflow: hidden; z-index: 961; pointer-events: none">
+<sc-if value="{{phFight}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; inset: 0; background: radial-gradient(circle at 38% 60%, #c86a5a 0 7px, transparent 8px), radial-gradient(circle at 62% 58%, #5a7ab8 0 7px, transparent 8px), linear-gradient(#3a3f4a, #23262d); filter: blur(.6px)"></div></sc-if>
+<sc-if value="{{phMe}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: linear-gradient(#4a5468, #2a2f3a)"></div><div class="spr" style="left: 2px; top: -6px; background-position: {{pbp}}; transform: scale(.9)"></div></sc-if>
+<div style="position: absolute; left: 4px; top: 3px; display: flex; align-items: center; gap: 3px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 7px; font-weight: 600; color: #fff; letter-spacing: .2px"><span class="blink" style="width: 5px; height: 5px; border-radius: 50%; background: #ff3b30"></span>REC</div>
+</div></sc-if>
+<!-- Escalera junto al ascensor roto -->
+<sc-if value="{{stairsDrawn}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 6236px; top: 278px; width: 164px; height: 92px; z-index: 290; pointer-events: none">
+<div style="position: absolute; left: 0; top: 74px; width: 164px; height: 18px; background: #6a6c5c; box-shadow: inset 0 3px 0 #8a8c7a"></div>
+<div style="position: absolute; left: 32px; top: 56px; width: 132px; height: 18px; background: #74766a; box-shadow: inset 0 3px 0 #94968a"></div>
+<div style="position: absolute; left: 64px; top: 38px; width: 100px; height: 18px; background: #7e8074; box-shadow: inset 0 3px 0 #9ea094"></div>
+<div style="position: absolute; left: 96px; top: 20px; width: 68px; height: 18px; background: #888a7e; box-shadow: inset 0 3px 0 #a8aa9e"></div>
+<div style="position: absolute; left: 128px; top: 2px; width: 36px; height: 18px; background: #929488; box-shadow: inset 0 3px 0 #b2b4a8"></div>
+<div style="position: absolute; left: 4px; top: 20px; width: 170px; height: 4px; background: #e8b33a; transform: rotate(-29deg); transform-origin: 0 0; top: 62px"></div>
+</div></sc-if>
+<!-- Subir entre varios: ella cuenta con la mano, y tu mano va a la par de las demás -->
+<sc-if value="{{stairsOn}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: {{stCL}}; top: {{stCT}}; display: flex; gap: 5px; z-index: 963; pointer-events: none"><sc-for list="{{stCount}}" as="cn" hint-placeholder-count="3"><div style="width: 10px; height: 10px; background: {{cn.bg}}; box-shadow: 0 0 0 2px #070705"></div></sc-for></div>
+<div role="img" aria-label="Medidor: llevá tu mano a la altura de las demás" style="position: absolute; left: {{stL}}; top: 222px; width: 22px; height: 156px; background: rgba(14,15,10,.88); box-shadow: 0 0 0 3px #bdb795, 0 0 0 5px #070705; z-index: 963; pointer-events: none"><div style="position: absolute; left: 0; right: 0; top: 37px; height: 2px; background: #55574a"></div><div style="position: absolute; left: 0; right: 0; top: 76px; height: 2px; background: #55574a"></div><div style="position: absolute; left: 0; right: 0; top: 115px; height: 2px; background: #55574a"></div>
+<div style="position: absolute; left: -8px; top: {{stTeam}}; margin-top: -224px; width: 38px; height: 6px; background: #e8b33a; box-shadow: 0 0 8px #e8b33a"></div>
+<div style="position: absolute; left: -40px; top: {{stTeam}}; margin-top: -240px; display: flex"><svg width="18" height="18" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="5" width="3" height="5" fill="#e6dfc0"></rect><rect x="5" y="3" width="1" height="6" fill="#e6dfc0"></rect><rect x="6" y="2" width="1" height="7" fill="#e6dfc0"></rect><rect x="7" y="3" width="1" height="6" fill="#e6dfc0"></rect><rect x="8" y="4" width="1" height="5" fill="#e6dfc0"></rect><rect x="3" y="10" width="5" height="1" fill="#e6dfc0"></rect></svg></div>
+<div style="position: absolute; left: -2px; top: {{stYou}}; margin-top: -226px; width: 26px; height: 10px; background: {{stOk}}; box-shadow: 0 0 8px {{stOk}}"></div>
+<div style="position: absolute; left: 28px; top: {{stYou}}; margin-top: -244px"><svg width="22" height="22" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="5" width="3" height="5" fill="#e6dfc0"></rect><rect x="5" y="3" width="1" height="6" fill="#e6dfc0"></rect><rect x="6" y="2" width="1" height="7" fill="#e6dfc0"></rect><rect x="7" y="3" width="1" height="6" fill="#e6dfc0"></rect><rect x="8" y="4" width="1" height="5" fill="#e6dfc0"></rect><rect x="3" y="10" width="5" height="1" fill="#e6dfc0"></rect></svg></div>
 </div>
 </sc-if>
+<!-- Quedarte a escuchar: las notas se juntan arriba del artista -->
+<sc-if value="{{listenOn}}" hint-placeholder-val="{{ false }}"><div class="float" aria-hidden="true" style="position: absolute; left: {{lnL}}; top: {{lnT}}; z-index: 950; pointer-events: none; display: flex; gap: 6px"><svg width="18" height="18" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="1" width="6" height="2" fill="#c9d97a"></rect><rect x="4" y="3" width="1" height="5" fill="#c9d97a"></rect><rect x="9" y="3" width="1" height="4" fill="#c9d97a"></rect><rect x="2" y="7" width="3" height="3" fill="#c9d97a"></rect><rect x="7" y="6" width="3" height="3" fill="#c9d97a"></rect></svg><svg width="18" height="18" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="1" width="6" height="2" fill="#c9d97a"></rect><rect x="4" y="3" width="1" height="5" fill="#c9d97a"></rect><rect x="9" y="3" width="1" height="4" fill="#c9d97a"></rect><rect x="2" y="7" width="3" height="3" fill="#c9d97a"></rect><rect x="7" y="6" width="3" height="3" fill="#c9d97a"></rect></svg><svg width="18" height="18" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="1" width="6" height="2" fill="#c9d97a"></rect><rect x="4" y="3" width="1" height="5" fill="#c9d97a"></rect><rect x="9" y="3" width="1" height="4" fill="#c9d97a"></rect><rect x="2" y="7" width="3" height="3" fill="#c9d97a"></rect><rect x="7" y="6" width="3" height="3" fill="#c9d97a"></rect></svg></div></sc-if>
 
 <!-- Esquivar: dos flechas que titilan a los costados -->
 <sc-if value="{{altOn}}" hint-placeholder-val="{{ false }}">
@@ -195,6 +230,11 @@ body{margin:0;background:#0a0a07}
 <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{holdPct}}; background: rgba(232,179,58,.55)"></div>
 <span style="position: absolute; left: 66px; top: 2px; white-space: nowrap; font-size: 24px; line-height: 1; color: #e05a4a; text-shadow: 2px 2px 0 #070705">{{costGhost}}</span>
 <sc-if value="{{teachOn}}" hint-placeholder-val="{{ false }}"><div class="blink" style="position: absolute; left: 66px; top: 30px; display: flex; align-items: flex-end; gap: 8px"><div style="width: 56px; height: 20px; background: #e6dfc0; box-shadow: 0 0 0 2px #070705; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; box-sizing: border-box"><div style="width: 34px; height: 3px; background: #10110c"></div></div><svg aria-hidden="true" width="18" height="24" viewBox="0 0 8 11" shape-rendering="crispEdges"><rect x="0" y="0" width="8" height="11" fill="#070705"></rect><rect x="1" y="1" width="6" height="9" fill="#e6dfc0"></rect><rect x="1" y="1" width="3" height="4" fill="#e8b33a"></rect><rect x="4" y="1" width="1" height="4" fill="#070705"></rect></svg></div></sc-if>
+<sc-if value="{{boxHintM}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; right: -16px; top: -16px"><svg width="24" height="24" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="1" width="6" height="2" fill="#5a3a22"></rect><rect x="2" y="3" width="8" height="8" fill="#8a5a32"></rect><rect x="2" y="3" width="8" height="1" fill="#a06a3a"></rect><rect x="4" y="6" width="4" height="3" fill="#6a4428"></rect><rect x="5" y="7" width="2" height="1" fill="#e8b33a"></rect><rect x="2" y="11" width="8" height="1" fill="#3a2414"></rect></svg></div></sc-if><sc-if value="{{boxHintB}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; right: -16px; top: -16px"><svg width="24" height="24" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#2a2a22"></rect><rect x="1" y="3" width="10" height="2" fill="#3a3a2e"></rect><rect x="8" y="5" width="3" height="3" fill="#5a5a48"></rect><rect x="9" y="6" width="1" height="1" fill="#e8b33a"></rect><rect x="2" y="8" width="5" height="1" fill="#4a4a3c"></rect></svg></div></sc-if>
+<sc-if value="{{iLook}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{lookPct}}; background: rgba(142,200,240,.35)"></div><svg width="36" height="36" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges" style="position: relative"><rect x="1" y="5" width="10" height="2" fill="#e6dfc0"></rect><rect x="2" y="4" width="8" height="1" fill="#e6dfc0"></rect><rect x="2" y="7" width="8" height="1" fill="#e6dfc0"></rect><rect x="3" y="3" width="6" height="1" fill="#e6dfc0"></rect><rect x="3" y="8" width="6" height="1" fill="#e6dfc0"></rect><rect x="4" y="4" width="4" height="4" fill="#14150f"></rect><rect x="5" y="5" width="2" height="2" fill="#e8b33a"></rect></svg></sc-if>
+<sc-if value="{{iPortrait}}" hint-placeholder-val="{{ false }}"><div style="position: relative; width: 44px; height: 40px; background: #d8d0b0; box-shadow: inset 0 0 0 2px #7d7a62; overflow: hidden"><div class="spr" style="left: -2px; top: 0; background-position: {{portBp}}"></div></div></sc-if>
+<sc-if value="{{iCall}}" hint-placeholder-val="{{ false }}"><svg width="36" height="36" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges" style="position: relative"><rect x="1" y="3" width="3" height="3" fill="#d9a77a"></rect><rect x="1" y="6" width="3" height="4" fill="#7a9a6a"></rect><rect x="6" y="3" width="3" height="3" fill="#d9a77a"></rect><rect x="6" y="6" width="3" height="4" fill="#5a6aa0"></rect><rect x="10" y="4" width="1" height="3" fill="#e8b33a"></rect><rect x="9" y="5" width="3" height="1" fill="#e8b33a"></rect></svg></sc-if>
+<sc-if value="{{iLiftUp}}" hint-placeholder-val="{{ false }}"><svg width="36" height="36" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges" style="position: relative"><rect x="5" y="1" width="2" height="1" fill="#e8b33a"></rect><rect x="4" y="2" width="4" height="1" fill="#e8b33a"></rect><rect x="3" y="3" width="6" height="1" fill="#e8b33a"></rect><rect x="5" y="4" width="2" height="3" fill="#e8b33a"></rect><rect x="1" y="8" width="2" height="3" fill="#e6dfc0"></rect><rect x="5" y="8" width="2" height="3" fill="#e6dfc0"></rect><rect x="9" y="8" width="2" height="3" fill="#e6dfc0"></rect><rect x="0" y="11" width="12" height="1" fill="#bdb795"></rect></svg></sc-if>
 <sc-if value="{{iGrab}}" hint-placeholder-val="{{ false }}"><svg width="36" height="36" style="position: relative" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="1" width="7" height="4" fill="#e6dfc0"></rect><rect x="2" y="3" width="1" height="2" fill="#e6dfc0"></rect><rect x="3" y="5" width="1" height="2" fill="#e6dfc0"></rect><rect x="5" y="5" width="1" height="3" fill="#e6dfc0"></rect><rect x="7" y="5" width="1" height="3" fill="#e6dfc0"></rect><rect x="9" y="5" width="1" height="2" fill="#e6dfc0"></rect><rect x="3" y="9" width="7" height="2" fill="#d8d0b0"></rect></svg></sc-if>
 <sc-if value="{{iDni}}" hint-placeholder-val="{{ false }}"><svg width="36" height="36" style="position: relative" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#d8d0b0"></rect><rect x="2" y="4" width="3" height="4" fill="#7d7a62"></rect><rect x="6" y="5" width="4" height="1" fill="#7d7a62"></rect><rect x="6" y="7" width="3" height="1" fill="#7d7a62"></rect></svg></sc-if>
 <sc-if value="{{iEye}}" hint-placeholder-val="{{ false }}"><svg width="36" height="36" style="position: relative" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="0" width="1" height="2" fill="#bdb795"></rect><rect x="6" y="1" width="1" height="2" fill="#bdb795"></rect><rect x="2" y="3" width="7" height="1" fill="#f4f0dc"></rect><rect x="2" y="4" width="7" height="6" fill="#c9a26a"></rect><rect x="2" y="6" width="7" height="1" fill="#7a5a3a"></rect><rect x="9" y="5" width="2" height="1" fill="#c9a26a"></rect><rect x="10" y="6" width="1" height="2" fill="#c9a26a"></rect><rect x="9" y="8" width="2" height="1" fill="#c9a26a"></rect><rect x="1" y="10" width="9" height="1" fill="#8a3a4a"></rect></svg></sc-if>
@@ -208,16 +248,11 @@ body{margin:0;background:#0a0a07}
 <sc-if value="{{iHand}}" hint-placeholder-val="{{ false }}"><svg width="36" height="36" style="position: relative" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="5" width="3" height="5" fill="#e6dfc0"></rect><rect x="5" y="3" width="1" height="6" fill="#e6dfc0"></rect><rect x="6" y="2" width="1" height="7" fill="#e6dfc0"></rect><rect x="7" y="3" width="1" height="6" fill="#e6dfc0"></rect><rect x="8" y="4" width="1" height="5" fill="#e6dfc0"></rect><rect x="3" y="10" width="5" height="1" fill="#e6dfc0"></rect><rect x="9" y="6" width="2" height="2" fill="#e8b33a"></rect></svg></sc-if>
 </div>
 <div style="width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 9px solid {{bRing}}; margin-top: 3px"></div>
-<sc-if value="{{hintHold}}" hint-placeholder-val="{{ false }}"><div style="margin-top: 6px; width: 40px; height: 8px; background: #2c2d21; box-shadow: 0 0 0 2px #070705; position: relative"><div class="blink" style="position: absolute; left: 0; top: 0; bottom: 0; width: 26px; background: #e8b33a"></div></div></sc-if>
+<sc-if value="{{lookTeach}}" hint-placeholder-val="{{ false }}"><div class="blink" style="margin-top: 6px; display: flex; gap: 6px; align-items: center"><div style="width: 6px; height: 14px; background: #e6dfc0"></div><div style="width: 6px; height: 14px; background: #e6dfc0"></div></div></sc-if>
 </div>
 </div>
 </sc-if>
 
-<!-- Moneda que se arrastra hasta la mano del vendedor -->
-<sc-if value="{{coinOn}}" hint-placeholder-val="{{ false }}">
-<div class="blink" style="position: absolute; left: {{chL}}; top: 591px; width: 40px; height: 40px; box-shadow: inset 0 0 0 3px #e8b33a; pointer-events: none; z-index: 960"></div>
-<svg aria-hidden="true" style="position: absolute; left: {{coinL}}; top: {{coinT}}; z-index: 961" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="4" y="1" width="4" height="1" fill="#e8b33a"></rect><rect x="2" y="2" width="8" height="1" fill="#e8b33a"></rect><rect x="1" y="3" width="10" height="6" fill="#e8b33a"></rect><rect x="2" y="9" width="8" height="1" fill="#e8b33a"></rect><rect x="4" y="10" width="4" height="1" fill="#e8b33a"></rect><rect x="5" y="4" width="2" height="4" fill="#b88a20"></rect></svg>
-</sc-if>
 </div>
 
 <!-- Viñeta y destellos -->
@@ -268,7 +303,7 @@ body{margin:0;background:#0a0a07}
 <!-- Cartel del andén de la H: cuánto falta para que salga -->
 <div role="img" aria-label="Cartel del andén: {{boardTxt}}" style="position: absolute; right: 24px; top: 24px; z-index: 1000; width: 230px; height: 46px; background: #0b0c09; box-shadow: 0 0 0 3px #3b3d2c, 0 0 0 5px #070705; display: flex; align-items: center; gap: 12px; padding: 0 12px; box-sizing: border-box">
 <div style="width: 26px; height: 26px; border-radius: 50%; background: #f2c200; display: flex; align-items: center; justify-content: center; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 13px; color: #10110c">H</div>
-<span class="{{boardCls}}" style="font-family: 'VT323', monospace; font-size: 34px; line-height: 1; color: {{boardC}}; letter-spacing: 1px">{{boardTxt}}</span>
+<span class="{{boardCls}} led" style="font-family: 'VT323', monospace; font-size: 38px; line-height: 1; color: {{boardC}}; letter-spacing: 1px">{{boardTxt}}</span>
 </div>
 </sc-if>
 
@@ -276,7 +311,7 @@ body{margin:0;background:#0a0a07}
 <button class="pbtn" aria-label="{{pauseLabel}}" aria-pressed="{{pausePressed}}" onPointerDown="{{stopEv}}" onClick="{{togglePause}}" style="all: unset; cursor: pointer; position: absolute; left: 86px; bottom: 24px; width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; gap: 5px; background: rgba(14,15,10,.85); box-shadow: 0 0 0 2px #3b3d2c; z-index: 1002"><div style="width: 6px; height: 16px; background: #e6dfc0"></div><div style="width: 6px; height: 16px; background: #e6dfc0"></div></button>
 <sc-if value="{{pauseOn}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; background: rgba(7,7,5,.72); z-index: 1002; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; pointer-events: none">
-<div style="display: flex; gap: 16px"><div style="width: 26px; height: 80px; background: #e6dfc0; box-shadow: 0 0 0 4px #070705"></div><div style="width: 26px; height: 80px; background: #e6dfc0; box-shadow: 0 0 0 4px #070705"></div></div>
+<div class="blink" style="display: flex; gap: 26px"><div style="width: 44px; height: 140px; background: #e6dfc0; box-shadow: 0 0 0 5px #070705"></div><div style="width: 44px; height: 140px; background: #e6dfc0; box-shadow: 0 0 0 5px #070705"></div></div>
 <div style="display: flex; gap: 10px; align-items: center"><span class="key">ESC</span><span class="key">P</span></div>
 <div style="display: flex; gap: 10px; align-items: center; margin-top: 6px"><span class="key">R</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 11 11" shape-rendering="crispEdges"><rect x="3" y="1" width="5" height="1" fill="#e6dfc0"></rect><rect x="2" y="2" width="1" height="1" fill="#e6dfc0"></rect><rect x="8" y="2" width="1" height="1" fill="#e6dfc0"></rect><rect x="1" y="3" width="1" height="5" fill="#e6dfc0"></rect><rect x="9" y="3" width="1" height="2" fill="#e6dfc0"></rect><rect x="2" y="8" width="1" height="1" fill="#e6dfc0"></rect><rect x="3" y="9" width="5" height="1" fill="#e6dfc0"></rect><rect x="8" y="8" width="1" height="1" fill="#e6dfc0"></rect><rect x="7" y="4" width="4" height="1" fill="#e6dfc0"></rect><rect x="9" y="5" width="1" height="1" fill="#e6dfc0"></rect></svg></div>
 </div>
@@ -284,7 +319,7 @@ body{margin:0;background:#0a0a07}
 
 <!-- Escape cierra el minijuego -->
 <sc-if value="{{escOn}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; left: 24px; top: 24px; z-index: 1001; display: flex; align-items: center; gap: 10px; pointer-events: none"><span class="key" style="height: 26px; font-size: 11px; padding: 0 8px">ESC</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect x="0" y="0" width="2" height="2" fill="#e6dfc0"></rect><rect x="5" y="0" width="2" height="2" fill="#e6dfc0"></rect><rect x="2" y="2" width="3" height="3" fill="#e6dfc0"></rect><rect x="0" y="5" width="2" height="2" fill="#e6dfc0"></rect><rect x="5" y="5" width="2" height="2" fill="#e6dfc0"></rect></svg></div>
+<button aria-label="Cerrar" onPointerDown="{{stopEv}}" onClick="{{escClose}}" class="pbtn" style="all: unset; cursor: pointer; position: absolute; left: 20px; top: 106px; z-index: 1003; display: flex; align-items: center; gap: 10px; padding: 6px 8px; background: rgba(14,15,10,.88); box-shadow: 0 0 0 2px #3b3d2c"><span class="key" style="height: 26px; font-size: 11px; padding: 0 8px">ESC</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect x="0" y="0" width="2" height="2" fill="#e6dfc0"></rect><rect x="5" y="0" width="2" height="2" fill="#e6dfc0"></rect><rect x="2" y="2" width="3" height="3" fill="#e6dfc0"></rect><rect x="0" y="5" width="2" height="2" fill="#e6dfc0"></rect><rect x="5" y="5" width="2" height="2" fill="#e6dfc0"></rect></svg></button>
 </sc-if>
 
 <!-- Flecha en el borde: hacia dónde está el oficial o el personal -->
@@ -298,19 +333,19 @@ body{margin:0;background:#0a0a07}
 <!-- Notificación: vibra y titila arriba, pero no frena nada: los clics pasan de largo (Esc la cierra) -->
 <sc-if value="{{peekOn}}" hint-placeholder-val="{{ false }}">
 <div class="redpulse" style="position: absolute; inset: 0; box-shadow: inset 0 0 0 8px #e05a4a, inset 0 0 90px rgba(224,90,74,.6); pointer-events: none; z-index: 999"></div>
-<div style="position: absolute; left: 500px; top: 22px; width: 520px; z-index: 1001; pointer-events: none">
+<div class="hires" style="position: absolute; left: 470px; top: 18px; width: 560px; z-index: 1001; pointer-events: none">
 <div class="pop">
-<div class="buzz alarm" style="background: #10110c; padding: 12px 18px; display: flex; align-items: center; gap: 16px">
-<div style="width: 60px; height: 60px; border-radius: 50%; flex-shrink: 0; background: {{ntAvBg}}; color: {{ntAvFg}}; box-shadow: 0 0 0 4px #070705; display: flex; align-items: center; justify-content: center; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 28px">{{ntAv}}</div>
-<div style="display: flex; flex-direction: column; gap: 10px; flex: 1; min-width: 0">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 17px; letter-spacing: 1px; color: #f4f0dc">{{ntWho}}</span><span style="font-size: 24px; color: #8f8c72">{{phoneTime}}</span></div>
-<div style="display: flex; align-items: center; gap: 14px; min-height: 56px">
-<sc-if value="{{ntIsText}}" hint-placeholder-val="{{ false }}"><span style="font-size: 52px; line-height: .8; color: {{ntColor}}">{{ntText}}</span></sc-if>
-<sc-if value="{{peekClock}}" hint-placeholder-val="{{ true }}"><svg role="img" aria-label="Un reloj" width="56" height="56" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="1" y="0" width="2" height="2" fill="#e05a4a"></rect><rect x="9" y="0" width="2" height="2" fill="#e05a4a"></rect><rect x="2" y="2" width="8" height="1" fill="#e05a4a"></rect><rect x="1" y="3" width="10" height="6" fill="#e05a4a"></rect><rect x="2" y="9" width="8" height="1" fill="#e05a4a"></rect><rect x="2" y="4" width="8" height="4" fill="#f4f0dc"></rect><rect x="3" y="3" width="6" height="1" fill="#f4f0dc"></rect><rect x="3" y="8" width="6" height="1" fill="#f4f0dc"></rect><rect x="6" y="3" width="1" height="3" fill="#10110c"></rect><rect x="6" y="6" width="2" height="1" fill="#10110c"></rect></svg></sc-if>
-<sc-if value="{{peekAngry}}" hint-placeholder-val="{{ false }}"><svg role="img" aria-label="Una cara enojada" width="56" height="56" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="4" y="1" width="4" height="1" fill="#e05a4a"></rect><rect x="2" y="2" width="8" height="1" fill="#e05a4a"></rect><rect x="1" y="3" width="10" height="6" fill="#e05a4a"></rect><rect x="2" y="9" width="8" height="1" fill="#e05a4a"></rect><rect x="4" y="10" width="4" height="1" fill="#e05a4a"></rect><rect x="3" y="4" width="2" height="1" fill="#10110c"></rect><rect x="5" y="5" width="1" height="1" fill="#10110c"></rect><rect x="7" y="4" width="2" height="1" fill="#10110c"></rect><rect x="6" y="5" width="1" height="1" fill="#10110c"></rect><rect x="4" y="8" width="4" height="1" fill="#10110c"></rect></svg></sc-if>
-<sc-if value="{{ntHeart}}" hint-placeholder-val="{{ false }}"><svg role="img" aria-label="Un corazón" width="56" height="56" viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="1" y="2" width="3" height="1" fill="#e05a4a"></rect><rect x="6" y="2" width="3" height="1" fill="#e05a4a"></rect><rect x="0" y="3" width="10" height="3" fill="#e05a4a"></rect><rect x="1" y="6" width="8" height="1" fill="#e05a4a"></rect><rect x="2" y="7" width="6" height="1" fill="#e05a4a"></rect><rect x="3" y="8" width="4" height="1" fill="#e05a4a"></rect><rect x="4" y="9" width="2" height="1" fill="#e05a4a"></rect></svg></sc-if>
-<sc-if value="{{ntCall}}" hint-placeholder-val="{{ false }}"><svg role="img" aria-label="Llamada perdida" class="blink" width="56" height="56" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="1" y="1" width="3" height="4" fill="#7fd18a"></rect><rect x="2" y="5" width="2" height="2" fill="#7fd18a"></rect><rect x="3" y="7" width="2" height="1" fill="#7fd18a"></rect><rect x="4" y="8" width="3" height="1" fill="#7fd18a"></rect><rect x="7" y="7" width="4" height="3" fill="#7fd18a"></rect><rect x="7" y="1" width="1" height="1" fill="#e05a4a"></rect><rect x="8" y="2" width="1" height="1" fill="#e05a4a"></rect><rect x="9" y="3" width="1" height="1" fill="#e05a4a"></rect><rect x="9" y="1" width="1" height="1" fill="#e05a4a"></rect><rect x="7" y="3" width="1" height="1" fill="#e05a4a"></rect></svg></sc-if>
-<sc-if value="{{ntBatt}}" hint-placeholder-val="{{ false }}"><svg role="img" aria-label="Batería baja" class="blink" width="64" height="36" viewBox="0 0 14 8" shape-rendering="crispEdges"><rect x="0" y="0" width="12" height="1" fill="#bdb795"></rect><rect x="0" y="7" width="12" height="1" fill="#bdb795"></rect><rect x="0" y="0" width="1" height="8" fill="#bdb795"></rect><rect x="11" y="0" width="1" height="8" fill="#bdb795"></rect><rect x="12" y="2" width="2" height="4" fill="#bdb795"></rect><rect x="2" y="2" width="2" height="4" fill="#e05a4a"></rect></svg></sc-if>
+<div class="buzz" style="background: linear-gradient(180deg, rgba(58,62,74,.94), rgba(30,32,40,.96)); border-radius: 22px; padding: 14px 18px; display: flex; align-items: center; gap: 14px; box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 18px 40px rgba(0,0,0,.45); backdrop-filter: blur(14px)">
+<div style="width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0; background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), transparent 55%), {{ntAvBg}}; color: {{ntAvFg}}; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700">{{ntAv}}</div>
+<div style="display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 15px; font-weight: 600; letter-spacing: .1px; color: #f5f6f8">{{ntWho}}</span><span style="font-size: 13px; color: rgba(235,237,242,.6)">{{phoneTime}}</span></div>
+<div style="display: flex; align-items: center; gap: 12px; min-height: 44px">
+<sc-if value="{{ntIsText}}" hint-placeholder-val="{{ false }}"><span style="font-size: 38px; font-weight: 700; letter-spacing: -.5px; line-height: 1; color: {{ntColor}}">{{ntText}}</span></sc-if>
+<sc-if value="{{peekClock}}" hint-placeholder-val="{{ true }}"><span role="img" aria-label="Un reloj" style="font-size: 36px; line-height: 1">&#x23F0;</span></sc-if>
+<sc-if value="{{peekAngry}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Una cara enojada" style="font-size: 36px; line-height: 1">&#x1F620;</span></sc-if>
+<sc-if value="{{ntHeart}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Un corazón" style="font-size: 36px; line-height: 1">&#x2764;&#xFE0F;</span></sc-if>
+<sc-if value="{{ntCall}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Llamada perdida" class="blink" style="font-size: 36px; line-height: 1">&#x1F4DE;</span></sc-if>
+<sc-if value="{{ntBatt}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Batería baja" class="blink" style="font-size: 36px; line-height: 1">&#x1FAAB;</span></sc-if>
 </div>
 </div>
 </div>
@@ -318,17 +353,34 @@ body{margin:0;background:#0a0a07}
 </div>
 </sc-if>
 
+<!-- Mochila y billetera: siempre a mano (clic, o las teclas M y B) -->
+<sc-if value="{{boxesOn}}" hint-placeholder-val="{{ true }}">
+<button class="pbtn" aria-label="Abrir la mochila" aria-pressed="{{mochilaOpen}}" onPointerDown="{{stopEv}}" onClick="{{boxMochila}}" style="all: unset; cursor: pointer; position: absolute; left: 148px; bottom: 20px; width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; background: rgba(14,15,10,.88); box-shadow: 0 0 0 2px #3b3d2c; z-index: 1002"><svg width="38" height="38" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="1" width="6" height="2" fill="#5a3a22"></rect><rect x="2" y="3" width="8" height="8" fill="#8a5a32"></rect><rect x="2" y="3" width="8" height="1" fill="#a06a3a"></rect><rect x="4" y="6" width="4" height="3" fill="#6a4428"></rect><rect x="5" y="7" width="2" height="1" fill="#e8b33a"></rect><rect x="2" y="11" width="8" height="1" fill="#3a2414"></rect></svg><sc-if value="{{boxHintM}}" hint-placeholder-val="{{ false }}"><div class="blink" style="position: absolute; inset: -4px; box-shadow: 0 0 0 3px #e8b33a"></div></sc-if><span class="key" style="position: absolute; right: -6px; bottom: -6px; height: 14px; min-width: 14px; font-size: 8px">M</span></button>
+<button class="pbtn" aria-label="Abrir la billetera" aria-pressed="{{billeteraOpen}}" onPointerDown="{{stopEv}}" onClick="{{boxBilletera}}" style="all: unset; cursor: pointer; position: absolute; left: 214px; bottom: 20px; width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; background: rgba(14,15,10,.88); box-shadow: 0 0 0 2px #3b3d2c; z-index: 1002"><svg width="38" height="38" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#2a2a22"></rect><rect x="1" y="3" width="10" height="2" fill="#3a3a2e"></rect><rect x="8" y="5" width="3" height="3" fill="#5a5a48"></rect><rect x="9" y="6" width="1" height="1" fill="#e8b33a"></rect><rect x="2" y="8" width="5" height="1" fill="#4a4a3c"></rect></svg><sc-if value="{{boxHintB}}" hint-placeholder-val="{{ false }}"><div class="blink" style="position: absolute; inset: -4px; box-shadow: 0 0 0 3px #e8b33a"></div></sc-if><span class="key" style="position: absolute; right: -6px; bottom: -6px; height: 14px; min-width: 14px; font-size: 8px">B</span></button>
+</sc-if>
+<sc-if value="{{bagOn}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{bagIsBag}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position: absolute; left: 380px; top: {{bagBgT}}; opacity: {{bagOp}}; width: 520px; height: 124px; background: #6a4428; box-shadow: 0 0 0 4px #3a2414, 0 0 0 7px #070705; z-index: 964"><div style="position: absolute; left: 0; right: 0; top: 0; height: 12px; background: #8a5a32"></div></div></sc-if>
+<sc-if value="{{bagIsWallet}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 400px; top: {{bagBgT}}; opacity: {{bagOp}}; width: 480px; height: 124px; background: #2a2a22; box-shadow: 0 0 0 4px #14130f, 0 0 0 7px #070705; z-index: 964"><div style="position: absolute; left: 0; right: 0; top: 0; height: 12px; background: #3a3a2e"></div></div></sc-if>
+<sc-for list="{{bagSlots}}" as="sl" hint-placeholder-count="3"><div role="img" aria-label="Algo que llevás" style="position: absolute; left: {{sl.l}}; top: {{bagSlT}}; width: 68px; height: 68px; background: rgba(7,7,5,.55); box-shadow: inset 0 0 0 2px rgba(240,236,220,.15); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; opacity: {{sl.op}}; z-index: 966; cursor: grab">
+<sc-if value="{{sl.sel}}" hint-placeholder-val="{{ false }}"><div class="blink" style="position: absolute; inset: -3px; box-shadow: 0 0 0 3px #e8b33a"></div></sc-if>
+<sc-if value="{{sl.manta}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="1" width="6" height="2" fill="#24324a"></rect><rect x="2" y="2" width="8" height="8" fill="#3a5a8a"></rect><rect x="0" y="3" width="2" height="7" fill="#3a5a8a"></rect><rect x="10" y="3" width="2" height="7" fill="#2f4c78"></rect><rect x="5" y="2" width="2" height="8" fill="#24324a"></rect><rect x="3" y="5" width="1" height="2" fill="#8ec8f0"></rect><rect x="8" y="5" width="1" height="2" fill="#8ec8f0"></rect><rect x="2" y="10" width="8" height="1" fill="#24324a"></rect></svg></sc-if><sc-if value="{{sl.cafe}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="0" width="1" height="2" fill="#bdb795"></rect><rect x="6" y="1" width="1" height="2" fill="#bdb795"></rect><rect x="2" y="3" width="7" height="1" fill="#f4f0dc"></rect><rect x="2" y="4" width="7" height="6" fill="#c9a26a"></rect><rect x="2" y="6" width="7" height="1" fill="#7a5a3a"></rect><rect x="9" y="5" width="2" height="1" fill="#c9a26a"></rect><rect x="10" y="6" width="1" height="2" fill="#c9a26a"></rect><rect x="9" y="8" width="2" height="1" fill="#c9a26a"></rect></svg></sc-if><sc-if value="{{sl.food}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="4" fill="#e0a24a"></rect><rect x="8" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="1" fill="#f0c070"></rect><rect x="3" y="8" width="6" height="1" fill="#a86a2a"></rect><rect x="5" y="5" width="1" height="2" fill="#a86a2a"></rect></svg></sc-if><sc-if value="{{sl.water}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="2" fill="#3bb3e6"></rect><rect x="4" y="2" width="4" height="1" fill="#8ec8f0"></rect><rect x="3" y="3" width="6" height="8" fill="#8ec8f0"></rect><rect x="4" y="5" width="4" height="4" fill="#3b8fd0"></rect><rect x="3" y="11" width="6" height="1" fill="#5a7aa0"></rect></svg></sc-if><sc-if value="{{sl.candy}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="4" width="4" height="4" fill="#e05a4a"></rect><rect x="5" y="5" width="2" height="2" fill="#f4f0dc"></rect><rect x="2" y="4" width="2" height="1" fill="#f2c200"></rect><rect x="1" y="3" width="1" height="3" fill="#f2c200"></rect><rect x="8" y="7" width="2" height="1" fill="#f2c200"></rect><rect x="10" y="6" width="1" height="3" fill="#f2c200"></rect></svg></sc-if><sc-if value="{{sl.dni}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#d8d0b0"></rect><rect x="2" y="4" width="3" height="4" fill="#7d7a62"></rect><rect x="6" y="5" width="4" height="1" fill="#7d7a62"></rect><rect x="6" y="7" width="3" height="1" fill="#7d7a62"></rect></svg></sc-if><sc-if value="{{sl.sube}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#2f7d6d"></rect><rect x="1" y="3" width="10" height="1" fill="#24645a"></rect><rect x="1" y="7" width="10" height="1" fill="#e8b33a"></rect><rect x="2" y="4" width="2" height="2" fill="#d8c27a"></rect></svg></sc-if><sc-if value="{{sl.coins}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="5" width="6" height="6" fill="#b88a20"></rect><rect x="2" y="6" width="4" height="4" fill="#e8b33a"></rect><rect x="5" y="2" width="6" height="6" fill="#b88a20"></rect><rect x="6" y="3" width="4" height="4" fill="#e8b33a"></rect><rect x="7" y="4" width="2" height="2" fill="#b88a20"></rect></svg></sc-if><sc-if value="{{sl.bill}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="3" width="12" height="6" fill="#3a6a4a"></rect><rect x="1" y="4" width="10" height="4" fill="#7fb48a"></rect><rect x="5" y="5" width="2" height="2" fill="#3a6a4a"></rect><rect x="2" y="5" width="1" height="2" fill="#3a6a4a"></rect><rect x="9" y="5" width="1" height="2" fill="#3a6a4a"></rect></svg></sc-if>
+<sc-if value="{{sl.sube}}" hint-placeholder-val="{{ false }}"><div style="width: 40px; height: 5px; background: #14130f"><div style="width: {{sl.subeW}}; height: 5px; background: #7fd18a"></div></div></sc-if>
+<span style="position: absolute; right: 4px; bottom: 2px; font-family: 'VT323', monospace; font-size: 20px; color: #f4f0dc; text-shadow: 1px 1px 0 #070705">{{sl.n}}</span>
+</div></sc-for>
+<sc-if value="{{bagKeysOn}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 914px; top: {{bagKT}}; display: flex; gap: 6px; align-items: center; z-index: 966; pointer-events: none"><span class="key">&#9664;</span><span class="key">&#9654;</span><span class="key" style="min-width: 40px">&#9251;</span></div></sc-if>
+</sc-if>
+
 <!-- Plano de la combinación: hay que trazar el camino con el mouse -->
 <sc-if value="{{traceOn}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; background: rgba(5,5,3,.55); z-index: 969; pointer-events: none"></div>
-<div style="position: absolute; left: 160px; top: 110px; width: 960px; height: 500px; background: #0f110d; box-shadow: 0 0 0 4px #3b3d2c, 0 0 0 8px #070705, 0 20px 60px rgba(0,0,0,.6); z-index: 970; transform: translateX({{trShake}}); pointer-events: none; overflow: hidden">
+<div role="img" aria-label="Plano de la red de subte en la pared de la estación" style="position: absolute; left: 300px; top: 14px; width: 960px; height: 500px; background: #0f110d; box-shadow: 0 0 0 6px #8a8c80, 0 0 0 10px #55574a, 0 0 0 13px #070705, 0 14px 30px rgba(0,0,0,.5); z-index: 970; transform: translateX({{trShake}}) scale(.66); transform-origin: 0 0; pointer-events: none; overflow: hidden">
 <sc-for list="{{trLines}}" as="ln" hint-placeholder-count="10"><div class="seg" style="left: {{ln.l}}; top: {{ln.t}}; width: {{ln.w}}; transform: rotate({{ln.a}}); background: {{ln.c}}; opacity: {{ln.o}}"></div></sc-for>
 <sc-for list="{{trStops}}" as="st" hint-placeholder-count="12"><div style="position: absolute; left: {{st.l}}; top: {{st.t}}; width: 16px; height: 16px; margin: -8px 0 0 -8px; background: #0f110d; box-shadow: inset 0 0 0 4px {{st.c}}"></div></sc-for>
 <sc-for list="{{trTrail}}" as="tl" hint-placeholder-count="0"><div class="seg" style="left: {{tl.l}}; top: {{tl.t}}; width: {{tl.w}}; transform: rotate({{tl.a}}); background: {{tl.c}}; height: 12px; margin-top: -2px; box-shadow: 0 0 12px {{tl.c}}"></div></sc-for>
 <div class="blink" style="position: absolute; left: {{trNextL}}; top: {{trNextT}}; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 3px solid #f4f0dc; border-radius: 50%; box-sizing: border-box"></div>
 <div style="position: absolute; left: 66px; top: 116px; width: 30px; height: 30px; border-radius: 50%; background: #3bb3e6; display: flex; align-items: center; justify-content: center; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 14px; color: #10110c; box-shadow: 0 0 0 3px #070705">A</div>
 <div style="position: absolute; left: 486px; top: 164px; width: 30px; height: 30px; border-radius: 50%; background: #f2c200; display: flex; align-items: center; justify-content: center; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 14px; color: #10110c; box-shadow: 0 0 0 3px #070705">H</div>
-<div style="position: absolute; left: 552px; top: 428px; width: 36px; height: 36px; background: #f2c200; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px #070705"><svg role="img" aria-label="Trabajo" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="4" y="1" width="4" height="1" fill="#10110c"></rect><rect x="4" y="1" width="1" height="2" fill="#10110c"></rect><rect x="7" y="1" width="1" height="2" fill="#10110c"></rect><rect x="1" y="3" width="10" height="7" fill="#10110c"></rect><rect x="5" y="5" width="2" height="3" fill="#f2c200"></rect></svg></div>
+<sc-for list="{{trDest}}" as="ds" hint-placeholder-count="3"><div style="position: absolute; left: {{ds.l}}; top: {{ds.t}}; width: 44px; height: 44px; background: #0f110d; box-shadow: 0 0 0 3px {{ds.ring}}, 0 0 0 6px #070705; display: flex; align-items: center; justify-content: center; opacity: {{ds.op}}"><sc-if value="{{ds.hosp}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="1" width="10" height="10" fill="#f4f0dc"></rect><rect x="5" y="2" width="2" height="8" fill="#e05a4a"></rect><rect x="2" y="5" width="8" height="2" fill="#e05a4a"></rect></svg></sc-if><sc-if value="{{ds.estadio}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#5aa37a"></rect><rect x="2" y="4" width="8" height="5" fill="#7fd18a"></rect><rect x="5" y="4" width="2" height="5" fill="#f4f0dc"></rect><rect x="1" y="2" width="10" height="1" fill="#bdb795"></rect></svg></sc-if><sc-if value="{{ds.obelisco}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="1" fill="#f4f0dc"></rect><rect x="5" y="1" width="2" height="9" fill="#e6dfc0"></rect><rect x="4" y="4" width="4" height="7" fill="#e6dfc0"></rect><rect x="2" y="11" width="8" height="1" fill="#bdb795"></rect></svg></sc-if></div></sc-for>
+<sc-if value="{{trPick}}" hint-placeholder-val="{{ false }}"><div class="blink" style="position: absolute; left: 20px; top: 16px; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #14150f; box-shadow: 0 0 0 3px #e8b33a"><div style="position: relative; width: 44px; height: 40px; background: #d8d0b0; overflow: hidden"><div class="spr" style="left: -2px; top: 0; background-position: -0px -1126px"></div></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 6 6" shape-rendering="crispEdges"><rect x="0" y="2" width="4" height="2" fill="#e6dfc0"></rect><rect x="4" y="1" width="1" height="4" fill="#e6dfc0"></rect><rect x="5" y="2" width="1" height="2" fill="#e6dfc0"></rect></svg><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="1" width="10" height="10" fill="#f4f0dc"></rect><rect x="5" y="2" width="2" height="8" fill="#e05a4a"></rect><rect x="2" y="5" width="8" height="2" fill="#e05a4a"></rect></svg></div></sc-if>
 <div style="position: absolute; right: 22px; bottom: 18px; display: flex; align-items: center; gap: 10px">
 <svg aria-hidden="true" width="26" height="36" viewBox="0 0 8 11" shape-rendering="crispEdges"><rect x="0" y="0" width="8" height="11" fill="#070705"></rect><rect x="1" y="1" width="6" height="9" fill="#e6dfc0"></rect><rect x="1" y="1" width="3" height="4" fill="#e8b33a"></rect><rect x="4" y="1" width="1" height="4" fill="#070705"></rect></svg>
 <svg aria-hidden="true" width="60" height="20" viewBox="0 0 30 10" shape-rendering="crispEdges"><rect x="0" y="4" width="24" height="2" fill="#e6dfc0"></rect><rect x="24" y="2" width="2" height="6" fill="#e6dfc0"></rect><rect x="26" y="3" width="2" height="4" fill="#e6dfc0"></rect><rect x="28" y="4" width="2" height="2" fill="#e6dfc0"></rect></svg>
@@ -355,10 +407,10 @@ body{margin:0;background:#0a0a07}
 <!-- Finales -->
 <div aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{liveMsg}}</div>
 <sc-if value="{{endLate}}" hint-placeholder-val="{{ false }}">
-<div class="fadein" style="position: absolute; inset: 0; z-index: 1003"><dc-import name="FinalTarde" res="{{resStr}}" slip="{{slipStr}}" hora="{{horaStr}}" batt="{{battStr}}" hint-size="1280px,720px"></dc-import></div>
+<div class="fadein" style="position: absolute; inset: 0; z-index: 1003"><dc-import name="FinalTarde" res="{{resStr}}" slip="{{slipStr}}" hora="{{horaStr}}" batt="{{battStr}}" verbs="{{verbsStr}}" hint-size="1280px,720px"></dc-import></div>
 </sc-if>
 <sc-if value="{{endCancel}}" hint-placeholder-val="{{ false }}">
-<div class="fadein" style="position: absolute; inset: 0; z-index: 1003"><dc-import name="FinalChoque" res="{{resStr}}" slip="{{slipStr}}" hora="{{horaStr}}" batt="{{battStr}}" hint-size="1280px,720px"></dc-import></div>
+<div class="fadein" style="position: absolute; inset: 0; z-index: 1003"><dc-import name="FinalChoque" res="{{resStr}}" slip="{{slipStr}}" hora="{{horaStr}}" batt="{{battStr}}" verbs="{{verbsStr}}" hint-size="1280px,720px"></dc-import></div>
 </sc-if>
 <sc-if value="{{ended}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; right: 32px; top: 28px; z-index: 1004"><button class="restart" aria-label="Jugar otra vez" onPointerDown="{{stopEv}}" onClick="{{restart}}"><span style="color: #10110c; background: #e6dfc0; padding: 1px 6px">R</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 11 11" shape-rendering="crispEdges"><rect x="3" y="1" width="5" height="1" fill="#e6dfc0"></rect><rect x="2" y="2" width="1" height="1" fill="#e6dfc0"></rect><rect x="8" y="2" width="1" height="1" fill="#e6dfc0"></rect><rect x="1" y="3" width="1" height="5" fill="#e6dfc0"></rect><rect x="9" y="3" width="1" height="2" fill="#e6dfc0"></rect><rect x="2" y="8" width="1" height="1" fill="#e6dfc0"></rect><rect x="3" y="9" width="5" height="1" fill="#e6dfc0"></rect><rect x="8" y="8" width="1" height="1" fill="#e6dfc0"></rect><rect x="7" y="4" width="4" height="1" fill="#e6dfc0"></rect><rect x="9" y="5" width="1" height="1" fill="#e6dfc0"></rect></svg></button></div>
@@ -388,7 +440,7 @@ class Component extends DCLogic {
       puerta: 'assets/snd/puerta.mp3', timbre: 'assets/snd/timbre.mp3', tren: 'assets/snd/tren.mp3', ventiladores: 'assets/snd/ventiladores.mp3'
     };
     // avisos del celular a lo largo del recorrido (segundos reales de juego)
-    this.NOTIFS = [[7, 'subte'], [30, 'ask'], [56, 'group'], [84, 'clock'], [112, 'angry'], [145, 'call'], [180, 'angry'], [220, 'call'], [265, 'late']];
+    this.NOTIFS = [[30, 'ask'], [56, 'group'], [84, 'clock'], [112, 'angry'], [145, 'call'], [180, 'angry'], [220, 'call'], [265, 'late']];
     this.mq = (typeof window !== 'undefined' && window.matchMedia) ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     this.reduced = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
     this.timers = [];
@@ -399,6 +451,8 @@ class Component extends DCLogic {
     this.onWinUp = (e) => this.pointerUp(e);
     // plano de la combinación (coordenadas dentro del panel)
     this.TPATH = [[90, 150], [250, 150], [310, 205], [470, 205], [470, 305], [570, 360], [570, 445]];
+    // adónde quiere ir quien pregunta: tres lugares en el plano
+    this.DEST = [{ id: 'estadio', x: 930, y: 150 }, { id: 'hosp', x: 610, y: 470 }, { id: 'obelisco', x: 930, y: 440 }];
     this.TLINES = [
       { c: '#3bb3e6', p: [[30, 150], [90, 150]] }, { c: '#3bb3e6', p: [[470, 205], [630, 205], [700, 150], [930, 150]] },
       { c: '#f2c200', p: [[470, 205], [470, 40]] }, { c: '#f2c200', p: [[570, 445], [570, 490]] },
@@ -410,8 +464,13 @@ class Component extends DCLogic {
 
   /* ================= estado ================= */
   L(s, x) { return s * 1280 + x; }
-  later(fn, ms) { const id = setTimeout(() => { this.timers = this.timers.filter((t) => t !== id); fn(); }, ms); this.timers.push(id); return id; }
-  clearInput() { const g = this.g; g.keys = {}; g.hold = false; g.mouseHold = false; g.walkTo = null; if (g.mini && g.mini.drag) { g.mini.drag = false; g.mini.cur = null; } this.holdStop(); }
+  later(fn, ms) {
+    // en tiempo de juego: con la pausa se detienen, y al reiniciar se descartan
+    if (!this.g || !this.g.lq) { const id = setTimeout(fn, ms); (this.timers = this.timers || []).push(id); return id; }
+    this.g.lq.push({ t: ms / 1000, fn }); return 0;
+  }
+  runLater(dt) { const g = this.g; if (!g.lq.length) return; const due = []; g.lq = g.lq.filter((q) => { q.t -= dt; if (q.t <= 0) { due.push(q.fn); return false; } return true; }); due.forEach((f) => f()); }
+  clearInput() { const g = this.g; g.keys = {}; g.hoverS = null; g.hold = false; g.mouseHold = false; g.walkTo = null; if (g.mini && g.mini.drag) { g.mini.drag = false; g.mini.cur = null; } this.holdStop(); }
   reset() {
     (this.timers || []).forEach((t) => clearTimeout(t)); this.timers = [];
     this.holdStop();
@@ -421,7 +480,9 @@ class Component extends DCLogic {
       flashAt: { x: 640, y: 360 }, parts: [], focus: 0, bumpT: 0, squashT: 0, beatT: 0, walkTo: null, stuckT: 0, mouseHold: false,
       trainX: 0, trainV: 0, trainT: 0, camX: 0, camY: 0, camInit: false, costT: 0, costTxt: '', stun: 0, slipT: 0, slips: 0, safeT: 0, shakeT: 0, mini: null, prog: 0,
       act: -1, inRange: false, noticed: -1, readerFlash: 0, paused: false, taught: false, arriveT: 0, pushT: 0, kidPushT: 0, train: { x: -1400, state: 'away', v: 0 },
-      queued: false, cutT: 0, grumbleT: 0, gateWas: null, gateWasQ: null, sceneT: 0, glowT: 0, hopT: 0, hopI: -1, sadT: 0, sadI: -1, popT: 0, near: 0
+      queued: false, cutT: 0, grumbleT: 0, gateWas: null, gateWasQ: null, sceneT: 0, glowT: 0, hopT: 0, hopI: -1, sadT: 0, sadI: -1, popT: 0, near: 0,
+      seen: Array(10).fill(false), lookT: Array(10).fill(0), hover: null, lookTaught: false, gave: {}, sube: 1, hungryT: -1, candy: null, fans: [], recruits: [],
+      inv: { manta: 1, cafe: 1, food: 1, water: 1, candy: 0, dni: 0, sube: 1, coins: 4, bill: 1 }, verbs: {}, sinceHelp: 99, lq: []
     };
     this.setupWorld();
   }
@@ -429,15 +490,19 @@ class Component extends DCLogic {
   setupWorld() {
     const g = this.g, L = (s, x) => this.L(s, x), r = this.rng(17);
     g.dni = { x: L(0, 700), y: 640, vx: 60, vy: 30, rot: 0, kickT: 1, picked: false, ownerOn: false };
-    g.ask = { y: 620, moving: false, contact: false };
-    g.art = { coin: false };
+    // quienes podrían ser el dueño del documento: hay que mirarles la cara
+    g.dniC = [{ x: L(0, 985), y: 600, row: 5, owner: false }, { x: L(0, 1120), y: 650, row: 13, owner: true }, { x: L(0, 1215), y: 520, row: 2, owner: false }].map((c) => Object.assign(c, { look: 0, seen: false, shrug: 0, ph: Math.random() * 6 }));
+    // adultos en el andén de la H: uno es quien acompañaba al niño
+    g.kidC = [{ x: L(6, 660), y: 600, row: 8, parent: true }, { x: L(6, 760), y: 372, row: 6, parent: false }, { x: L(6, 210), y: 640, row: 11, parent: false }].map((c) => Object.assign(c, { look: 0, seen: false, shrug: 0, ph: Math.random() * 6 }));
+    g.ask = { y: 620, moving: false, contact: false, dest: 'hosp' };
+    g.art = { coin: false, hits: 0, beats: 0 };
     g.trash = { up: false };
     g.fight = { phase: 0, t: 0, ax: L(3, 960), bx: L(3, 1010), y: 395, guard: null };
     g.vend = { kx: L(4, 660), ky: 672 };
-    g.lift = { stage: 0, px: L(4, 1110), py: 345 };
+    g.lift = { stage: 0, px: L(4, 1110), py: 345, step: 0, up: 0, fade: 1 };
     g.off = { x: L(4, 300), y: 520, tx: L(4, 300), ty: 520, wait: 1, face: 1, moving: false, stuck: false };
-    g.sen = { x: L(5, 718), y: 410 };
-    g.kid = { x: L(6, 380), y: 470, stage: 0, face: 1, t: 0, parent: null, moving: false };
+    g.sen = { x: L(5, 718), y: 410, paid: false, wait: 0 };
+    g.kid = { x: L(6, 380), y: 470, stage: 0, face: 1, t: 0, parent: null, moving: false, calm: false, back: 0, lost: 0, follow: 0 };
     g.guards = [{ x: L(5, 860), y: 560, face: -1 }, { x: L(6, 560), y: 400, face: -1 }];
     g.cleaner = { x: L(3, 140), y: 560, face: 1, dropT: 0 };
     g.puddles = [];
@@ -456,7 +521,7 @@ class Component extends DCLogic {
       [6, 100, 400], [6, 232, 385], [6, 470, 345], [6, 742, 352], [6, 1060, 350], [6, 1198, 415], [6, 282, 560], [6, 1140, 560]];
     idle.forEach((p) => crowd.push({ row: Math.floor(r() * 12), x: L(p[0], p[1]), y: p[2], vx: 0, idle: true, ph: r() * 6, phone: r() < 0.5, react: 0 }));
     // gente que filma la pelea con el celular
-    crowd.push({ row: 3, x: L(3, 860), y: 430, vx: 0, idle: true, ph: 0, phone: true, rec: true, react: 0 });
+    crowd.push({ row: 3, x: L(3, 722), y: 348, vx: 0, idle: true, ph: 0, phone: true, rec: true, react: 0, blocker: true });
     crowd.push({ row: 9, x: L(3, 1150), y: 440, vx: 0, idle: true, ph: 1, phone: true, rec: true, react: 0 });
     const n = this.props.crowd ?? 30;
     for (let i = 0; i < n; i++) {
@@ -678,6 +743,9 @@ class Component extends DCLogic {
     if (g.fight.phase < 2) { add(g.fight.ax, g.fight.y); add(g.fight.bx, g.fight.y); }
     add(L(1, 150), 338, 54, 12); add(L(2, 1100), 352, 34, 10); add(g.cleaner.x, g.cleaner.y);
     if (g.kid.stage === 0) add(g.kid.x, g.kid.y, 16, 8);
+    if (g.dni.ownerOn) g.dniC.forEach((c) => add(c.x, c.y));
+    g.kidC.forEach((c) => add(c.x, c.y));
+    (g.recruits || []).forEach((r) => add(r.x, r.y));
     return b;
   }
   statics() {
@@ -691,7 +759,7 @@ class Component extends DCLogic {
     if (g.res[2] === null && x > px && x > L(1, 930) && x < L(1, 1045) && Math.abs(y - g.ask.y) < 44) return false;
     // la fila de molinetes: solo se pasa por un carril abierto
     if (x > L(5, 672) && x < L(5, 768)) {
-      const lane1 = Math.abs(y - 410) < 16 && g.res[8] === 'help' && g.sen.x > L(5, 790);
+      const lane1 = Math.abs(y - 410) < 16 && g.sen.paid;
       const lane3 = Math.abs(y - 654) < 16 && this.gateOpen();
       if (!lane1 && !lane3) return false;
     }
@@ -715,6 +783,7 @@ class Component extends DCLogic {
   }
   help(i) {
     const g = this.g;
+    g.sinceHelp = 0;
     if (g.res[i]) return;
     g.res[i] = 'help'; g.helps++; g.ff += 120; g.costT = 1.7; g.costTxt = "-2'00\""; g.live = 'Ayudaste. Dos minutos menos.';
     const t = this.target(i, true);
@@ -731,7 +800,8 @@ class Component extends DCLogic {
     if (!quiet) { g.grayT = 0.5; g.sadT = 1.8; g.sadI = i; this.sigh(); }
     if (g.act === i) { g.mini = null; g.prog = 0; }
     this.holdStop();
-    if (i === 7) { g.lift.stage = 0; g.off.stuck = false; g.off.wait = 0.5; }
+    if (i === 7) { g.lift.stage = 0; g.lift.up = 0; g.lift.ox = 0; g.off.stuck = false; g.off.wait = 0.5; }
+    // al ignorar, la persona se pierde en la multitud
     if (i === 9 && g.kid.stage === 1) { g.kid.stage = 0; g.kid.moving = false; }
   }
   /* dónde está cada situación y desde dónde se actúa */
@@ -739,14 +809,14 @@ class Component extends DCLogic {
     const g = this.g, L = (s, x) => this.L(s, x);
     if (g.res[i] && !force) return null;
     switch (i) {
-      case 0: return g.dni.picked ? { x: L(0, 1120), y: 640 } : { x: g.dni.x, y: g.dni.y, obj: true };
+      case 0: return g.dni.picked ? { x: L(0, 1105), y: 600 } : { x: g.dni.x, y: g.dni.y, obj: true };
       case 1: return { x: L(1, 150), y: 338, obj: true };
       case 2: return { x: L(1, 985), y: g.ask.y };
       case 3: return { x: L(2, 590), y: 330 };
       case 4: return { x: L(2, 1080), y: 352 };
       case 5: return { x: L(3, 720), y: 262, obj: true };
       case 6: return { x: L(4, 720), y: 655 };
-      case 7: return g.lift.stage === 1 ? { x: g.off.x, y: g.off.y } : { x: g.lift.px, y: g.lift.py };
+      case 7: return { x: g.lift.px + (g.lift.ox || 0), y: g.lift.py - g.lift.up };
       case 8: return { x: g.sen.x, y: g.sen.y };
       case 9: return { x: g.kid.x, y: g.kid.y, kid: true };
     }
@@ -755,14 +825,14 @@ class Component extends DCLogic {
   approach(i) {
     const g = this.g, L = (s, x) => this.L(s, x);
     switch (i) {
-      case 0: return g.dni.picked ? { x: L(0, 1076), y: 640 } : { x: g.dni.x, y: g.dni.y };
+      case 0: { if (!g.dni.picked) return { x: g.dni.x, y: g.dni.y }; const c = g.dniC.reduce((a, b) => (this.dist(a.x, a.y, g.x, g.y) < this.dist(b.x, b.y, g.x, g.y) ? a : b)); return { x: c.x - 50, y: c.y }; }
       case 1: return { x: L(1, 250), y: 362 };
       case 2: return { x: L(1, 900), y: g.ask.y };
       case 3: return { x: L(2, 560), y: 380 };
       case 4: return { x: L(2, 1030), y: 392 };
       case 5: return { x: L(3, 720), y: 340 };
       case 6: return { x: L(4, 712), y: 628 };
-      case 7: return g.lift.stage === 1 ? { x: g.off.x - 50, y: g.off.y } : { x: g.lift.px - 60, y: g.lift.py + 20 };
+      case 7: return { x: g.lift.px - 90, y: g.lift.py + 40 };
       case 8: return { x: L(5, 650), y: 410 };
       case 9: return { x: g.kid.x - 50, y: g.kid.y };
     }
@@ -785,15 +855,20 @@ class Component extends DCLogic {
     if (g.phase !== 'play' || g.paused || !this.stage) return;
     const { sx, sy, x, y } = this.pointerXY(e);
     const m = g.mini;
-    if (m && m.type === 'trace') { this.traceDown(sx - 160, sy - 110); return; }
-    if (m && m.type === 'coin') { m.cx = x; m.cy = y; this.press(); return; }
-    if (m && m.type === 'rh') { this.press(); return; }
+    if (m && m.type === 'trace' && m.pick) { const lx = (sx - 300) / 0.66, ly = (sy - 14) / 0.66; const k = this.DEST.findIndex((q) => Math.hypot(q.x - lx, q.y - ly) < 40); if (k >= 0) { m.sel = k; this.pickDest(k); } return; }
+    if (m && m.type === 'trace') { this.traceDown((sx - 300) / 0.66, (sy - 14) / 0.66); return; }
+    if (m && m.type === 'bag') {
+      const items = this.boxItems(m.box), n = items.length;
+      const k = items.findIndex((_, q) => Math.abs(sx - (640 + (q - (n - 1) / 2) * 84)) < 38 && Math.abs(sy - (m.top ? 82 : 628)) < 40);
+      if (k >= 0) { this.bagGrab(k, x, y, true); return; }
+      if (m.held && !m.mouse) { m.hx = x; m.hy = y; return; }
+      if (!m.held && (m.top ? sy < 150 : sy > 560)) return;
+      if (!m.held) g.mini = null; else return;
+    }
+    if (m && m.type === 'phone') { m.drag = true; m.y0 = sy; m.l0 = m.lower; return; }
+    if (m && m.type === 'stairs') { m.drag = true; m.mouse = true; m.y0 = sy; m.you0 = m.you; return; }
     if (g.stun > 0) return;
     // amague: clics rápidos sobre tu propio personaje
-    if (g.act === 2 && g.ask.contact && Math.hypot(x - g.x, y - (g.y - 36)) < 46) {
-      this.alternate(g.alt.last === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft');
-      return;
-    }
     const i = g.act;
     const t = i >= 0 ? this.target(i) : null;
     if (t && Math.hypot(x - t.x, y - (t.y - (t.obj ? 0 : 36))) < 70) {
@@ -804,22 +879,34 @@ class Component extends DCLogic {
       return;
     }
     const who = g.crowd.find((c) => Math.abs(c.x - x) < 22 && y > c.y - 78 && y < c.y + 6);
+    if (who && g.act === 7 && g.lift.stage === 1 && !g.res[7] && who.seen && !who.rec && !who.blocker && g.recruits.length < 2) {
+      if (this.dist(who.x, who.y, g.x, g.y) < 140) this.recruit(who); else { g.recruitGo = who; g.walkTo = { x: who.x - 40 * Math.sign(who.x - g.x || 1), y: who.y }; }
+      return;
+    }
     if (who && this.dist(who.x, who.y, g.x, g.y) < 160) { who.react = 1.3; who.rtag = 'q'; this.note(660, 0, 0.06, 0.02, 'square', 2000); }
     g.walkTo = { x: Math.min(this.W - 30, Math.max(30, x)), y: Math.min(688, Math.max(318, y)) };
   }
   pointerMove(e) {
     const g = this.g, m = g.mini;
-    if (!m || !this.stage) return;
-    if (m.type === 'coin' && e.pointerType === 'mouse') { const q = this.pointerXY(e); m.cx = q.x; m.cy = q.y; return; }
+    if (!this.stage || g.paused) return;
+    // mirar con el cursor: se guarda en pantalla y se convierte cada cuadro
+    if (e.pointerType === 'mouse') { const q = this.pointerXY(e); g.hoverS = { sx: q.sx, sy: q.sy }; }
+    if (!m) return;
+    if (m.type === 'bag' && m.held && m.mouse) { const q = this.pointerXY(e); m.hx = q.x; m.hy = q.y; return; }
+    if (m.type === 'phone' && m.drag) { const q = this.pointerXY(e); m.lower = Math.max(m.lower, Math.min(1, m.l0 + (q.sy - m.y0) / 110)); if (m.lower >= 1) this.phoneDown(); return; }
+    if (m.type === 'stairs' && m.drag) { const q = this.pointerXY(e); m.you = Math.max(0, Math.min(1, m.you0 + (m.y0 - q.sy) / 300)); return; }
     if (m.type !== 'trace' || !m.drag) return;
     const { sx, sy } = this.pointerXY(e);
-    this.traceMove(sx - 160, sy - 110);
+    this.traceMove((sx - 300) / 0.66, (sy - 14) / 0.66);
   }
   pointerUp() {
     const g = this.g;
+    if (g.paused) return;
     if (g.mouseHold) { g.hold = false; g.mouseHold = false; }
     const m = g.mini;
     if (m && m.type === 'trace' && m.drag) { m.drag = false; m.cur = null; }
+    if (m && m.type === 'bag' && m.held && m.mouse) this.bagRelease();
+    if (m && (m.type === 'phone' || m.type === 'stairs')) m.drag = false;
   }
   /* ---- plano con el mouse: arrastrar por la línea correcta sin salirse ---- */
   segDist(a, b, px, py) {
@@ -832,8 +919,8 @@ class Component extends DCLogic {
     const m = this.g.mini, P = this.TPATH;
     if (m.step >= P.length - 1) return;
     const n = P[m.step];
-    const onSeg = this.segDist(P[m.step], P[m.step + 1], px, py).d < 24;
-    if (Math.hypot(px - n[0], py - n[1]) < 34 || onSeg) { m.drag = true; m.cur = n; this.traceMove(px, py); }
+    const onSeg = this.segDist(P[m.step], P[m.step + 1], px, py).d < 34;
+    if (Math.hypot(px - n[0], py - n[1]) < 48 || onSeg) { m.drag = true; m.cur = n; this.traceMove(px, py); }
   }
   traceMove(px, py) {
     const m = this.g.mini, P = this.TPATH;
@@ -841,8 +928,8 @@ class Component extends DCLogic {
     for (let guard = 0; guard < 6 && m.step < P.length - 1; guard++) {
       const cur = this.segDist(P[m.step], P[m.step + 1], px, py);
       const nxt = m.step + 2 < P.length ? this.segDist(P[m.step + 1], P[m.step + 2], px, py) : null;
-      if (cur.t > 0.98 || Math.hypot(px - P[m.step + 1][0], py - P[m.step + 1][1]) < 20 || (nxt && nxt.d < 22 && cur.t > 0.6)) { this.traceStep(); continue; }
-      if (cur.d > 34) { this.traceFail(); return; }
+      if (cur.t > 0.98 || Math.hypot(px - P[m.step + 1][0], py - P[m.step + 1][1]) < 28 || (nxt && nxt.d < 30 && cur.t > 0.6)) { this.traceStep(); continue; }
+      if (cur.d > 48) { this.traceFail(); return; }
       m.cur = cur.q;
       return;
     }
@@ -865,10 +952,12 @@ class Component extends DCLogic {
   update(dt) {
     const g = this.g;
     g.t += dt;
+    this.runLater(dt);
+    g.sinceHelp += dt;
     if (g.phase === 'play' && !g.paused) g.pt = (g.pt || 0) + dt;
     g.parts = g.parts.filter((p) => (p.t += dt) < p.life);
     g.parts.forEach((p) => { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 380 * dt; });
-    ['warmT', 'grayT', 'glowT', 'hopT', 'squashT', 'bumpT', 'popT', 'costT', 'sadT', 'readerFlash', 'safeT', 'cutT', 'slipT'].forEach((k) => { if (g[k] > 0) g[k] -= dt; });
+    ['warmT', 'grayT', 'glowT', 'hopT', 'squashT', 'bumpT', 'popT', 'costT', 'sadT', 'readerFlash', 'safeT', 'cutT', 'slipT', 'lookPulse'].forEach((k) => { if (g[k] > 0) g[k] -= dt; });
     if (g.mini && g.mini.shake > 0) g.mini.shake -= dt;
     if (g.stopT > 0) { g.stopT -= dt; return; }
     this.body = this.bodies();
@@ -890,7 +979,9 @@ class Component extends DCLogic {
     this.NOTIFS.forEach(([th, kind]) => { if (g.pt >= th && !g.peeked[th]) { g.peeked[th] = true; g.notifQ.push({ kind, at: g.pt }); } });
     g.notifQ = g.notifQ.filter((n) => g.pt - n.at < 20);  // los avisos viejos se descartan
     g.peekT -= dt;
-    const busy = !!g.mini || (g.hold && g.prog > 0) || g.stun > 0 || g.inRange || g.near > 0.6;
+    if (g.interrupt) { g.interrupt = false; g.notifQ.unshift({ kind: Math.random() < 0.5 ? 'group' : 'angry', at: g.pt }); g.peekT = Math.min(g.peekT, -2.5); g.forceT = 2.6; }
+    if (g.forceT > 0) g.forceT -= dt;
+    const busy = !(g.forceT > 0) && (!!g.mini || (g.hold && g.prog > 0) || g.stun > 0 || g.inRange || g.near > 0.6 || g.sinceHelp < 1.4);
     if (busy && g.peekT > 0) g.peekT = 0;
     if (!busy && g.peekT <= -2.5 && g.notifQ.length) { g.peekKind = g.notifQ.shift().kind; g.unread = (g.unread || 0) + (g.peekKind === 'subte' || g.peekKind === 'clock' || g.peekKind === 'late' ? 0 : 1); g.newT = 1.2; g.peekT = 2.6; g.buzzT = 0; this.ding(); if (!this.reduced) g.shakeT = Math.max(g.shakeT, 0.25); }
     if (g.peekT > 0) { g.buzzT -= dt; if (g.buzzT <= 0) { g.buzzT = 0.75; this.vibrate(); } }
@@ -906,8 +997,8 @@ class Component extends DCLogic {
       let aim = g.walkTo, wait = false;
       const L5 = this.L(5, 0);
       // cruzar los molinetes por un carril
-      if (g.walkTo.x > L5 + 768 && g.x < L5 + 770 && g.x > L5 + 400) {
-        const ly = g.res[8] === 'help' && g.sen.x > L5 + 790 ? 410 : 654;
+      if (g.walkTo.x > L5 + 790 && g.x < L5 + 770 && g.x > L5 + 400) {
+        const ly = g.sen.paid && g.sen.x > L5 + 760 ? 410 : 654;
         // por el molinete que anda se va al final de la fila, no adelante
         const waiting = g.queue.filter((q) => q.state === 'wait' && q.x < L5 + 690);
         const back = ly === 654 && waiting.length && !g.queued ? Math.min(...waiting.map((q) => q.x)) - 40 : L5 + 652;
@@ -921,18 +1012,18 @@ class Component extends DCLogic {
       }
       // volver para atrás por los molinetes: también por un carril
       if (g.walkTo.x < L5 + 700 && g.x > L5 + 690 && g.x < L5 + 840) {
-        const ly = Math.abs(g.y - 410) < Math.abs(g.y - 654) && g.res[8] === 'help' ? 410 : 654;
+        const ly = Math.abs(g.y - 410) < Math.abs(g.y - 654) && g.sen.paid ? 410 : 654;
         aim = Math.abs(g.y - ly) > 6 && g.x > L5 + 770 ? { x: Math.max(g.x, L5 + 800), y: ly } : { x: L5 + 660, y: ly };
       }
       const wx = aim.x - g.x, wy = aim.y - g.y, wd = Math.hypot(wx, wy);
-      if (aim === g.walkTo && wd < 6) g.walkTo = null; else if (!wait && wd > 0.5) { dx = wx / wd; dy = wy / wd; }
+      if (aim === g.walkTo && wd < Math.max(6, (this.props.speed ?? 230) * dt)) g.walkTo = null; else if (!wait && wd > 0.5) { dx = wx / wd; dy = wy / wd; }
     }
     const px0 = g.x, py0 = g.y;
     g.moving = false;
     if (g.mini) this.updateMini(dt, dx, dy);
     else if (dx || dy) {
       const len = Math.hypot(dx, dy);
-      const sp = (this.props.speed ?? 230) * dt;
+      const sp = (this.props.speed ?? 230) * dt * (g.kid.stage === 1 && !g.res[9] ? 0.62 : 1);
       const nx = Math.min(this.W - 20, Math.max(20, g.x + (dx / len) * sp));
       const ny = Math.min(688, Math.max(318, g.y + (dy / len) * sp));
       if (this.free(nx, ny, g.x, g.y)) { g.x = nx; g.y = ny; g.dodge = 0; }
@@ -974,7 +1065,7 @@ class Component extends DCLogic {
       const d = this.dist(g.x, g.y, tgt.x, tgt.y);
       g.near = Math.max(0, 1 - d / 520);
       g.beatT -= dt;
-      if (g.near > 0.05 && g.beatT <= 0) { g.beatT = 1.6 - g.near * 0.6; this.heartbeat(g.near); }
+      if (g.near > 0.05 && g.beatT <= 0 && g.act >= 0 && g.seen[g.act]) { g.beatT = 1.6 - g.near * 0.6; this.heartbeat(g.near); }
       if (g.inRange && g.noticed !== g.act) { g.noticed = g.act; this.chime(); }
     } else g.near = 0;
     const L5 = this.L(5, 0);
@@ -1014,7 +1105,8 @@ class Component extends DCLogic {
   updateCam(dt) {
     const g = this.g, vw = this.viewW(), vh = 720 / this.Z();
     const tx = Math.min(this.W - vw / 2, Math.max(vw / 2, g.x + g.face * 70));
-    const ty = Math.min(720 - vh / 2, Math.max(vh / 2, g.y - 80));
+    const look = g.mini && g.mini.type === 'trace';
+    const ty = Math.min(720 - vh / 2, Math.max(vh / 2, g.y - (look ? 130 : 80)));
     if (!g.camInit) { g.camX = tx; g.camY = ty; g.camInit = true; return; }
     g.camX += (tx - g.camX) * Math.min(1, dt * 3.2);
     g.camY += (ty - g.camY) * Math.min(1, dt * 3.2);
@@ -1168,6 +1260,18 @@ class Component extends DCLogic {
   }
 
   /* ================= situaciones ================= */
+  // mirar: quedarte quieto cerca (o dejar el cursor encima) hace que la persona se vea nítida y se entienda qué necesita
+  lookAt(o, dt, r) {
+    const g = this.g;
+    const d = this.dist(g.x, g.y, o.x, o.y);
+    let hov = false;
+    if (g.hoverS) { const Z = this.Z(), hx = g.camX + (g.hoverS.sx - 640) / Z, hy = g.camY + (g.hoverS.sy - 360) / Z; hov = Math.hypot(hx - o.x, hy - (o.y - 36)) < 34 && d < 420; }
+    const still = d < (r || 200) && !g.moving && g.stun <= 0;
+    if (still || hov) o.look = Math.min(1, (o.look || 0) + dt / (still ? 0.7 : 1.3));
+    else if (!o.seen) o.look = Math.max(0, (o.look || 0) - dt * 0.6);
+    if (o.look >= 1 && !o.seen) { o.seen = true; return true; }
+    return false;
+  }
   events(dt) {
     const g = this.g, L = (s, x) => this.L(s, x);
     // la situación sin resolver más cercana
@@ -1182,19 +1286,29 @@ class Component extends DCLogic {
     if (best !== g.act) { g.prog = 0; this.holdStop(); }
     g.act = best;
     g.inRange = false;
-    let holding = false;
-    const holdAt = (i, cond) => {
-      if (g.act !== i) return false;
-      if (g.hold && cond && !g.moving) {
-        holding = true;
-        if (!this.holdOsc) this.holdStart();
-        g.prog += dt / this.holdDur(i); this.holdSet(g.prog);
-        if (g.prog >= 1) { g.prog = 0; this.holdStop(); return true; }
-      } else if (g.prog > 0) g.prog = Math.max(0, g.prog - dt * 2);
-      return false;
-    };
+    // mirar a quien está más cerca
+    if (best >= 0 && !g.seen[best]) {
+      const t = this.target(best), o = { x: t.x, y: t.y + (t.obj ? 36 : 0), look: g.lookT[best], seen: false };
+      if (this.lookAt(o, dt, best === 3 ? 260 : 210)) { g.seen[best] = true; g.lookTaught = true; this.chime(); g.noticed = -1; }
+      // a veces el celular vibra justo cuando estabas por ver a alguien: se pierde lo que ibas mirando
+      g.lookInt = g.lookInt || {};
+      if (o.look > 0.3 && o.look < 0.6 && !g.lookInt[best] && g.pt > 12 && g.peekT <= -2.5) { g.lookInt[best] = true; if (Math.random() < 0.45) { o.look = 0; g.interrupt = true; } }
+      g.lookT[best] = o.look;
+    }
     const near = (i) => { const a = this.approach(i); return a && this.dist(g.x, g.y, a.x, a.y) < this.range(i); };
-    // 0 · documento pateado
+    if (g.seen.some((v) => v)) g.verbs.mirar = true;
+    // cualquiera puede ganar definición si lo mirás (y la pierde unos segundos después)
+    const lookFade = (o, r) => {
+      if (o.seen) { o.seenT -= dt; if (o.seenT <= 0) { o.seen = false; o.look = 0; } return; }
+      if (Math.abs(o.x - g.x) < 300 && this.lookAt(o, dt, r)) o.seenT = 7;
+    };
+    g.crowd.forEach((c) => lookFade(c, 140));
+    g.guards.forEach((q) => lookFade(q, 160));
+    lookFade(g.off, 160);
+    if (!g.cleaner.seen && Math.abs(g.cleaner.x - g.x) < 400 && this.lookAt(g.cleaner, dt, 220)) { g.cleaner.seenT = 1e9; this.note(784, 0, 0.06, 0.02, 'square', 2600); }
+    // para pedir ayuda con la silla, la gente cerca se detiene
+    if (g.lift.stage === 1 && !g.res[7]) g.crowd.forEach((c) => { if (!c.idle && this.dist(c.x, c.y, g.x, g.y) < 170) c.react = Math.max(c.react, 0.4); });
+    // 0 · documento pateado: levantarlo es fácil, lo difícil es encontrar a quien se le cayó
     const D = g.dni;
     if (!g.res[0]) {
       if (!D.picked) {
@@ -1206,17 +1320,22 @@ class Component extends DCLogic {
         D.x += D.vx * dt; D.y += D.vy * dt; D.rot += D.vx * dt * 0.6;
         if (D.x < L(0, 640) || D.x > L(0, 800)) { D.vx *= -1; D.x = Math.min(L(0, 800), Math.max(L(0, 640), D.x)); }
         if (D.y < 470 || D.y > 684) { D.vy *= -1; D.y = Math.min(684, Math.max(470, D.y)); }
-        if (g.act === 0) g.inRange = d < 120;
-        if (holdAt(0, d < 44)) { D.picked = true; D.ownerOn = true; this.sfx('papel', { vol: 1 }); g.noticed = -1; g.squashT = 0.15; }
-      } else if (g.act === 0) g.inRange = this.dist(g.x, g.y, L(0, 1120), 640) < 120;
+        if (g.act === 0) g.inRange = d < 60;
+        // al quedarte quieto encima, lo levantás y va a tu billetera
+        if (g.act === 0 && d < 46 && g.seen[0] && !g.moving) { D.pickT = (D.pickT || 0) + dt; if (D.pickT > 0.35) { D.picked = true; D.ownerOn = true; g.inv.dni = 1; this.sfx('papel', { vol: 1 }); g.noticed = -1; g.squashT = 0.15; } } else D.pickT = 0;
+      } else {
+        g.dniC.forEach((c) => { c.shrug = Math.max(0, c.shrug - dt); if (this.lookAt(c, dt, 150)) this.note(880, 0, 0.05, 0.02, 'square', 2600); });
+        if (g.act === 0) g.inRange = g.dniC.some((c) => this.dist(g.x, g.y, c.x, c.y) < 95);
+      }
       if (g.x > L(0, 1260) && !D.picked) this.ignore(0);
+      if (D.picked && g.x > L(1, 200)) { g.inv.dni = 0; this.ignore(0); }
     }
-    // 1 · persona durmiendo en un rincón: dejarle un café y taparla
+    // 1 · persona durmiendo: taparla despacio y dejarle un café sin despertarla
     if (!g.res[1]) {
       if (g.act === 1) g.inRange = near(1);
-      if (holdAt(1, g.inRange)) this.help(1);
       if (g.x > L(1, 520)) this.ignore(1);
     }
+    if (g.stir > 0) g.stir -= dt;
     // 2 · alguien pregunta por la línea y se te pone adelante
     const Q = g.ask;
     if (!g.res[2]) {
@@ -1224,31 +1343,56 @@ class Component extends DCLogic {
       Q.y += Math.max(-step, Math.min(step, g.y - Q.y)); Q.y = Math.max(330, Math.min(688, Q.y));
       Q.moving = Math.abs(Q.y - prev) > 0.5;
       Q.contact = g.x > L(1, 880) && g.x < L(1, 1060) && Math.abs(g.y - Q.y) < 80;
+      if (Q.contact) g.seen[2] = true;
       if (g.act === 2) g.inRange = Q.contact;
       if (g.x > L(1, 1080)) this.ignore(2);
     } else { const prev = Q.y; Q.y += (330 - Q.y) * Math.min(1, dt * 2); Q.moving = Math.abs(Q.y - prev) > 0.5; Q.contact = false; }
-    // 3 · artista
+    // 3 · artista: acompañar con palmas; si sostenés el ritmo, se suma más gente
     if (!g.res[3]) {
-      if (g.act === 3) g.inRange = this.dist(g.x, g.y, L(2, 590), 330) < 160;
+      const dA = this.dist(g.x, g.y, L(2, 590), 330);
+      if (g.act === 3) g.inRange = dA < 220;
+      // si te quedás a escuchar, otros también se detienen
+      if (g.seen[3] && dA < 240 && !g.moving) { g.art.listen = (g.art.listen || 0) + dt; if (g.art.listen > 1.4 * (g.fans.length + 1) && g.fans.length < 4) this.addFan(); }
       if (g.x > L(2, 880)) this.ignore(3);
     }
-    // 4 · alguien buscando en la basura: compartir algo de comer
+    g.fans.forEach((f) => { const d = this.dist(f.x, f.y, f.tx, f.ty); if (d > 3) { f.x += (f.tx - f.x) / d * Math.min(d, 110 * dt); f.y += (f.ty - f.y) / d * Math.min(d, 110 * dt); f.moving = true; } else f.moving = false; });
+    // 4 · alguien buscando en la basura: darle algo en la mano
     if (!g.res[4]) {
       if (g.act === 4) g.inRange = near(4);
-      if (holdAt(4, g.inRange)) { g.trash.up = true; this.sfx('papel', { rate: 1.2 }); this.help(4); }
       if (g.x > L(3, 60)) this.ignore(4);
     }
-    // 5 · pelea: apretar el botón de emergencia (acercarse a separarlos te empuja)
+    if (g.trash.drop) { const T = g.trash.drop; T.t += dt; if (T.t > 1.8) g.trash.up = true; }
+    // te quedaste sin desayuno: más adelante se nota
+    if (g.gave[4] === 'food' && g.hungryT < 0 && g.x > L(5, 200)) { g.hungryT = 2.2; this.note(196, 0, 0.18, 0.03, 'triangle', 800); this.note(174.6, 0.2, 0.22, 0.03, 'triangle', 800); }
+    if (g.hungryT > 0) g.hungryT -= dt;
+    if (g.sleep && g.sleep.manta && g.coldT == null && g.x > L(4, 200)) { g.coldT = 2.4; this.note(220, 0, 0.12, 0.03, 'triangle', 900); }
+    if (g.coldT > 0) g.coldT -= dt;
+    // 5 · pelea: quien filma tapa el botón; podés pedirle que llame a alguien, o llegar al botón
     const F = g.fight;
     F.t += dt;
     if (F.phase === 0) {
       if (Math.floor(F.t / 0.55) !== Math.floor((F.t - dt) / 0.55) && Math.abs(g.x - F.ax) < 900) this.thump();
       const fx = (F.ax + F.bx) / 2;
-      if (this.dist(g.x, g.y, fx, F.y) < 70 && g.stun <= 0) { g.x -= 46 * Math.sign(fx - g.x || 1); g.stun = 0.35; g.shakeT = this.reduced ? 0 : 0.25; this.bump(); }
+      if (this.dist(g.x, g.y, fx, F.y) < 70 && g.stun <= 0) { if (g.walkTo) g.walkTo = { x: g.walkTo.x, y: F.y + (g.y >= F.y ? 110 : -110) }; g.x -= 46 * Math.sign(fx - g.x || 1); g.stun = 0.35; g.shakeT = this.reduced ? 0 : 0.25; this.bump(); }
+      if (Math.abs(g.x - fx) < 520) g.seen[5] = true;
+    }
+    const blocker = g.crowd.find((c) => c.blocker);
+    if (blocker) {
+      // si lo empujás un rato se corre un poco
+      if (!blocker.called && blocker.x < L(3, 800) && this.dist(g.x, g.y, blocker.x, blocker.y) < 34 && g.moving === false && (g.keys.ArrowUp || g.keys.ArrowRight || g.keys.ArrowLeft || g.walkTo)) { blocker.push = (blocker.push || 0) + dt; if (blocker.push > 0.9) { blocker.x += 46; blocker.push = 0; blocker.react = 0.9; blocker.rtag = 'ex'; } }
+      if (blocker.called) { blocker.rec = false; blocker.phone = false; const tx = L(3, 1420), d = tx - blocker.x; blocker.x += Math.sign(d) * Math.min(Math.abs(d), 200 * dt); blocker.y += (420 - blocker.y) * Math.min(1, dt * 2); blocker.moving = Math.abs(d) > 2; }
+    }
+    // el cuadro del celular: de quien filma hacia la pelea; si te parás adentro, te ve en su pantalla
+    g.inFrame = false;
+    if (blocker && !blocker.called && !g.res[5] && F.phase === 0) {
+      const fx2 = (F.ax + F.bx) / 2, x0 = blocker.x + 30, y0 = blocker.y - 10;
+      const t = (g.x - x0) / (fx2 - 90 - x0);
+      if (t > 0 && t < 1) { const ly = y0 + (F.y - y0) * t; g.inFrame = Math.abs(g.y - ly) < 40 + t * 30; }
+      g.frameT = g.inFrame && !g.moving && g.seen[5] ? (g.frameT || 0) + dt : Math.max(0, (g.frameT || 0) - dt);
+      if (g.frameT > 1.1) { g.frameT = 0; this.phoneDown(); }
     }
     if (!g.res[5]) {
       if (g.act === 5) g.inRange = near(5);
-      if (holdAt(5, g.inRange)) { this.siren(); F.phase = 1; F.guard = { x: L(3, 1380), y: 420, face: -1, moving: true }; this.help(5); }
       if (g.x > L(3, 1200)) this.ignore(5);
     }
     if (F.phase === 1 && F.guard) {
@@ -1258,122 +1402,295 @@ class Component extends DCLogic {
     }
     // se separan y cada uno se va por su lado; desaparecen recién fuera de cuadro
     if (F.phase === 2) { F.ax -= 90 * dt; F.bx += 90 * dt; if (F.t > 2 && !this.visible(F.ax, 60) && !this.visible(F.bx, 60)) F.phase = 3; }
-    // 6 · vendedor con su hijo
-    // el hijo no te agarra: te mira y extiende la mano
+    // 6 · vendedor con su hijo: comprarle algo, y el chico te da el caramelo
     const V = g.vend;
     V.looking = !g.res[6] && this.dist(g.x, g.y, V.kx, V.ky) < 170;
     if (!g.res[6]) {
       if (g.act === 6) g.inRange = this.dist(g.x, g.y, L(4, 720), 655) < 150;
       if (g.x > L(4, 990)) this.ignore(6);
     }
-    // 7 · ascensor fuera de servicio: buscar al oficial y traerlo
+    if (g.candy) { g.candy.t += dt; if (g.candy.stage === 'have' && (g.candy.t > 9 || this.dist(g.x, g.y, V.kx, V.ky) > 320)) { g.candy.stage = 'kept'; g.inv.candy = 0; } }
+    // 7 · ascensor roto: hace falta más gente para subir la silla por la escalera
     const A = g.lift, O = g.off;
     if (!g.res[7]) {
-      if (g.act === 7) g.inRange = near(7);
-      if (A.stage === 2) {
-        const d = this.dist(O.x, O.y, g.x, g.y);
-        O.stuck = d > (O.stuck ? 220 : 380);
-        if (!O.stuck) { const tx = g.x - g.face * 46, ty = g.y + 6, dd = this.dist(O.x, O.y, tx, ty); if (dd > 6) { O.x += (tx - O.x) / dd * Math.min(dd, 205 * dt); O.y += (ty - O.y) / dd * Math.min(dd, 205 * dt); O.face = tx > O.x ? 1 : -1; O.moving = true; } else O.moving = false; }
-        else O.moving = false;
-        if (this.dist(O.x, O.y, A.px, A.py) < 150) { A.stage = 3; this.help(7); }
-      }
+      if (g.act === 7) g.inRange = near(7) || (A.stage === 1 && g.crowd.some((c) => !c.recruit && !c.rec && !c.blocker && this.dist(c.x, c.y, g.x, g.y) < 110));
+      if (A.stage === 1 && g.recruits.length >= 2 && g.recruits.every((r) => r.there)) { A.stage = 2; this.chime(); }
       if (g.x > L(5, 80)) this.ignore(7);
     }
-    if (A.stage === 1 && this.dist(g.x, g.y, O.x, O.y) < 220) { O.moving = false; O.face = g.x > O.x ? 1 : -1; }
-    else if (A.stage < 2) {
-      O.wait -= dt;
-      if (O.wait <= 0) {
-        const dd = this.dist(O.x, O.y, O.tx, O.ty);
-        if (dd < 4) { O.wait = 2 + Math.random() * 2.5; O.tx = L(4, 100) + Math.random() * 420 - (Math.random() < 0.3 ? 300 : 0); O.ty = 420 + Math.random() * 240; O.moving = false; }
-        else { O.x += (O.tx - O.x) / dd * Math.min(dd, 70 * dt); O.y += (O.ty - O.y) / dd * Math.min(dd, 70 * dt); O.face = O.tx > O.x ? 1 : -1; O.moving = true; }
-      } else O.moving = false;
-    }
-    if (A.stage === 3) { const tx = A.px - 40, ty = A.py + 10, dd = this.dist(O.x, O.y, tx, ty); if (dd > 3) { O.x += (tx - O.x) / dd * Math.min(dd, 90 * dt); O.y += (ty - O.y) / dd * Math.min(dd, 90 * dt); O.moving = true; O.face = 1; } else { O.moving = false; O.face = 1; } }
-    // 8 · la señora del molinete
+    const spots = [[A.px - 40, A.py + 26], [A.px + 34, A.py + 22]];
+    g.recruits.forEach((r, k) => {
+      const sp = spots[k] || spots[0];
+      const tx = sp[0] + (A.ox || 0), ty = sp[1] - A.up, d = this.dist(r.x, r.y, tx, ty);
+      const v = 120 + g.helps * 25;
+      if (d > 3) { r.x += (tx - r.x) / d * Math.min(d, v * dt); r.y += (ty - r.y) / d * Math.min(d, v * dt); r.moving = true; r.face = tx > r.x ? 1 : -1; } else { r.moving = false; r.there = true; r.face = k ? -1 : 1; }
+    });
+    if (A.stage === 3) { A.up += 30 * dt; A.ox = (A.ox || 0) + 60 * dt; if (A.up > 76) A.fade = Math.max(0, A.fade - dt * 0.8); }
+    g.recruits.forEach((r) => { if (r.tagT > 0) r.tagT -= dt; });
+    if (g.recruitGo) { const c = g.recruitGo; if (!g.crowd.includes(c) || A.stage !== 1) g.recruitGo = null; else if (this.dist(c.x, c.y, g.x, g.y) < 140) this.recruit(c); }
+    O.wait -= dt;
+    if (O.wait <= 0) {
+      const dd = this.dist(O.x, O.y, O.tx, O.ty);
+      if (dd < 4) { O.wait = 2 + Math.random() * 2.5; O.tx = L(4, 100) + Math.random() * 420 - (Math.random() < 0.3 ? 300 : 0); O.ty = 420 + Math.random() * 240; O.moving = false; }
+      else { O.x += (O.tx - O.x) / dd * Math.min(dd, 70 * dt); O.y += (O.ty - O.y) / dd * Math.min(dd, 70 * dt); O.face = O.tx > O.x ? 1 : -1; O.moving = true; }
+    } else O.moving = false;
+    // 8 · la señora del molinete: prestarle tu SUBE y pasar a su ritmo
+    const S = g.sen;
     if (!g.res[8]) {
-      if (g.act === 8) g.inRange = near(8);
-      if (holdAt(8, g.inRange)) this.help(8);
-      if (g.x > L(5, 770)) this.ignore(8);
-    } else if (g.res[8] === 'help' && !g.sen.gone) { g.sen.x += 190 * dt; g.sen.y += (400 - g.sen.y) * Math.min(1, dt * 3); if (g.sen.x > L(5, 900) && !this.visible(g.sen.x, 60)) g.sen.gone = true; }
-    // 9 · niño que perdió de vista a su acompañante
+      if (g.act === 8) g.inRange = near(8) && !S.paid;
+      if (S.paid) {
+        // camina solo si vas con ella; si te adelantás, se queda
+        const d = this.dist(g.x, g.y, S.x, S.y), ahead = g.x > S.x + 60;
+        const go = d < 150 && !ahead;
+        S.wait = go ? 0 : S.wait + dt;
+        if (go) { S.x += 62 * dt; S.y += (400 - S.y) * Math.min(1, dt * 3); S.moving = true; } else S.moving = false;
+        S.left = ahead && d > 120;
+        if (S.x > L(5, 820)) { g.verbs.acompanar = true; this.help(8); }
+      } else if (g.x > L(5, 770)) this.ignore(8);
+    } else if (g.res[8] === 'help' && !S.gone) { S.x += 70 * dt; S.moving = true; S.y += (400 - S.y) * Math.min(1, dt * 3); if (S.x > L(5, 900) && !this.visible(S.x, 60)) S.gone = true; }
+    // 9 · niño perdido: acercarte despacio, entender a quién busca y llevarlo de la mano
     const K = g.kid;
     K.t += dt;
+    g.kidC.forEach((c) => { c.shrug = Math.max(0, c.shrug - dt); if (K.stage === 1) this.lookAt(c, dt, 150); });
     if (!g.res[9]) {
       if (K.stage === 0) {
         K.face = Math.floor(K.t / 0.9) % 2 ? 1 : -1;
-        if (g.act === 9) g.inRange = this.dist(g.x, g.y, K.x, K.y) < 90;
-        if (holdAt(9, g.inRange)) { K.stage = 1; this.chime(); }
+        const d = this.dist(g.x, g.y, K.x, K.y);
+        // si llegás de golpe se asusta y retrocede
+        if (!g.seen[9] && g.moving && d < 64 && K.back <= 0) { K.back = 0.8; K.x += 26 * Math.sign(K.x - g.x || 1); this.note(523, 0, 0.08, 0.02, 'triangle', 1500); }
+        if (K.back > 0) K.back -= dt;
+        K.calm = g.seen[9];
+        if (g.act === 9) g.inRange = d < 90;
+        // ya tranquilo, si te quedás a su lado te da la mano
+        if (K.calm && d < 90 && !g.moving) { K.reach = (K.reach || 0) + dt; if (K.reach > 1) { K.stage = 1; g.verbs.acompanar = true; this.chime(); g.noticed = -1; } } else K.reach = 0;
       } else if (K.stage === 1) {
+        K.follow += dt;
+        const d = this.dist(K.x, K.y, g.x, g.y);
+        K.lost = d > 170 ? K.lost + dt : 0;
         const tx = g.x - g.face * 40, ty = g.y + 8, dd = this.dist(K.x, K.y, tx, ty);
-        if (dd > 6) { K.x += (tx - K.x) / dd * Math.min(dd, 210 * dt); K.y += (ty - K.y) / dd * Math.min(dd, 210 * dt); K.face = tx > K.x ? 1 : -1; K.moving = true; } else K.moving = false;
-        const staff = g.guards.concat([g.off]);
-        if (staff.some((s) => this.dist(s.x, s.y, K.x, K.y) < 100)) { K.stage = 2; K.moving = false; this.help(9); K.parent = { x: this.W + 40, y: K.y, moving: true }; }
+        const nkx = K.x + (tx - K.x) / Math.max(dd, 1e-3) * Math.min(dd, 120 * dt), nky = K.y + (ty - K.y) / Math.max(dd, 1e-3) * Math.min(dd, 120 * dt);
+        const gateZone = nkx > L(5, 600) && nkx < L(5, 900);
+        if (dd > 6 && d < 170 && (!gateZone || this.free(nkx, nky, K.x, K.y))) { K.x = nkx; K.y = nky; K.face = tx > K.x ? 1 : -1; K.moving = true; } else K.moving = false;
+        if (g.act === 9) g.inRange = false;
+        // al llegar con el niño junto a alguien que ya miraste: si es quien lo acompañaba, corre hacia esa persona
+        g.kidC.forEach((c) => {
+          if (!c.seen || this.dist(K.x, K.y, c.x, c.y) > 120 || this.dist(g.x, g.y, c.x, c.y) > 150) return;
+          if (c.parent) { K.stage = 2; K.moving = false; g.kidC = g.kidC.filter((q) => q !== c); K.parent = { x: c.x, y: c.y, row: c.row, moving: true }; this.help(9); }
+          else if (!c.tried) { c.tried = true; c.shrug = 1.4; this.note(300, 0, 0.1, 0.03, 'triangle', 900); }
+        });
       }
     }
-    if (K.stage === 2 && K.parent) { const P = K.parent, tx = K.x + 40, d = tx - P.x; P.x += Math.sign(d) * Math.min(Math.abs(d), 150 * dt); P.moving = Math.abs(d) > 2; }
-    if (!holding) this.holdStop();
+    if (K.stage === 2 && K.parent) { const P = K.parent, tx = K.x + 30, d = tx - P.x; P.x += Math.sign(d) * Math.min(Math.abs(d), 90 * dt); P.moving = Math.abs(d) > 2; }
+    this.holdStop();
   }
   updateMini(dt, dx, dy) {
     const g = this.g, m = g.mini;
-    if (m.type === 'rh') {
-      if (dx || dy) { g.art.fails = m.fails || 0; g.prog = 0; g.mini = null; return; }
+    if (m.type === 'bag') {
       m.t += dt;
-      // si el ritmo cuesta, alcanza con mantener apretado
-      if ((m.fails || 0) >= 2 && g.hold) { m.holdT = (m.holdT || 0) + dt; g.prog = m.holdT / 1.6; if (m.holdT >= 1.6) { g.art.coin = true; this.help(3); return; } }
-      const T = (i) => 0.9 + i * 0.6;
-      for (let i = 0; i < 4; i++) {
-        if (!m.ticked[i] && m.t >= T(i)) { m.ticked[i] = true; this.tick(); }
-        if (!m.judged[i] && m.t > T(i) + 0.2) m.judged[i] = 'miss';
-      }
-      if (m.t > T(3) + 0.45) {
-        const hits = m.judged.filter((j) => j === 'hit').length;
-        if (hits >= 3) { g.art.coin = true; this.sfx('papel', { rate: 1.3 }); this.help(3); }
-        else { g.mini = { type: 'rh', t: 0, judged: [false, false, false, false], ticked: [false, false, false, false], fails: (m.fails || 0) + 1 }; this.oops(); }
-      }
+      if (!m.held) return;
+      if (!m.mouse) { m.hx += dx * 160 * dt; m.hy += dy * 160 * dt; const d0 = this.dist(m.hx, m.hy, g.x, g.y - 40); if (d0 > 170) { m.hx = g.x + (m.hx - g.x) * 170 / d0; m.hy = g.y - 40 + (m.hy - g.y + 40) * 170 / d0; } }
+      const v = Math.hypot(m.hx - m.px, m.hy - m.py) / Math.max(dt, 1e-3);
+      m.spd += (v - m.spd) * Math.min(1, dt * 10);
+      m.px = m.hx; m.py = m.hy;
+      const T = this.bagTarget(m.held, m.hx, m.hy);
+      m.tgt = T;
+      // la manta, despacio: si la tirás rápido se despierta
+      const slowT = this.bagTargets(m.held).find((q) => q.slow && this.dist(m.hx, m.hy, q.x, q.y) < 95);
+      if (slowT && m.spd > 340) { m.held = null; m.tgt = null; g.stir = 1.6; this.oops(); return; }
+      if (T && T.mode === 'hold') { m.accT += dt; if (m.accT >= T.acc) this.bagApply(T, m.held); }
+      else m.accT = Math.max(0, m.accT - dt * 2);
+      return;
     }
-    if (m.type === 'coin') {
-      m.t = (m.t || 0) + dt;
-      if (m.t > 14) { g.mini = null; return; }
-      m.cx = Math.min(this.W, Math.max(0, m.cx + dx * 220 * dt));
-      m.cy = Math.min(700, Math.max(80, m.cy + dy * 220 * dt));
+    if (m.type === 'phone') {
+      if (m.lower >= 1) return;
+      if (dx || (dy < 0)) { g.mini = null; return; }
+      if (dy > 0) m.lower = Math.min(1, m.lower + dt * 1.6);
+      if (m.lower >= 1) this.phoneDown();
+      return;
     }
+    if (m.type === 'stairs') {
+      const A = g.lift;
+      m.t += dt;
+      // ella cuenta uno, dos, tres con la mano; en el "tres" suben todos juntos un escalón
+      const ph = m.t % 2.2, pushing = ph >= 1.2 && m.team < 1;
+      m.count = ph < 1.2 ? Math.floor(ph / 0.4) + 1 : 0;
+      if (Math.floor((m.t - dt) / 0.4) !== Math.floor(m.t / 0.4) && ph < 1.2) this.tick();
+      if (pushing) m.team = Math.min(1, m.team + 0.25 * dt);
+      if (!m.drag && (dy || dx)) m.you = Math.max(0, Math.min(1, m.you + (dy < 0 || dx > 0 ? 1 : -1) * 0.27 * dt));
+      const diff = m.you - m.team;
+      if (Math.abs(diff) > 0.1) m.tilt += Math.sign(diff) * dt * 0.9; else m.tilt -= Math.sign(m.tilt) * Math.min(Math.abs(m.tilt), dt * 1.6);
+      const st = Math.floor(m.team * 4 + 1e-6);
+      if (st > m.stepDone && Math.abs(diff) <= 0.1) { m.stepDone = st; this.thump(); this.note(392 + st * 70, 0, 0.1, 0.035, 'square', 1800); }
+      if (Math.abs(m.tilt) > 1) { const back = Math.max(0, m.stepDone) / 4; m.team = back; m.you = back; m.tilt = 0; m.wob = 0.6; m.t = 0; this.oops(); g.shakeT = this.reduced ? 0 : 0.2; }
+      if (m.wob > 0) m.wob -= dt;
+      A.up = m.team * 58; A.ox = m.team * 128;
+      // vos empujás desde atrás
+      g.x = A.px + A.ox - 46; g.y = A.py - A.up + 18; g.face = 1;
+      if (m.team >= 1 && Math.abs(diff) < 0.12) { A.stage = 3; g.mini = null; g.verbs.juntos = true; this.help(7); }
+    }
+  }
+  /* ---- mochila y billetera: lo que llevás encima, y a quién le sirve ---- */
+  boxItems(box) { const g = this.g; return (box === 'mochila' ? ['manta', 'cafe', 'food', 'water', 'candy'] : ['dni', 'sube', 'coins', 'bill']).filter((id) => g.inv[id] > 0); }
+  bagTargets(id) {
+    const g = this.g, L = (s, x) => this.L(s, x), out = [];
+    const sn = (k) => g.seen[k];
+    if (!g.res[1] && sn(1) && (id === 'manta' || id === 'cafe')) out.push(id === 'manta' ? { who: 1, x: L(1, 150), y: 334, r: 48, mode: 'drop', slow: true } : { who: 1, x: L(1, 214), y: 352, r: 26, mode: 'drop' });
+    if (!g.res[3] && sn(3) && (id === 'coins' || id === 'bill')) out.push({ who: 3, x: L(2, 602), y: 326, r: 30, mode: 'drop' });
+    if (!g.res[4] && sn(4) && !g.trash.drop && ['food', 'water', 'coins', 'bill'].includes(id)) out.push({ who: 4, x: L(2, 1062), y: 316, r: 28, mode: 'hold', acc: 1.1 });
+    if (!g.res[6] && sn(6) && (id === 'coins' || id === 'bill')) out.push({ who: 6, x: L(4, 746), y: 611, r: 26, mode: 'hold', acc: 0.6 });
+    if (id === 'candy' && g.res[6] === 'help') out.push({ who: 'kid6', x: g.vend.kx + 10, y: g.vend.ky - 38, r: 24, mode: 'hold', acc: 0.6 });
+    if (!g.res[8] && sn(8) && !g.sen.paid && id === 'sube') out.push({ who: 8, x: L(5, 708), y: 374, r: 26, mode: 'hold', acc: 0.5 });
+    if (!g.res[0] && id === 'dni') g.dniC.forEach((c) => { if (c.seen) out.push({ who: 0, x: c.x, y: c.y - 40, r: 44, mode: 'hold', acc: 0.7, cand: c }); });
+    return out;
+  }
+  bagTarget(id, x, y) {
+    let best = null, bd = 1e9;
+    this.bagTargets(id).forEach((q) => { const d = this.dist(x, y, q.x, q.y); if (d < q.r && d < bd) { bd = d; best = q; } });
+    return best;
+  }
+  openBox(box) {
+    const g = this.g;
+    if (g.phase !== 'play' || g.paused) return;
+    if (g.mini && g.mini.type === 'bag' && g.mini.box === box && !g.mini.held) { g.mini = null; this.note(330, 0, 0.06, 0.03, 'triangle', 1200); return; }
+    if (g.mini && g.mini.type !== 'bag') return;
+    const Z = this.Z(), scrY = (wy) => (wy - g.camY) * Z + 360;
+    const ys = [scrY(g.y - 76)];
+    this.boxItems(box).forEach((id) => this.bagTargets(id).forEach((q) => { if (this.visible(q.x, 0)) ys.push(scrY(q.y - q.r)); }));
+    const top = Math.max(...ys) > 540;
+    g.mini = { type: 'bag', box, sel: 0, held: null, hx: 0, hy: 0, px: 0, py: 0, spd: 0, accT: 0, t: 0, mouse: false, tgt: null, top };
+    g.walkTo = null; g.hold = false; g.mouseHold = false;
+    this.sfx('papel', { rate: box === 'mochila' ? 0.8 : 1.4, vol: 0.6 });
+  }
+  bagGrab(k, wx, wy, mouse) {
+    const g = this.g, m = g.mini;
+    const id = this.boxItems(m.box)[k];
+    if (!id) return false;
+    m.sel = k; m.held = id; m.mouse = !!mouse; m.accT = 0; m.spd = 0;
+    m.hx = wx != null ? wx : g.x + 22 * g.face; m.hy = wy != null ? wy : g.y - 46; m.px = m.hx; m.py = m.hy;
+    this.note(587, 0, 0.06, 0.03, 'square', 2200);
+    return true;
+  }
+  bagKey() { const m = this.g.mini; if (!m || m.type !== 'bag') return; if (!m.held) this.bagGrab(m.sel); else this.bagRelease(); }
+  bagRelease() {
+    const g = this.g, m = g.mini, L = (s, x) => this.L(s, x);
+    if (!m || !m.held) return;
+    const id = m.held, T = this.bagTarget(id, m.hx, m.hy);
+    const slowT = this.bagTargets(id).find((q) => q.slow && this.dist(m.hx, m.hy, q.x, q.y) < 95);
+    if (slowT && m.spd > 340) { m.held = null; g.stir = 1.6; this.oops(); return; }
+    if (T && T.mode === 'drop') { this.bagApply(T, id); return; }
+    m.held = null; m.tgt = null;
+    // en la basura: si lo soltás antes de que lo agarre, se cae; arriba del tacho no lo toma
+    if (!g.res[4] && ['food', 'water', 'coins', 'bill'].includes(id)) {
+      if (this.dist(m.hx, m.hy, L(2, 1112), 330) < 30) { g.trash.onBin = { id, t: 0 }; this.later(() => { g.trash.onBin = null; }, 1600); this.sigh(); return; }
+      if (this.dist(m.hx, m.hy, L(2, 1062), 316) < 120) { g.inv[id]--; g.trash.drop = { id, t: 0, x: m.hx, y: 360 }; g.gave[4] = id; g.trash.shame = true; g.mini = null; this.thump(); this.help(4); g.verbs.ofrecer = true; return; }
+    }
+    this.note(330, 0, 0.06, 0.03, 'triangle', 1200);
+  }
+  bagApply(T, id) {
+    const g = this.g, m = g.mini;
+    g.verbs.ofrecer = true;
+    if (m) { m.held = null; m.tgt = null; m.accT = 0; }
+    const done = () => { g.mini = null; };
+    if (T.who === 1) {
+      g.inv[id]--; g.sleep = Object.assign(g.sleep || {}, { [id]: true }); this.sfx('papel', { rate: id === 'cafe' ? 1.5 : 0.8, vol: 0.7 });
+      if (g.sleep.manta && g.sleep.cafe) { this.help(1); done(); }
+      return;
+    }
+    if (T.who === 3) { g.inv[id]--; g.art.coin = true; this.sfx('papel', { rate: 1.3 }); this.help(3); done(); return; }
+    if (T.who === 4) { g.inv[id]--; g.gave[4] = id; g.trash.up = true; g.trash.got = id; this.help(4); done(); return; }
+    if (T.who === 6) { g.inv[id]--; this.sfx('papel', { rate: 1.4 }); this.help(6); g.candy = { t: 0, stage: 'give' }; this.later(() => { if (g.candy) { g.candy.stage = 'have'; g.candy.t = 0; g.inv.candy = 1; } }, 900); done(); return; }
+    if (T.who === 'kid6') { g.inv.candy = 0; g.candy = { t: 0, stage: 'shared' }; this.good(); done(); return; }
+    if (T.who === 8) { g.sen.paid = true; g.sube = 0.62; this.note(1318, 0, 0.09, 0.04, 'square', 3000); this.note(1760, 0.1, 0.12, 0.04, 'square', 3000); g.noticed = -1; done(); return; }
+    if (T.who === 0) {
+      if (T.cand.owner) { g.inv.dni = 0; this.help(0); done(); }
+      else { T.cand.shrug = 1.4; this.oops(); }
+    }
+  }
+  addFan() {
+    const g = this.g, L = (s, x) => this.L(s, x);
+    const spots = [[L(2, 500), 404], [L(2, 690), 400], [L(2, 440), 356], [L(2, 745), 352]];
+    const sp = spots[g.fans.length];
+    if (!sp) return;
+    // alguien de la multitud se detiene también; si no hay nadie cerca, llega desde atrás
+    const c = g.crowd.find((q) => !q.rec && !q.blocker && Math.abs(q.x - sp[0]) < 520 && !q.fan);
+    if (c) { g.crowd = g.crowd.filter((q) => q !== c); g.fans.push({ x: c.x, y: c.y, row: c.row, tx: sp[0], ty: sp[1], moving: true, ph: g.fans.length }); }
+    else g.fans.push({ x: sp[0] - 300, y: sp[1], row: (g.fans.length * 5 + 3) % 12, tx: sp[0], ty: sp[1], moving: true, ph: g.fans.length });
+  }
+  phoneDown() {
+    const g = this.g, L = (s, x) => this.L(s, x);
+    const b = g.crowd.find((c) => c.blocker);
+    g.mini = null;
+    if (!b || b.called) return;
+    // baja el celular, te mira y sale a buscar al guardia
+    b.called = true; b.react = 1.4; b.rtag = 'ex'; this.chime();
+    this.later(() => { if (g.res[5]) return; this.siren(); g.fight.phase = 1; g.fight.guard = { x: L(3, 1380), y: 420, face: -1, moving: true }; this.help(5); }, 1600);
+  }
+  pickDest(k) {
+    const g = this.g, m = g.mini;
+    if (this.DEST[k].id === g.ask.dest) { m.pick = false; this.chime(); this.sfx('papel', { rate: 1.2 }); }
+    else { m.shake = 0.3; this.oops(); }
   }
   press() {
     const g = this.g, L = (s, x) => this.L(s, x);
     if (g.phase !== 'play' || g.stun > 0 || g.paused) return;
     const i = g.act, m = g.mini;
-    if (!m && !(i >= 0 && g.inRange)) {
+    if (m && m.type === 'bag') { this.bagKey(); return; }
+    if (m && m.type === 'trace' && m.pick) { this.pickDest(m.sel); return; }
+    if (m) return;
+    const nearC = (arr, r) => arr.reduce((a, c) => { const d = this.dist(c.x, c.y, g.x, g.y); return d < r && (!a || d < this.dist(a.x, a.y, g.x, g.y)) ? c : a; }, null);
+    // pedirle a alguien de la multitud que se sume (ascensor)
+    if (i === 7 && !g.res[7] && g.lift.stage === 1 && g.recruits.length < 2) {
+      const c = nearC(g.crowd.filter((q) => !q.recruit && !q.rec && !q.blocker && q.seen), 140);
+      if (c) { this.recruit(c); return; }
+    }
+    if (i < 0 || g.res[i] || !g.inRange) {
       let best = null, bd = 80;
       g.crowd.forEach((c) => { const d = this.dist(c.x, c.y, g.x, g.y); if (d < bd) { bd = d; best = c; } });
       if (best) { best.react = 1.3; best.rtag = 'q'; this.note(660, 0, 0.06, 0.02, 'square', 2000); }
+      if (g.candy && g.candy.stage === 'have' && this.dist(g.x, g.y, g.vend.kx, g.vend.ky) < 160) this.openBox('mochila');
+      return;
     }
-    if (i < 0 || g.res[i]) return;
-    if (i === 0 && g.dni.picked && g.inRange) this.help(0);
-    if (i === 2 && g.ask.contact && !m) { g.mini = { type: 'trace', step: 0, drag: false, cur: null, shake: 0 }; this.sfx('papel', { rate: 0.8, vol: 0.8 }); g.walkTo = null; g.hold = false; g.mouseHold = false; }
-    if (i === 3) {
-      if (m && m.type === 'rh') {
-        let hitAny = false;
-        for (let k = 0; k < 4; k++) {
-          const T = 0.9 + k * 0.6;
-          if (!m.judged[k] && Math.abs(m.t - T) < 0.2) { m.judged[k] = 'hit'; hitAny = true; this.sfx('papel', { rate: 1 + k * 0.12 }); this.note([523.25, 659.25, 783.99, 1046.5][k], 0, 0.14, 0.045, 'square', 2600); break; }
-        }
-        if (!hitAny) { this.oops(); g.squashT = 0.12; }
-      } else if (g.inRange && !m) g.mini = { type: 'rh', t: 0, judged: [false, false, false, false], ticked: [false, false, false, false], fails: g.art.fails || 0 };
-    }
-    if (i === 6) {
-      if (m && m.type === 'coin') {
-        if (this.dist(m.cx, m.cy, L(4, 746), 611) < 26) { this.sfx('papel', { rate: 1.4 }); this.help(6); }
-        else { this.oops(); m.cx = g.x + 24; m.cy = g.y - 34; }
-      } else if (g.inRange && !m) { g.mini = { type: 'coin', cx: g.x + 24, cy: g.y - 34 }; this.sfx('papel', { rate: 1.6, vol: 0.7 }); }
+    if (!g.seen[i]) { g.lookPulse = 0.6; return; }  // primero hay que mirar
+    const box = this.needBox(i);
+    if (box) { this.openBox(box); return; }
+    if (i === 2 && g.ask.contact) { g.mini = { type: 'trace', step: 0, drag: false, cur: null, shake: 0, pick: true, sel: 0 }; this.sfx('papel', { rate: 0.8, vol: 0.8 }); g.walkTo = null; g.hold = false; g.mouseHold = false; return; }
+    if (i === 5) {
+      const b = g.crowd.find((c) => c.blocker);
+      if (this.near(5)) { this.siren(); g.fight.phase = 1; g.fight.guard = { x: L(3, 1380), y: 420, face: -1, moving: true }; this.help(5); }
+      return;
     }
     if (i === 7) {
-      if (g.lift.stage === 0 && g.inRange) { g.lift.stage = 1; this.chime(); g.noticed = -1; }
-      else if (g.lift.stage === 1 && this.dist(g.x, g.y, g.off.x, g.off.y) < 120) { g.lift.stage = 2; this.chime(); this.sfx('papel', { rate: 0.7 }); }
+      if (g.lift.stage === 0 && this.near(7)) { g.lift.stage = 1; this.chime(); g.noticed = -1; }
+      else if (g.lift.stage === 2 && this.near(7)) { g.mini = { type: 'stairs', t: 0, team: 0, you: 0, tilt: 0, stepDone: 0, wob: 0, drag: false, mouse: false, y0: 0, you0: 0, count: 0 }; g.walkTo = null; }
     }
   }
+  // qué hay que abrir para ayudar en cada situación
+  needBox(i) {
+    const g = this.g;
+    if (i === 0) return g.dni.picked ? 'billetera' : null;
+    if (i === 1 || i === 4) return 'mochila';
+    if (i === 3 || i === 6) return 'billetera';
+    if (i === 8) return g.sen.paid ? null : 'billetera';
+    return null;
+  }
+  recruit(c) {
+    const g = this.g;
+    g.verbs.convocar = true; g.recruitGo = null;
+    c.recruit = true; g.crowd = g.crowd.filter((q) => q !== c);
+    g.recruits.push({ x: c.x, y: c.y, row: c.row, moving: true, face: 1, there: false, tagT: 1.2 });
+    this.chime();
+  }
+  near(i) { const a = this.approach(i); return a && this.dist(this.g.x, this.g.y, a.x, a.y) < this.range(i); }
   arrowInMini(key) {
     const g = this.g, m = g.mini;
-    if (!m || m.type !== 'trace') return false;
+    if (!m) return false;
+    if (m.type === 'bag' && !m.held) {
+      const n = this.boxItems(m.box).length;
+      if (n && (key === 'ArrowLeft' || key === 'ArrowRight')) { m.sel = (m.sel + (key === 'ArrowRight' ? 1 : n - 1)) % n; this.note(440, 0, 0.04, 0.02, 'square', 2000); }
+      if (key === 'ArrowUp' || key === 'ArrowDown') this.openBox(m.box === 'mochila' ? 'billetera' : 'mochila');
+      return true;
+    }
+    if (m.type !== 'trace') return false;
+    if (m.pick) { if (key === 'ArrowLeft' || key === 'ArrowUp') m.sel = (m.sel + 2) % 3; else m.sel = (m.sel + 1) % 3; this.note(440, 0, 0.04, 0.02, 'square', 2000); return true; }
     const P = this.TPATH, a = P[m.step], b = P[m.step + 1];
     if (!b) return true;
     const ok = this.traceKeys(m.step);
@@ -1392,6 +1709,7 @@ class Component extends DCLogic {
   closeMini() {
     const g = this.g;
     if (!g.mini) return false;
+    if (g.mini.type === 'stairs' && g.lift.stage === 2) { g.lift.up = 0; g.lift.ox = 0; }
     g.mini = null; g.prog = 0; g.hold = false; g.mouseHold = false; this.holdStop(); this.note(330, 0, 0.08, 0.03, 'triangle', 1200);
     return true;
   }
@@ -1409,28 +1727,41 @@ class Component extends DCLogic {
     const g = this.g, L = (s, x) => this.L(s, x);
     const P = (v) => Math.round(v) + 'px';
     const Z = this.Z(), vw = this.viewW();
-    const i = g.act, tgt = i >= 0 ? this.target(i) : null;
+    const i = g.act, tgt = i >= 0 ? this.target(i) : null, m0 = g.mini;
     const left = g.left;
     const abs = Math.max(0, Math.round(left));
     // cuenta regresiva hasta que sale el tren de la H, en minutos y segundos (no es una hora); no baja de 0
     const clock = Math.floor(abs / 60) + "'" + String(abs % 60).padStart(2, '0') + '"';
     const pm = 8 * 60 + 50 + Math.floor(Math.round(600 - left) / 60);
     const phoneTime = String(Math.floor(pm / 60)).padStart(2, '0') + ':' + String(pm % 60).padStart(2, '0');
-    const crowdTint = 'saturate(' + Math.max(0.1, 0.34 - g.ignores * 0.03).toFixed(2) + ') brightness(' + (0.88 - g.focus * 0.14).toFixed(2) + ')';
+    // resolución: 0 nítido, 1 un poco pixelado, 2 pixelado, 3 una mancha
+    const PX = ['', 'url(#px8) ', 'url(#px12) ', 'url(#px16) '];
+    const r05 = (v) => (Math.round(v * 20) / 20).toFixed(2);
+    // la multitud gana definición a medida que aprendés a mirar, y la pierde si ignorás
+    const V = g.verbs, tier = (V.ofrecer ? 1 : 0) + (V.acompanar ? 1 : 0) + (V.convocar ? 1 : 0) + (V.juntos ? 1 : 0);
+    const crowdLvl = Math.min(3, Math.max(0, 2 - Math.floor(tier / 2) + Math.min(1, Math.floor(g.ignores / 3))));
+    const crowdSat = r05(Math.max(0.15, 0.4 + tier * 0.12 - g.ignores * 0.03)), crowdBr = r05(0.9 - g.focus * 0.14);
+    const crowdTint = PX[crowdLvl] + 'saturate(' + crowdSat + ') brightness(' + crowdBr + ')';
+    const seenTint = 'saturate(1.05)';
+    const lookF = (o) => (o.seen ? seenTint : o.look > 0.45 ? PX[1] + 'saturate(.7)' : PX[2] + 'saturate(.45) brightness(.9)');
     const inView = (x) => Math.abs(x - g.camX) < vw / 2 + 90;
     const sprite = (x, y, row, frame, o) => {
       const sc = o.sc || 1, sq = o.squash ? 0.92 : 1;
       let tr = 'scale(' + ((o.flip || 1) * sc * (o.squash ? 1.06 : 1)).toFixed(2) + ',' + (sc * sq).toFixed(2) + ')';
       if (o.dx) tr = 'translateX(' + o.dx + 'px) ' + tr;
-      return { l: P(x - 24), t: P(y - 76 - (o.hop || 0)), z: Math.round(y), bp: '-' + frame * 48 + 'px -' + row * 80 + 'px', tr, sl: P(x - 15 * sc), st: P(y - 4), sw: P(30 * sc), filter: o.filter || 'none', label: o.label || 'Persona en la estación' };
+      if (o.rot) tr = 'rotate(' + o.rot.toFixed(1) + 'deg) ' + tr;
+      let f = o.filter || 'none', cls = '';
+      const mm = /url\(#px(\d+)\)\s*/.exec(f);
+      if (mm) { cls = 'px' + mm[1]; f = f.replace(mm[0], '') || 'none'; }
+      return { l: P(x - 24), t: P(y - 76 - (o.hop || 0)), z: Math.round(y), bp: '-' + frame * 48 + 'px -' + row * 80 + 'px', tr, sl: P(x - 15 * sc), st: P(y - 4), sw: P(30 * sc), filter: f, cls, label: o.label || 'Persona en la estación' };
     };
     const walkF = (ph, rate) => 1 + (Math.floor(g.t * (rate || 7) + (ph || 0)) % 2);
     const tags = [];
-    const TAG = { q: ['?', '#e6dfc0'], ex: ['!', '#e8b33a'], x: ['X', '#e05a4a'], dots: ['...', '#bdb795'], zzz: ['z z', '#8ec8f0'], grr: ['#@$%!', '#ffb09a'], help: ['?!', '#8ec8f0'], hm: ['...', '#bdb795'] };
+    const TAG = { ask: ['?', '#e8b33a'], q: ['?', '#e6dfc0'], ex: ['!', '#e8b33a'], x: ['X', '#e05a4a'], dots: ['...', '#bdb795'], zzz: ['z z', '#8ec8f0'], grr: ['#@$%!', '#ffb09a'], help: ['?!', '#8ec8f0'], hm: ['...', '#bdb795'] };
     const tag = (x, y, kind) => {
       if (!inView(x)) return;
       const t = TAG[kind];
-      tags.push({ l: P(x - 11), t: P(y - 108), cls: kind === 'grr' ? 'tag grr' : 'tag', isTxt: !!t, txt: t ? t[0] : '', color: t ? t[1] : '#e6dfc0', heart: kind === 'heart', card: kind === 'card', note: kind === 'note', coin: kind === 'coin', rec: kind === 'rec', tear: kind === 'tear' });
+      tags.push({ l: P(x - 11), t: P(y - 108), cls: kind === 'grr' ? 'tag grr' : 'tag', isTxt: !!t, txt: t ? t[0] : '', color: t ? t[1] : '#e6dfc0', heart: kind === 'heart', card: kind === 'card', note: kind === 'note', coin: kind === 'coin', rec: kind === 'rec', tear: kind === 'tear', candy: kind === 'candy', hungry: kind === 'hungry', clap: kind === 'clap', cold: kind === 'cold' });
     };
     const actors = [];
     g.crowd.forEach((c) => {
@@ -1438,9 +1769,9 @@ class Component extends DCLogic {
       const lookUp = c.react > 0 || (c.idle && this.dist(c.x, c.y, g.x, g.y) < 64);
       if (c.react > 0) tag(c.x, c.y, c.rtag || 'q');
       else if (c.rec && g.fight.phase < 2 && Math.floor(g.t * 1.5 + c.ph) % 3 === 0) tag(c.x, c.y, 'rec');
-      const fr = lookUp ? 0 : c.idle ? (c.phone ? 3 + (Math.floor(g.t * 0.8 + c.ph) % 2) : 0) : (c.moving ? walkF(c.ph) : 0);
+      const fr = c.called ? (c.moving ? walkF(c.ph) : 0) : lookUp ? 0 : c.idle ? (c.phone ? 3 + (Math.floor(g.t * 0.8 + c.ph) % 2) : 0) : (c.moving ? walkF(c.ph) : 0);
       const flip = c.rec ? (L(3, 985) > c.x ? 1 : -1) : lookUp ? (g.x >= c.x ? 1 : -1) : (c.vx < 0 ? -1 : 1);
-      actors.push(sprite(c.x, c.y, c.row, fr, { flip, filter: crowdTint }));
+      actors.push(sprite(c.x, c.y, c.row, fr, { flip: c.called ? 1 : flip, filter: c.called || c.seen ? seenTint : c.look > 0.45 ? PX[Math.max(0, crowdLvl - 1)] + 'saturate(.7)' : crowdTint, label: c.seen ? 'Persona que te devuelve la mirada' : 'Persona en la estación' }));
     });
     // la fila del molinete (se enojan si te colás)
     const angry = g.cutT > 0;
@@ -1449,30 +1780,55 @@ class Component extends DCLogic {
       if (angry && q.state === 'wait') tag(q.x, q.y, 'grr');
       actors.push(sprite(q.x, q.y, q.row, q.moving ? walkF(q.ph) : (angry ? 0 : 3 + (Math.floor(g.t * 0.6 + q.ph) % 2)), { flip: angry && q.state === 'wait' ? (g.x > q.x ? 1 : -1) : 1, filter: angry ? 'saturate(1.2) brightness(1.05)' : crowdTint, squash: angry && Math.floor(g.t * 8 + k) % 2 === 0 }));
     });
-    const helperTint = 'saturate(.7) brightness(' + (0.95 - g.focus * 0.1).toFixed(2) + ')';
+    const helperTint = 'saturate(1) brightness(' + r05(0.95 - g.focus * 0.1) + ')';
     (g.helpers || []).forEach((h) => {
       if (h.state === 'wait' || !inView(h.x)) return;
       actors.push(sprite(h.x, h.y, h.row, h.moving ? walkF(h.o) : 0, { flip: h.face, filter: helperTint }));
       if (h.tag) tag(h.x, h.y, h.tag);
     });
     const glow = g.glowT > 0 ? ' drop-shadow(0 0 6px rgba(255,200,90,.9))' : '';
-    const needyF = (k) => (g.res[k] === 'ignore' ? 'grayscale(.6) brightness(.9)' : 'saturate(1.2) brightness(' + (1 + (g.act === k ? 0.15 * (g.near || 0) : 0)).toFixed(2) + ')') + (g.hopI === k ? glow : '');
+    // quien necesita algo: borroso (pixelado) hasta que lo mirás; si lo ignorás, se deshace en la multitud
+    const needyF = (k) => {
+      if (g.res[k] === 'ignore') return PX[3] + 'grayscale(.9) brightness(.8)';
+      if (g.res[k] === 'help') return 'saturate(1.2)' + (g.hopI === k ? glow : '');
+      if (!g.seen[k]) return g.lookT[k] > 0.45 ? PX[1] + 'saturate(.7)' : PX[2] + 'saturate(.45) brightness(.9)';
+      // ya la miraste, pero si te alejás se vuelve a deshacer de a poco
+      const t = this.target(k), d = t ? Math.abs(t.x - g.x) : 0;
+      return (d > 700 ? PX[2] + 'saturate(.6)' : d > 380 ? PX[1] + 'saturate(.85)' : 'saturate(1.2) brightness(' + r05(1 + (g.act === k ? 0.15 * (g.near || 0) : 0)) + ')') + (g.hopI === k ? glow : '');
+    };
+    const candF = lookF;
     const hopOf = (k) => (g.hopI === k && g.hopT > 0 ? Math.sin((0.45 - g.hopT) / 0.45 * Math.PI) * 10 : 0);
     const needy = (k, x, y, row, frame, label, extra) => { if (inView(x)) actors.push(sprite(x, y, row, frame, Object.assign({ filter: needyF(k), label, hop: hopOf(k), flip: x > g.x ? -1 : 1 }, extra || {}))); };
     const props = [];
     const prop = (src, x, y, w, h, alt, o) => { if (inView(x)) props.push(Object.assign({ src, l: P(x - w / 2), t: P(y - h), w: P(w), h: P(h), z: Math.round(y), alt, tr: 'none', f: 'none' }, o || {})); };
     // 0
-    if (g.dni.ownerOn) needy(0, L(0, 1120), 640, 13, 0, 'Dueño del documento');
+    if (g.dni.ownerOn) g.dniC.forEach((c) => {
+      if (!inView(c.x) || (g.res[0] === 'help' && !c.owner)) return;
+      const sh = c.shrug > 0;
+      actors.push(sprite(c.x, c.y, c.row, sh ? 0 : (c.owner && c.seen && !g.res[0] ? (Math.floor(g.t * 2 + c.ph) % 2 ? 3 : 0) : 3 + (Math.floor(g.t * 0.8 + c.ph) % 2)), { flip: sh ? (Math.floor(g.t * 8) % 2 ? 1 : -1) : (g.x > c.x ? 1 : -1), filter: g.res[0] === 'help' && c.owner ? 'saturate(1.2)' + (g.glowT > 0 ? glow : '') : candF(c), label: c.seen ? (c.owner ? 'Persona que busca algo en sus bolsillos' : 'Persona mirando el celular') : 'Persona en la estación', hop: c.owner ? hopOf(0) : 0 }));
+      if (sh) tag(c.x, c.y, 'x');
+      else if (c.owner && c.seen && !g.res[0] && Math.floor(g.t * 0.9) % 3 === 0) tag(c.x, c.y, 'q');
+    });
     // 1 · durmiendo
-    prop(Math.floor(g.t * 0.8) % 2 ? this.IMG.sleep2 : this.IMG.sleep1, L(1, 150), 346, 104, 36, 'Persona durmiendo sobre un cartón en un rincón', { f: g.res[1] === 'ignore' ? 'grayscale(.6) brightness(.9)' : g.hopI === 1 && g.glowT > 0 ? 'drop-shadow(0 0 6px rgba(255,200,90,.9))' : 'none' });
-    if (g.res[1] !== 'help' && Math.floor(g.t * 0.7) % 3 !== 2) tag(L(1, 120), 400, 'zzz');
+    prop(Math.floor(g.t * 0.8) % 2 ? this.IMG.sleep2 : this.IMG.sleep1, L(1, 150), 346, 104, 36, 'Persona durmiendo sobre un cartón en un rincón', { f: needyF(1), tr: g.stir > 0 && Math.floor(g.t * 10) % 2 ? 'translateX(2px)' : 'none' });
+    if (g.stir > 0) tag(L(1, 150), 400, 'ex');
+    else if (g.res[1] !== 'help' && Math.floor(g.t * 0.7) % 3 !== 2) tag(L(1, 120), 400, 'zzz');
     // 2
     needy(2, L(1, 985), g.ask.y, 14, g.ask.moving ? walkF(0) : 0, 'Persona que pregunta por la línea');
     // 3
     needy(3, L(2, 590), 330, 15, g.res[3] === 'ignore' ? 0 : (Math.floor(g.t * 4) % 2 ? 5 : 0), 'Artista callejero', { flip: 1 });
+    g.fans.forEach((f) => {
+      if (!inView(f.x)) return;
+      const clap = !f.moving && Math.floor(g.t / 0.3 + f.ph) % 2;
+      actors.push(sprite(f.x, f.y, f.row, f.moving ? walkF(f.ph) : clap ? 3 : 0, { flip: f.x < L(2, 590) ? 1 : -1, filter: 'saturate(1)', label: 'Persona que se sumó a escuchar' }));
+      if (!f.moving && g.res[3] !== 'ignore' && Math.floor(g.t * 1.3 + f.ph) % 3 === 0) tag(f.x, f.y, 'clap');
+    });
     // 4 · buscando en la basura
     prop(this.IMG.bin, L(2, 1112), 360, 44, 44, 'Cesto de basura');
-    needy(4, L(2, 1080), 352, g.trash.up ? 4 : 21, g.trash.up ? 0 : (Math.floor(g.t * 2.5) % 2 ? 1 : 0), 'Persona buscando algo en la basura', { flip: 1 });
+    const reach = m0 && m0.type === 'bag' && m0.held && !g.res[4] && this.dist(m0.hx, m0.hy, L(2, 1062), 316) < 90;
+    needy(4, L(2, 1080), 352, g.trash.up || reach ? 4 : 21, g.trash.up ? 0 : reach ? 3 : (Math.floor(g.t * 2.5) % 2 ? 1 : 0), reach ? 'Persona que extiende la mano' : 'Persona buscando algo en la basura', { flip: -1 });
+    if (g.trash.onBin) tag(L(2, 1080), 352, 'hm');
+    if (g.trash.shame && g.sadT <= 0 && g.res[4] === 'help' && g.glowT > 0) tag(L(2, 1080), 352, 'hm');
     // 5 · pelea
     const F = g.fight;
     if (F.phase < 3) {
@@ -1484,29 +1840,54 @@ class Component extends DCLogic {
     if (F.guard && inView(F.guard.x)) { actors.push(sprite(F.guard.x, F.guard.y, 19, F.guard.moving ? walkF(0, 9) : 0, { flip: F.guard.face, label: 'Personal de la estación' })); if (F.phase === 1) tag(F.guard.x, F.guard.y, 'ex'); }
     // limpieza
     const C = g.cleaner;
-    if (inView(C.x)) actors.push(sprite(C.x, C.y, 20, 3 + (Math.floor(g.t * 3) % 2), { flip: C.face, label: 'Persona limpiando el pasillo', filter: 'saturate(.9)' }));
+    if (inView(C.x)) actors.push(sprite(C.x, C.y, 20, 3 + (Math.floor(g.t * 3) % 2), { flip: C.face, label: C.seen ? 'Persona limpiando: dejó el piso mojado' : 'Persona limpiando el pasillo', filter: lookF(C) }));
     prop(this.IMG.wet, L(3, 80), 560, 36, 36, 'Cartel de piso mojado');
     prop(this.IMG.wet, L(3, 470), 600, 36, 36, 'Cartel de piso mojado');
     // 6 · vendedor y su hijo
     needy(6, L(4, 720), 655, 16, 0, 'Vendedor ambulante');
     needy(6, g.vend.kx, g.vend.ky, 17, g.vend.looking ? 3 : 0, 'Hijo del vendedor, que te mira y extiende la mano', { sc: 0.8, flip: g.vend.looking ? (g.x > g.vend.kx ? 1 : -1) : 1 });
     // 7 · ascensor
-    needy(7, g.lift.px, g.lift.py, 22, g.lift.stage === 3 ? 1 : 0, 'Persona en silla de ruedas frente al ascensor', { flip: -1 });
+    const A7 = g.lift, mL = m0 && m0.type === 'stairs' ? m0 : null;
+    if (A7.fade > 0.02) needy(7, A7.px + (A7.ox || 0), A7.py - A7.up, 22, A7.stage === 3 ? 1 : 0, 'Persona en silla de ruedas frente al ascensor roto', { flip: -1, dx: mL && (mL.wob > 0 || Math.abs(mL.tilt) > 0.5) ? (Math.floor(g.t * 30) % 2 ? 3 : -3) : 0, rot: mL ? mL.tilt * 14 : 0 });
+    g.recruits.forEach((r, k) => {
+      if (!inView(r.x) || A7.fade < 0.05) return;
+      const raise = !!mL;
+      actors.push(sprite(r.x, r.y, r.row, r.moving ? walkF(k) : raise ? 3 : 0, { flip: r.face, filter: 'saturate(1.05) opacity(' + A7.fade.toFixed(2) + ')', label: 'Persona que se sumó a ayudar' }));
+    });
+    if (A7.stage === 1 && !g.res[7]) {
+      tag(A7.px, A7.py, 'help');
+      // a quién le podés pedir que se sume: levanta la vista
+      g.crowd.forEach((c) => { if (!c.rec && !c.blocker && this.dist(c.x, c.y, g.x, g.y) < 230 && Math.abs(c.x - A7.px) < 700) tag(c.x, c.y, 'ask'); });
+    }
+    g.recruits.forEach((r) => { if (r.tagT > 0) tag(r.x, r.y, 'ex'); });
     const O = g.off;
-    if (inView(O.x)) actors.push(sprite(O.x, O.y, 19, O.moving ? walkF(0) : (g.lift.stage === 1 ? 3 : 0), { flip: O.face, label: 'Oficial de la estación', filter: g.lift.stage === 1 ? 'brightness(1.15) drop-shadow(0 0 5px rgba(232,179,58,.9))' : 'none' }));
-    if (g.lift.stage === 2 && O.stuck) tag(O.x, O.y, 'dots');
-    if (g.lift.stage === 1) tag(g.lift.px, g.lift.py, 'help');
+    if (inView(O.x)) actors.push(sprite(O.x, O.y, 19, O.moving ? walkF(0) : O.seen ? 0 : 3 + (Math.floor(g.t * 0.7) % 2), { flip: O.face, label: 'Oficial de la estación', filter: lookF(O) }));
     // 8 · señora
     if (!g.sen.gone) {
-      needy(8, g.sen.x, g.sen.y, 18, g.res[8] === 'help' ? walkF(0) : 0, 'Señora con la tarjeta rechazada', { flip: g.res[8] === 'help' ? 1 : -1 });
-      if (!g.res[8] && !g.inRange) { const c5 = g.t % 5; if (c5 < 1) tag(g.sen.x, g.sen.y, 'card'); else if (c5 < 1.9) tag(g.sen.x, g.sen.y, 'x'); }
+      needy(8, g.sen.x, g.sen.y, 18, g.sen.moving ? walkF(0, 5) : 0, 'Señora con la tarjeta rechazada', { flip: g.sen.paid && !g.sen.left ? 1 : -1 });
+      if (g.sen.left && !g.res[8]) tag(g.sen.x, g.sen.y, 'dots');
+      if (!g.res[8] && !g.sen.paid && !g.inRange) { const c5 = g.t % 5; if (c5 < 1) tag(g.sen.x, g.sen.y, 'card'); else if (c5 < 1.9) tag(g.sen.x, g.sen.y, 'x'); }
     }
-    g.guards.forEach((q) => { if (inView(q.x)) actors.push(sprite(q.x, q.y, 19, 0, { flip: q.face, label: 'Personal de la estación', filter: g.kid.stage === 1 ? 'brightness(1.15) drop-shadow(0 0 5px rgba(232,179,58,.9))' : 'none' })); });
+    g.guards.forEach((q) => { if (inView(q.x)) actors.push(sprite(q.x, q.y, 19, q.seen ? 0 : 3 + (Math.floor(g.t * 0.7 + (q.ph || 0)) % 2), { flip: q.face, label: 'Personal de la estación', filter: lookF(q) })); });
     // 9 · niño perdido
     const K = g.kid;
     needy(9, K.x, K.y, 23, K.moving ? walkF(0, 9) : 0, 'Niño buscando a su acompañante', { sc: 0.8, flip: K.face });
-    if (K.stage === 0 && !g.res[9] && !(g.act === 9 && g.inRange)) tag(K.x + 26, K.y + 12, Math.floor(g.t * 1.2) % 2 ? 'q' : 'tear');
-    if (K.parent && inView(K.parent.x)) { actors.push(sprite(K.parent.x, K.parent.y, 8, K.parent.moving ? walkF(0) : 0, { flip: -1, label: 'Quien acompañaba al niño' })); if (!K.parent.moving) tag(K.parent.x, K.parent.y, 'heart'); }
+    if (K.stage === 0 && !g.res[9] && !K.calm) tag(K.x + 26, K.y + 12, Math.floor(g.t * 1.2) % 2 ? 'q' : 'tear');
+    if (K.stage === 1 && K.lost > 0.3) tag(K.x + 20, K.y + 12, 'tear');
+    g.kidC.forEach((c) => {
+      if (!inView(c.x)) return;
+      const sh = c.shrug > 0;
+      actors.push(sprite(c.x, c.y, c.row, sh ? 0 : c.parent && c.seen ? (Math.floor(g.t * 1.6) % 2 ? 3 : 0) : 3 + (Math.floor(g.t * 0.7 + c.ph) % 2), { flip: sh ? (Math.floor(g.t * 8) % 2 ? 1 : -1) : (Math.floor(g.t * 0.5 + c.ph) % 2 ? 1 : -1), filter: K.stage === 1 && !g.res[9] ? candF(c) : crowdTint, label: c.parent && c.seen ? 'Persona que busca a alguien con la mirada' : 'Persona esperando el tren' }));
+      if (sh) tag(c.x, c.y, 'x');
+      else if (c.parent && c.seen && K.stage === 1 && Math.floor(g.t) % 3 === 0) tag(c.x, c.y, 'q');
+      if (c.parent && K.stage === 1 && K.follow > 16 && Math.floor(g.t * 2) % 2) tag(c.x, c.y, 'ex');
+    });
+    if (K.parent && inView(K.parent.x)) { actors.push(sprite(K.parent.x, K.parent.y, K.parent.row || 8, K.parent.moving ? walkF(0) : 0, { flip: -1, label: 'Quien acompañaba al niño' })); if (!K.parent.moving) tag(K.parent.x, K.parent.y, 'heart'); }
+    // el caramelo del hijo del vendedor y el desayuno que regalaste
+    if (g.candy && g.candy.stage === 'have') tag(g.x, g.y, 'candy');
+    if (g.candy && g.candy.stage === 'shared' && g.candy.t < 2.5) { tag(g.vend.kx, g.vend.ky + 16, 'heart'); tag(g.x, g.y, 'candy'); }
+    if (g.hungryT > 0) tag(g.x, g.y, 'hungry');
+    if (g.coldT > 0) tag(g.x - 18, g.y, 'cold');
     // en el andén de la H: la gente que ayudaste también llegó (se ve lo que pasó)
     // se ubican en ronda alrededor de donde terminás, sin taparte
     const ey = g.phase === 'play' ? 470 : g.y;
@@ -1538,16 +1919,47 @@ class Component extends DCLogic {
     const squash = g.squashT > 0;
     const ptr = fallen ? 'scale(' + (g.face < 0 ? -1 : 1) + ',1) rotate(' + (g.slipT > 0.5 ? 90 : 35) + 'deg)' : 'scale(' + ((g.face < 0 ? -1 : 1) * (squash ? 1.07 : 1)).toFixed(2) + ',' + (squash ? '0.92' : '1') + ')';
     // ícono de acción
-    const showBubble = !!tgt && !m && g.phase === 'play' && inView(tgt.x) && !(i === 8 && !g.inRange && g.t % 5 < 1.9) && !(i === 2 && g.pushT > 0.2);
+    const showBubble = !!tgt && !m && g.phase === 'play' && inView(tgt.x) && (g.seen[i] || this.dist(g.x, g.y, tgt.x, tgt.y) < 320) && !(i === 8 && (g.sen.paid || (!g.inRange && g.t % 5 < 1.9))) && !(i === 2 && g.pushT > 0.2) && !(i === 7 && g.lift.stage === 3);
+    const seenI = i >= 0 && g.seen[i];
     const bubbleTop = tgt ? tgt.y - (tgt.obj ? 120 : tgt.kid ? 150 : 166) : 0;
-    const holdScene = (i === 0 && !g.dni.picked) || i === 1 || i === 4 || i === 5 || i === 8 || (i === 9 && g.kid.stage === 0);
-    let rr = 0, rhythmDots = [], rhythmOn = false;
-    if (m && m.type === 'rh') {
-      rhythmOn = true;
-      let next = 0; while (next < 4 && m.judged[next]) next++;
-      const T = 0.9 + Math.min(next, 3) * 0.6;
-      rr = next < 4 ? 44 + Math.max(0, T - m.t) * 140 : 44;
-      rhythmDots = m.judged.map((j) => ({ bg: j === 'hit' ? '#c9d97a' : j === 'miss' ? '#e05a4a' : '#3b3d2c' }));
+    // mochila o billetera abierta
+    let bagOn = false, bagSlots = [], bagHeld = false, bhL = '0px', bhT = '0px', bTon = false, bTL = '0px', bTT = '0px', bTS = '0px', bAcc = '0%', bHid = '', bagIsWallet = false, bagHints = [];
+    if (m && m.type === 'bag') {
+      bagOn = true; bagIsWallet = m.box === 'billetera';
+      const items = this.boxItems(m.box), n = items.length;
+      bagSlots = items.map((id, q) => ({ l: P(640 + (q - (n - 1) / 2) * 84 - 34), sel: q === m.sel && !m.held, op: m.held ? (m.held === id ? '.25' : '.45') : '1', n: g.inv[id] > 1 ? String(m.held === id ? g.inv[id] - 1 : g.inv[id]) : '', manta: id === 'manta', cafe: id === 'cafe', food: id === 'food', water: id === 'water', candy: id === 'candy', dni: id === 'dni', sube: id === 'sube', coins: id === 'coins', bill: id === 'bill', subeW: Math.round(g.sube * 40) + 'px' }));
+      if (m.held) {
+        bagHeld = true; bHid = m.held;
+        bhL = P(m.hx - 16); bhT = P(m.hy - 16);
+        const T = m.tgt;
+        if (T) { bTon = true; bTL = P(T.x - T.r); bTT = P(T.y - T.r); bTS = P(T.r * 2); bAcc = T.mode === 'hold' ? Math.round(Math.min(1, m.accT / T.acc) * 100) + '%' : '100%'; }
+        // dónde sirve lo que tenés en la mano: un aro tenue en cada lugar
+        bagHints = this.bagTargets(m.held).filter((q) => inView(q.x)).map((q) => ({ l: P(q.x - q.r), t: P(q.y - q.r), s: P(q.r * 2) }));
+      }
+    }
+    // quien filma: su pantalla en alta definición; si te parás en su cuadro, te ve a vos
+    let phoneOn = false, phL = '0px', phT = '0px', frameOn = false, frPoly = '', frL = '0px', frT = '0px', frW = '0px', frH = '0px', frOp = '0';
+    const blk = g.crowd.find((c) => c.blocker);
+    if (blk && !blk.called && !g.res[5] && g.fight.phase === 0 && inView(blk.x) && this.dist(g.x, g.y, blk.x, blk.y) < 480) {
+      phoneOn = true; phL = P(blk.x + 8); phT = P(blk.y - 122);
+      if (g.seen[5]) {
+        const F2 = g.fight, fx2 = (F2.ax + F2.bx) / 2, x0 = blk.x + 30, y0 = blk.y - 10, x1 = fx2 - 90, y1 = F2.y;
+        const bx = x0, by = Math.min(y0, y1) - 80, bw = x1 - x0, bh = Math.abs(y1 - y0) + 160;
+        frameOn = true; frL = P(bx); frT = P(by); frW = P(bw); frH = P(bh);
+        const pt = (x, y) => ((x - bx) / bw * 100).toFixed(1) + '% ' + ((y - by) / bh * 100).toFixed(1) + '%';
+        frPoly = 'polygon(' + [pt(x0, y0 - 40), pt(x1, y1 - 70), pt(x1, y1 + 70), pt(x0, y0 + 40)].join(',') + ')';
+        frOp = g.inFrame ? (0.25 + Math.min(1, (g.frameT || 0) / 1.1) * 0.35).toFixed(2) : '0.12';
+      }
+    }
+    // subir la escalera a la par: medidor al costado, en la estación
+    let stairsOn = false, stTeam = '0px', stYou = '0px', stOk = '#7fd18a', stCount = [], stL = '0px', stCL = '0px', stCT = '0px';
+    if (m && m.type === 'stairs') {
+      stairsOn = true;
+      stL = P(g.lift.px - 130);
+      stTeam = P(372 - m.team * 130); stYou = P(372 - m.you * 130);
+      stOk = Math.abs(m.you - m.team) <= 0.1 ? '#7fd18a' : '#e05a4a';
+      stCL = P(g.lift.px + (g.lift.ox || 0) - 18); stCT = P(g.lift.py - g.lift.up - 118);
+      stCount = [1, 2, 3].map((k) => ({ bg: m.count >= k ? (k === 3 ? '#e8b33a' : '#f4f0dc') : '#3b3d2c' }));
     }
     // plano
     const segDiv = (a, b, c, o) => ({ l: P(a[0]), t: P(a[1] - 4), w: P(Math.hypot(b[0] - a[0], b[1] - a[1])), a: Math.atan2(b[1] - a[1], b[0] - a[0]).toFixed(4) + 'rad', c: c || '#f4f0dc', o: o || '1' });
@@ -1563,6 +1975,8 @@ class Component extends DCLogic {
       if (m.shake > 0 && m.step < TP.length - 1) trTrail.push(segDiv(TP[m.step], TP[m.step + 1], '#e05a4a'));
       trNext = m.drag ? TP[Math.min(TP.length - 1, m.step + 1)] : TP[m.step];
     }
+    const trPick = !!(m && m.type === 'trace' && m.pick);
+    const trDest = this.DEST.map((q, k) => ({ l: P(q.x - 22), t: P(q.y - 22), sel: trPick && m.sel === k, ring: trPick && m.sel === k ? '#f4f0dc' : '#3b3d2c', hosp: q.id === 'hosp', estadio: q.id === 'estadio', obelisco: q.id === 'obelisco', op: trPick || q.id === g.ask.dest ? '1' : '.35' }));
     const ended = g.phase === 'end';
     const shake = g.shakeT > 0 && !this.reduced ? (Math.round(g.t * 60) % 2 ? 4 : -4) : 0;
     const fx = tgt && g.focus > 0.05 ? tgt.x : g.x, fy = tgt && g.focus > 0.05 ? tgt.y - 40 : g.y - 40;
@@ -1574,8 +1988,7 @@ class Component extends DCLogic {
     const vis = [segIdx - 1, segIdx, segIdx + 1].filter((s) => s >= 0 && s < 7);
     // flecha en el borde hacia el personal que buscás
     let edge = null;
-    if (!ended && !g.res[7] && (g.lift.stage === 1 || (g.lift.stage === 2 && g.off.stuck))) edge = g.off;
-    else if (!ended && g.kid.stage === 1 && !g.res[9]) edge = g.guards.reduce((a, b) => (Math.abs(b.x - g.x) < Math.abs(a.x - g.x) ? b : a));
+    if (!ended && g.kid.stage === 1 && !g.res[9] && g.kid.follow > 16) edge = g.kidC.find((c) => c.parent);
     let edgeOn = false, edgeL = '0px', edgeT = '0px', edgeFlip = 1, edgeDir = 'row';
     if (edge) {
       const s = toS(edge.x, edge.y - 40);
@@ -1589,11 +2002,11 @@ class Component extends DCLogic {
     const prog = Math.min(1, Math.max(0, g.x / (this.W - 90)));
     const meters = Math.max(0, Math.round((this.W - 90 - g.x) / 14));
     const gates = [
-      { y: 410, closed: !(g.res[8] === 'help' && g.sen.x > L(5, 760)), c: g.res[8] === 'help' ? '#7fd18a' : (g.readerFlash > 0 && Math.floor(g.t * 12) % 2 ? '#ffb09a' : '#e05a4a'), broken: false },
+      { y: 410, closed: !g.sen.paid, c: g.sen.paid ? '#7fd18a' : (g.readerFlash > 0 && Math.floor(g.t * 12) % 2 ? '#ffb09a' : '#e05a4a'), broken: false },
       { y: 530, closed: true, c: '#e05a4a', broken: true },
       { y: 654, closed: !this.gateOpen(), c: this.gateOpen() ? '#7fd18a' : '#e05a4a', broken: false }
     ].map((q) => ({ rl: P(L(5, 708)), rt: P(q.y - 34), al: P(L(5, 690)), at: P(q.y - 6), xl: P(L(5, 710)), xt: P(q.y - 40), z: Math.round(q.y) - 1, closed: q.closed, c: q.c, broken: q.broken }));
-    const puddles = g.puddles.filter((p) => inView(p.x)).map((p) => ({ l: P(p.x - 34), t: P(p.y - 14), w: '68px', h: '28px', o: Math.max(0, Math.min(1, (18 - p.t) / 3, p.t * 3)).toFixed(2) }));
+    const puddles = g.puddles.filter((p) => inView(p.x)).map((p) => ({ l: P(p.x - 34), t: P(p.y - 14), w: '68px', h: '28px', o: (Math.max(0, Math.min(1, (18 - p.t) / 3, p.t * 3)) * (g.cleaner.seen ? 1 : 0.35)).toFixed(2) }));
     return {
       cursor: m && m.type === 'trace' ? 'crosshair' : 'default',
       scanlines: this.props.scanlines ?? true,
@@ -1603,18 +2016,20 @@ class Component extends DCLogic {
       glows: vis.map((s) => ({ src: this.SEGS[s].glow, l: (s * 1280) + 'px' })),
       showTrain: g.trainX < 1400 && segIdx <= 1, trainX: Math.round(g.trainX / 4) * 4 + 'px',
       showTrainH: ['in', 'stop', 'out'].includes(g.train.state) && segIdx >= 5, trainHX: (6 * 1280 + Math.round(g.train.x / 4) * 4) + 'px',
-      boardOn: g.x > 6 * 1280 - 300 && !ended,
+      boardOn: !ended && g.phase !== 'intro',
       boardTxt: g.phase === 'arrive' || ended ? (g.late ? 'SALIENDO' : 'DEMORADO') : clock, boardC: g.phase === 'arrive' || ended ? (g.late ? '#e8b33a' : '#e05a4a') : left > 120 ? '#7fd18a' : '#e8b33a', boardCls: g.phase === 'arrive' || ended ? 'blink' : '',
-      worldFilter: 'grayscale(' + Math.min(0.35, g.ignores * 0.035).toFixed(2) + ') saturate(' + (1 + g.helps * 0.05).toFixed(2) + ') brightness(' + (1 - g.focus * 0.16).toFixed(2) + ')',
+      // al guardar el celular, la estación pasa de mancha de puntos a nítida
+      worldFilter: (g.phase === 'play' && (g.pt || 0) < 1.3 ? ((g.pt || 0) < 0.6 ? 'url(#wpx12) ' : 'url(#wpx6) ') : '') + 'grayscale(' + Math.min(0.35, g.ignores * 0.035).toFixed(2) + ') saturate(' + ((1 + g.helps * 0.05) * (g.peekT > 0 && !ended ? 0.55 : 1)).toFixed(2) + ') brightness(' + (1 - g.focus * 0.16).toFixed(2) + ')' + (g.peekT > 0 && !ended ? ' blur(1.6px)' : ''),
       sosL: P(L(3, 706)), sosFx: !g.res[5] && g.act === 5 ? 'filter: drop-shadow(0 0 6px #e05a4a)' : F.phase === 1 ? 'filter: brightness(1.6) drop-shadow(0 0 10px #e05a4a)' : '',
       puddles, gates, props, tags,
       showDni: !g.dni.picked && !g.res[0], dniL: P(g.dni.x - 14), dniT: P(g.dni.y - 10), dniRot: Math.round((g.dni.rot % 40) - 20) + 'deg',
-      carryDni: g.dni.picked && !g.res[0], cdL: P(g.x + (g.face > 0 ? 6 : -24)), cdT: P(g.y - 44),
+      carryDni: false, cdL: P(g.x + (g.face > 0 ? 6 : -24)), cdT: P(g.y - 44),
       showNotes: g.res[3] !== 'ignore' && inView(L(2, 590)), noteColor: g.res[3] === 'help' ? '#e8b33a' : '#c9d97a',
       notes: [{ l: P(L(2, 584)), t: '250px', d: '0s' }, { l: P(L(2, 604)), t: '242px', d: '.8s' }, { l: P(L(2, 570)), t: '260px', d: '1.6s' }],
-      coinInCase: !!g.art.coin, showCup: g.res[1] === 'help', showBlanket: g.res[1] === 'help',
-      showSpot: !!tgt && inView(tgt.x), spotL: P(tgt ? tgt.x - 110 : 0), spotT: P(tgt ? tgt.y - 80 : 0), spotOp: (0.35 + 0.65 * (g.near || 0)).toFixed(2),
-      showPulse: !!tgt && g.phase === 'play' && !m && inView(tgt.x), pulseOp: (0.4 + 0.6 * (g.near || 0)).toFixed(2),
+      coinInCase: !!g.art.coin, showCup: !!(g.sleep && g.sleep.cafe), showBlanket: !!(g.sleep && g.sleep.manta),
+      trashDrop: !!(g.trash.drop && g.trash.drop.t < 1.8), tdFood: (g.trash.drop || g.trash.onBin || {}).id === 'food', tdWater: (g.trash.drop || g.trash.onBin || {}).id === 'water', tdCoins: (g.trash.drop || g.trash.onBin || {}).id === 'coins', tdL: P(g.trash.drop ? g.trash.drop.x - 12 : 0), onBin: !!g.trash.onBin, tdId: g.trash.drop ? g.trash.drop.id : g.trash.onBin ? g.trash.onBin.id : '',
+      showSpot: !!tgt && inView(tgt.x) && seenI, spotL: P(tgt ? tgt.x - 110 : 0), spotT: P(tgt ? tgt.y - 80 : 0), spotOp: (0.35 + 0.65 * (g.near || 0)).toFixed(2),
+      showPulse: !!tgt && g.phase === 'play' && !m && inView(tgt.x) && seenI, pulseOp: (0.4 + 0.6 * (g.near || 0)).toFixed(2),
       pulseL: P(tgt ? tgt.x - 45 : 0), pulseT: P(tgt ? tgt.y - 45 - (tgt.obj ? 0 : 30) : 0),
       actors,
       prl: P(g.x - 23), prt: P(g.y - 8),
@@ -1623,21 +2038,27 @@ class Component extends DCLogic {
       pl: P(g.x - 24), pt: P(g.y - 76), pz: Math.round(g.y) + 3, psl: P(g.x - 17), pst: P(g.y - 4),
       pbp: '-' + pframe * 48 + 'px -' + 12 * 80 + 'px', ptr,
       parts: g.parts.map((p) => ({ l: P(p.x), t: P(p.y), s: P(p.s), c: p.c, o: Math.max(0, 1 - p.t / p.life).toFixed(2) })),
-      rhythmOn, rtL: P(g.x - 22), rtT: P(g.y - 60), rrS: P(rr), rrL: P(g.x - rr / 2), rrT: P(g.y - 38 - rr / 2), rdL: P(g.x - 20), rdT: P(g.y + 12), rhythmDots,
+      listenOn: !g.res[3] && g.seen[3] && g.act === 3 && this.dist(g.x, g.y, L(2, 590), 330) < 240 && !g.moving, lnL: P(L(2, 560)), lnT: '228px',
+      bagOn, bagIsWallet, bagIsBag: bagOn && !bagIsWallet, bagBgT: m && m.top ? '20px' : '566px', bagSlT: m && m.top ? '48px' : '594px', bagKT: m && m.top ? '70px' : '616px', bagOp: m && m.type === 'bag' && m.held ? '.4' : '1', bagShadeT: m && m.top ? '0px' : '590px', bagSlots, bagEmpty: bagOn && !bagSlots.length, bagHeld, bhL, bhT, bTon, bTL, bTT, bTS, bAcc, bagHints,
+      hManta: bHid === 'manta', hCafe: bHid === 'cafe', hFood: bHid === 'food', hWater: bHid === 'water', hCandy: bHid === 'candy', hDni: bHid === 'dni', hSube: bHid === 'sube', hCoins: bHid === 'coins', hBill: bHid === 'bill', bagKeysOn: bagOn && !(m && m.mouse),
+      phoneOn, phL, phT, phMe: phoneOn && g.inFrame, phFight: phoneOn && !g.inFrame, frameOn, frPoly, frL, frT, frW, frH, frOp,
+      stairsOn, stTeam, stYou, stOk, stCount, stL, stCL, stCT, stairsDrawn: g.lift.stage >= 2 || !!g.res[7], stR1: '-144px -' + ((g.recruits[0] || { row: 4 }).row * 80) + 'px', stR2: '-144px -' + ((g.recruits[1] || { row: 9 }).row * 80) + 'px',
+      boxesOn: g.phase === 'play' && !(m && (m.type === 'trace' || m.type === 'stairs')), boxMochila: (e) => { e.stopPropagation(); this.openBox('mochila'); this.focus(); }, boxBilletera: (e) => { e.stopPropagation(); this.openBox('billetera'); this.focus(); },
+      mochilaOpen: !!(m && m.type === 'bag' && m.box === 'mochila'), billeteraOpen: !!(m && m.type === 'bag' && m.box === 'billetera'), boxHint: g.inRange && seenI && !m ? (this.needBox(i) || '') : '', boxHintM: g.inRange && seenI && !m && this.needBox(i) === 'mochila', boxHintB: g.inRange && seenI && !m && this.needBox(i) === 'billetera',
+      trPick, trDest, askHosp: g.ask.dest === 'hosp',
       holdPct: Math.round(Math.min(1, Math.max(0, g.prog)) * 100) + '%',
       altOn: g.phase === 'play' && !m && i === 2 && g.ask.contact && g.pushT > 0.15, alL: P(g.x - 48), arL: P(g.x + 27), alT: P(g.y - 58),
       showBubble, bL: P(tgt ? tgt.x - 26 : 0), bT: P(bubbleTop),
-      bS: g.inRange ? '1' : '0.62', bOp: g.inRange ? '1' : '0.9', bRing: g.inRange ? '#e8b33a' : '#8f8c72', bGlow: g.inRange ? '.6' : '0',
-      iGrab: i === 0 && !g.dni.picked, iDni: i === 0 && g.dni.picked, iEye: i === 1,
-      costGhost: g.inRange ? "-2'00\"" : '', teachOn: !g.taught && i === 0 && g.inRange && g.prog <= 0, iExplain: i === 2, iNote: i === 3, iFood: i === 4, iAlarm: i === 5, iMoney: i === 6, iStaff: i === 7, iCard: i === 8, iHand: i === 9,
-      hintHold: holdScene && g.inRange && g.prog <= 0,
-      coinOn: !!(m && m.type === 'coin'), chL: P(L(4, 726)), coinL: P(m && m.cx ? m.cx - 12 : 0), coinT: P(m && m.cy ? m.cy - 12 : 0),
+      bS: g.lookPulse > 0 ? '1.15' : g.inRange ? '1' : '0.62', bOp: g.inRange ? '1' : '0.9', bRing: g.inRange ? '#e8b33a' : '#8f8c72', bGlow: g.inRange ? '.6' : '0',
+      iLook: !seenI, lookPct: Math.round(Math.min(1, i >= 0 ? g.lookT[i] : 0) * 100) + '%', lookTeach: !seenI && !g.lookTaught && g.near > 0.4,
+      iGrab: seenI && i === 0 && !g.dni.picked, iDni: seenI && i === 0 && g.dni.picked, iEye: seenI && i === 1, iPortrait: seenI && ((i === 0 && g.dni.picked) || (i === 9 && g.kid.stage === 1)), portBp: '-0px -' + ((i === 9 ? 8 : 13) * 80 + 6) + 'px', iCall: seenI && i === 7 && g.lift.stage === 1, iLiftUp: seenI && i === 7 && g.lift.stage === 2,
+      costGhost: g.inRange && seenI ? "-2'00\"" : '', teachOn: !g.taught && seenI && i === 0 && g.inRange, iExplain: seenI && i === 2, iNote: seenI && i === 3, iFood: seenI && i === 4, iAlarm: seenI && i === 5, iMoney: seenI && i === 6, iStaff: seenI && i === 7 && g.lift.stage === 0, iCard: seenI && i === 8, iHand: seenI && i === 9 && g.kid.stage === 0,
       traceOn: !!(m && m.type === 'trace'), trLines, trStops, trTrail, trNextL: P(trNext[0]), trNextT: P(trNext[1]), trShake: m && m.shake > 0 ? (Math.round(g.t * 50) % 2 ? '8px' : '-8px') : '0px',
       vigAt: Math.round(fS[0]) + 'px ' + Math.round(fS[1]) + 'px', vigIn: Math.round(62 - g.focus * 34) + '%',
       flashAt: Math.round(flS[0]) + 'px ' + Math.round(flS[1]) + 'px',
       warmOp: Math.max(0, g.warmT / 0.9).toFixed(2), grayOp: Math.max(0, g.grayT / 0.8).toFixed(2),
-      ffOn: g.ff > 0 && !ended, costTxt: g.costTxt, hudOn: !(m && (m.type === 'trace' || m.type === 'coin')), pauseOn: g.paused, pauseLabel: g.paused ? 'Reanudar' : 'Pausa', pausePressed: g.paused ? 'true' : 'false',
-      escOn: !!(m && (m.type === 'trace' || m.type === 'coin')),
+      ffOn: g.ff > 0 && !ended, costTxt: g.costTxt, hudOn: !(m && (m.type === 'trace' || m.type === 'stairs' || (m.type === 'bag' && m.top))), pauseOn: g.paused, pauseLabel: g.paused ? 'Reanudar' : 'Pausa', pausePressed: g.paused ? 'true' : 'false',
+      escOn: !!(m && (m.type === 'trace' || m.type === 'bag' || m.type === 'phone' || m.type === 'stairs')),
       timerColor: left > 240 ? '#e6dfc0' : left > 0 ? '#e8b33a' : '#e05a4a',
       clock, phoneTime,
       clockCls: !ended && (g.ff > 0 || (left < 120 && left > -30)) ? 'beat' : (g.lostT > 0 ? 'shk' : ''),
@@ -1652,13 +2073,14 @@ class Component extends DCLogic {
       introOn: g.phase === 'intro',
       liveMsg: ended ? (g.late ? 'Llegaste al andén justo cuando el tren se iba. Próximo en 5 minutos.' : 'Llegaste a tiempo, pero el servicio tiene demoras.') : (g.live || ''),
       endLate: ended && g.late, endCancel: ended && !g.late, ended,
-      resStr: g.res.map((r) => (r === 'help' ? 'h' : 'i')).join(''), slipStr: String(g.slips), horaStr: phoneTime, battStr: String(g.batt),
+      resStr: g.res.map((r) => (r === 'help' ? 'h' : 'i')).join(''), slipStr: String(g.slips), horaStr: phoneTime, battStr: String(g.batt || 23), verbsStr: Object.keys(g.verbs).filter((k) => g.verbs[k]).join(','),
       stageRef: this.stageRef,
       pointerDown: (e) => this.pointer(e),
       pointerMove: (e) => this.pointerMove(e),
       pointerUp: () => this.pointerUp(),
       keyDown: this.onKeyDown,
       keyUp: this.onKeyUp,
+      escClose: (e) => { e.stopPropagation(); this.closeMini(); this.focus(); },
       togglePause: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.togglePause(); },
       stopEv: (e) => { e.stopPropagation(); },
       restart: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.holdStop(); this.reset(); this.focus(); }
@@ -1668,6 +2090,7 @@ class Component extends DCLogic {
     const g = this.g;
     if (g.phase !== 'play') return;
     g.paused = !g.paused; this.clearInput(); this.focus();
+    if (g.mini && g.mini.type === 'bag') { g.mini.held = null; g.mini.tgt = null; g.mini.accT = 0; }
     try { if (this.A) { if (g.paused) this.A.ctx.suspend(); else this.A.ctx.resume(); } } catch (e) {}
     if (!g.paused) this.last = performance.now();
   }
@@ -1683,12 +2106,13 @@ class Component extends DCLogic {
     if (e.key === 'p' || e.key === 'P') { this.togglePause(); return; }
     if (g.paused) return;
     this.unlock();
+    if (e.key === 'm' || e.key === 'M') { this.openBox('mochila'); return; }
+    if (e.key === 'b' || e.key === 'B') { this.openBox('billetera'); return; }
     const ARROWS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
     if (ARROWS.includes(e.key)) {
       e.preventDefault();
       if (!e.repeat) {
         if (this.arrowInMini(e.key)) return;
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') this.alternate(e.key);
       }
       g.keys = { ...g.keys, [e.key]: true };
     } else if (e.key === ' ' || e.code === 'Space') {

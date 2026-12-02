@@ -10,11 +10,18 @@ Te bajás de la línea A y el tren de la H sale en 10 minutos. El recorrido es u
 
 El reloj marca cuánto falta para que salga el tren de la H y solo baja cuando perdés tiempo: ayudar cuesta 2 minutos y resbalarte, 30 segundos. Si llega a 0, el tren se va justo cuando llegás al andén y el próximo viene en 5 minutos. Si llegás con tiempo de sobra, el tren está demorado.
 
+## Cómo se juega
+
+La estación se ve en baja resolución, como los carteles de LED del subte. Lo único nítido es el celular, que es lo que hoy se queda con nuestra atención. Cuando te frenás a mirar a alguien, esa persona gana definición y se entiende qué necesita; si seguís de largo, se vuelve a deshacer entre la gente. A medida que aprendés a mirar, ofrecer, acompañar, convocar y hacer cosas junto a otros, toda la estación se ve más nítida; si ignorás, se borronea.
+
 ## Controles
 
 - Flechas o clic para caminar.
-- Espacio o clic sostenido para actuar.
-- En el plano, arrastrá con el mouse por el camino correcto o seguilo con las flechas.
+- Quedate quieto cerca de alguien (o dejá el cursor encima) para mirarlo.
+- M abre la mochila y B la billetera (también con los botones de abajo a la izquierda). Arrastrá lo que necesites hasta la persona; con teclado, flechas para elegir, espacio para tomar, flechas para mover y espacio para soltar.
+- Espacio o clic para hablarle a alguien o pedirle que se sume.
+- En el plano, elegí el destino y seguí el camino con el mouse o con las flechas.
+- En la escalera, subí tu mano (arrastrando hacia arriba o con la flecha) a la par de las demás.
 - Escape cierra lo que esté abierto o pone pausa (también P o el botón de pausa).
 - R vuelve a empezar desde la pausa o el final.
 

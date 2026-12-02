@@ -9,83 +9,65 @@
 <helmet>
 <style>
 body{margin:0}
+.spr{position:absolute;width:48px;height:80px;background-image:url(assets/img/sprites.png);background-size:288px 1920px;background-repeat:no-repeat;image-rendering:pixelated;transform-origin:50% 100%}
+.px16{background-image:url(assets/img/sprites-px16.png)}
+.led{-webkit-mask-image:radial-gradient(circle,#000 56%,transparent 64%);-webkit-mask-size:3px 3px;mask-image:radial-gradient(circle,#000 56%,transparent 64%);mask-size:3px 3px}
 .blink{animation:blink 1.2s infinite steps(2)}
 @keyframes blink{0%{opacity:1}100%{opacity:.35}}
 @media (prefers-reduced-motion: reduce){.blink,.shake{animation:none}}
+.hires{font-family:system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;-webkit-font-smoothing:antialiased}
 </style>
 </helmet>
 <div style="width: 1280px; height: 720px; position: relative; overflow: hidden; font-family: 'VT323', monospace; color: #e6dfc0; background: #0a0a07">
-<img src="assets/img/tramo6.png" alt="Andén de la línea H lleno de gente esperando" style="position: absolute; inset: 0; width: 1280px; height: 720px; image-rendering: pixelated; filter: grayscale(.6) brightness(.38)">
-<div style="position: absolute; inset: 0; background: rgba(60,8,6,.3)"></div>
+<svg aria-hidden="true" width="0" height="0" style="position: absolute"><defs><filter id="fpx8" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feFlood x="4" y="4" width="1" height="1"></feFlood><feComposite width="8" height="8"></feComposite><feTile result="a"></feTile><feComposite in="SourceGraphic" in2="a" operator="in"></feComposite><feMorphology operator="dilate" radius="4.0"></feMorphology></filter><filter id="fpx16" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feFlood x="8" y="8" width="1" height="1"></feFlood><feComposite width="16" height="16"></feComposite><feTile result="a"></feTile><feComposite in="SourceGraphic" in2="a" operator="in"></feComposite><feMorphology operator="dilate" radius="8.0"></feMorphology></filter></defs></svg>
+<img src="assets/img/tramo6.png" alt="Andén de la línea H" style="position: absolute; inset: 0; width: 1280px; height: 720px; image-rendering: pixelated; filter: {{bgF}}">
+<!-- En el andén: quienes ayudaste, nítidos; quienes ignoraste, una mancha gris entre la gente -->
+<sc-for list="{{people}}" as="pp" hint-placeholder-count="10"><div style="position: absolute; left: {{pp.l}}; top: {{pp.t}}; width: 48px; height: 80px; transform: scale(1.5); transform-origin: 50% 100%; z-index: {{pp.z}}"><div class="spr {{pp.cls}}" role="img" aria-label="{{pp.label}}" style="left: 0; top: 0; background-position: {{pp.bp}}; transform: scaleX({{pp.fl}}); filter: {{pp.f}}"></div><sc-if value="{{pp.heart}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 15px; top: -22px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="1" y="2" width="3" height="1" fill="#e05a4a"></rect><rect x="6" y="2" width="3" height="1" fill="#e05a4a"></rect><rect x="0" y="3" width="10" height="2" fill="#e05a4a"></rect><rect x="1" y="5" width="8" height="1" fill="#e05a4a"></rect><rect x="2" y="6" width="6" height="1" fill="#e05a4a"></rect><rect x="3" y="7" width="4" height="1" fill="#e05a4a"></rect><rect x="4" y="8" width="2" height="1" fill="#e05a4a"></rect></svg></div></sc-if></div></sc-for>
 
 <!-- Cartel del andén (tapa el grafiti que parecía un puntaje) -->
 <div role="img" aria-label="Cartel del andén: DEMORADO" style="position: absolute; left: 800px; top: 86px; width: 250px; height: 62px; background: #0b0c09; box-shadow: 0 0 0 3px #3b3d2c, 0 0 0 5px #070705; display: flex; align-items: center; gap: 14px; padding: 0 14px; box-sizing: border-box">
 <div style="width: 32px; height: 32px; border-radius: 50%; background: #f2c200; display: flex; align-items: center; justify-content: center; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 16px; color: #10110c">H</div>
-<span class="blink" style="font-family: 'VT323', monospace; font-size: 42px; line-height: 1; color: #e05a4a">DEMORADO</span>
+<span class="blink led" style="font-family: 'VT323', monospace; font-size: 46px; line-height: 1; color: #e05a4a">DEMORADO</span>
 </div>
 
-<!-- En el camino: las 10 situaciones, sin frases -->
-<div style="position: absolute; left: 28px; top: 96px; width: 440px; box-sizing: border-box; padding: 20px 18px 18px; background: rgba(14,15,10,.94); box-shadow: inset 0 0 0 2px #3b3d2c, inset 0 3px 0 0 #55574a, 0 8px 24px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 14px">
-<sc-if value="{{someOn}}" hint-placeholder-val="{{ true }}"><span style="font-family: 'Silkscreen', monospace; font-size: 12px; letter-spacing: 3px; color: #8f8c72">LO QUE MOSTRASTE</span></sc-if>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px">
-<sc-for list="{{lines}}" as="ln" hint-placeholder-count="5">
-<div style="display: flex; align-items: center; gap: 12px; opacity: {{ln.op}}">
-<div style="position: relative; width: 38px; height: 38px; flex-shrink: 0; background: {{ln.bg}}; box-shadow: 0 0 0 3px #070705; display: flex; align-items: center; justify-content: center">
-<div style="display: flex; filter: {{ln.f}}">
-<sc-if value="{{ln.k0}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#d8d0b0"></rect><rect x="2" y="4" width="3" height="4" fill="#7d7a62"></rect><rect x="6" y="5" width="4" height="1" fill="#7d7a62"></rect></svg></sc-if>
-<sc-if value="{{ln.k1}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="4" y="0" width="1" height="2" fill="#bdb795"></rect><rect x="6" y="1" width="1" height="2" fill="#bdb795"></rect><rect x="2" y="3" width="7" height="1" fill="#f4f0dc"></rect><rect x="2" y="4" width="7" height="6" fill="#c9a26a"></rect><rect x="2" y="6" width="7" height="1" fill="#7a5a3a"></rect><rect x="9" y="5" width="2" height="1" fill="#c9a26a"></rect><rect x="10" y="6" width="1" height="2" fill="#c9a26a"></rect><rect x="9" y="8" width="2" height="1" fill="#c9a26a"></rect><rect x="1" y="10" width="9" height="1" fill="#8a3a4a"></rect></svg></sc-if>
-<sc-if value="{{ln.k2}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="1" y="1" width="10" height="7" fill="#e6dfc0"></rect><rect x="2" y="8" width="2" height="2" fill="#e6dfc0"></rect><rect x="2" y="3" width="3" height="3" fill="#3bb3e6"></rect><rect x="5" y="4" width="2" height="1" fill="#10110c"></rect><rect x="7" y="3" width="3" height="3" fill="#f2c200"></rect></svg></sc-if>
-<sc-if value="{{ln.k3}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="4" y="1" width="6" height="2" fill="#c9d97a"></rect><rect x="4" y="3" width="1" height="5" fill="#c9d97a"></rect><rect x="9" y="3" width="1" height="4" fill="#c9d97a"></rect><rect x="2" y="7" width="3" height="3" fill="#c9d97a"></rect><rect x="7" y="6" width="3" height="3" fill="#c9d97a"></rect></svg></sc-if>
-<sc-if value="{{ln.k4}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="2" fill="#d8a860"></rect><rect x="1" y="5" width="10" height="1" fill="#7fd18a"></rect><rect x="1" y="6" width="10" height="1" fill="#e05a4a"></rect><rect x="1" y="7" width="10" height="1" fill="#f2c200"></rect><rect x="1" y="8" width="10" height="2" fill="#d8a860"></rect></svg></sc-if>
-<sc-if value="{{ln.k5}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="3" y="3" width="6" height="7" fill="#e05a4a"></rect><rect x="4" y="2" width="4" height="1" fill="#e05a4a"></rect><rect x="2" y="10" width="8" height="1" fill="#bdb795"></rect><rect x="5" y="4" width="2" height="2" fill="#f4f0dc"></rect></svg></sc-if>
-<sc-if value="{{ln.k6}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="2" fill="#7fd18a"></rect><rect x="4" y="2" width="5" height="1" fill="#7fd18a"></rect><rect x="3" y="3" width="2" height="2" fill="#7fd18a"></rect><rect x="4" y="5" width="4" height="1" fill="#7fd18a"></rect><rect x="7" y="6" width="2" height="2" fill="#7fd18a"></rect><rect x="3" y="8" width="5" height="1" fill="#7fd18a"></rect><rect x="5" y="9" width="2" height="2" fill="#7fd18a"></rect></svg></sc-if>
-<sc-if value="{{ln.k7}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="3" y="1" width="6" height="2" fill="#3a4a80"></rect><rect x="2" y="3" width="8" height="1" fill="#10110c"></rect><rect x="5" y="1" width="2" height="1" fill="#f2c200"></rect><rect x="4" y="4" width="4" height="3" fill="#d9a77a"></rect><rect x="3" y="7" width="6" height="4" fill="#3a4a80"></rect></svg></sc-if>
-<sc-if value="{{ln.k8}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#2f7d6d"></rect><rect x="1" y="7" width="10" height="1" fill="#e8b33a"></rect><rect x="2" y="4" width="2" height="2" fill="#d8c27a"></rect></svg></sc-if>
-<sc-if value="{{ln.k9}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="2" y="5" width="3" height="5" fill="#e6dfc0"></rect><rect x="5" y="3" width="1" height="6" fill="#e6dfc0"></rect><rect x="6" y="2" width="1" height="7" fill="#e6dfc0"></rect><rect x="7" y="3" width="1" height="6" fill="#e6dfc0"></rect><rect x="8" y="4" width="1" height="5" fill="#e6dfc0"></rect><rect x="3" y="10" width="5" height="1" fill="#e6dfc0"></rect></svg></sc-if>
-</div>
-<sc-if value="{{ln.help}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; right: -7px; bottom: -7px; width: 16px; height: 16px; background: #e8b33a; box-shadow: 0 0 0 2px #070705; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="1" y="5" width="2" height="2" fill="#10110c"></rect><rect x="3" y="7" width="2" height="2" fill="#10110c"></rect><rect x="5" y="5" width="2" height="2" fill="#10110c"></rect><rect x="7" y="3" width="2" height="2" fill="#10110c"></rect><rect x="8" y="1" width="2" height="2" fill="#10110c"></rect></svg></div></sc-if>
-</div>
-<span style="font-size: 23px; line-height: 1; color: #e6dfc0; white-space: nowrap">{{ln.text}}</span>
-</div>
-</sc-for>
-</div>
-<sc-if value="{{slipOn}}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="Resbalones en el piso mojado: {{slipTxt}}" style="display: flex; align-items: center; gap: 10px"><img src="assets/img/mojado.png" alt="" style="width: 44px; height: auto; image-rendering: pixelated"><span style="font-size: 24px; color: #8ec8f0">{{slipTxt}}</span></div></sc-if>
-<div style="height: 2px; background: #2c2d21"></div>
-<div style="display: flex; justify-content: space-between; align-items: baseline">
-<span style="font-size: 40px; line-height: .8; color: #e8b33a">{{count}}</span>
+<!-- Lo que aprendiste a hacer: verbos, sin palabras -->
+<div style="position: absolute; left: 28px; top: 96px; width: 420px; box-sizing: border-box; padding: 18px; background: rgba(14,15,10,.9); box-shadow: inset 0 0 0 2px #3b3d2c, 0 8px 24px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 14px; justify-content: space-between"><div role="img" aria-label="Mirar" style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: #14150f; box-shadow: 0 0 0 3px {{vmirarC}}; opacity: {{vmirarO}}"><svg width="34" height="34" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="5" width="10" height="2" fill="#e6dfc0"></rect><rect x="2" y="4" width="8" height="1" fill="#e6dfc0"></rect><rect x="2" y="7" width="8" height="1" fill="#e6dfc0"></rect><rect x="3" y="3" width="6" height="1" fill="#e6dfc0"></rect><rect x="3" y="8" width="6" height="1" fill="#e6dfc0"></rect><rect x="4" y="4" width="4" height="4" fill="#14150f"></rect><rect x="5" y="5" width="2" height="2" fill="#e8b33a"></rect></svg></div><div role="img" aria-label="Ofrecer" style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: #14150f; box-shadow: 0 0 0 3px {{vofrecerC}}; opacity: {{vofrecerO}}"><svg width="34" height="34" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="7" width="6" height="2" fill="#e6dfc0"></rect><rect x="2" y="6" width="1" height="1" fill="#e6dfc0"></rect><rect x="7" y="6" width="2" height="3" fill="#e6dfc0"></rect><rect x="6" y="2" width="4" height="4" fill="#e0a24a"></rect><rect x="7" y="3" width="2" height="2" fill="#f0c070"></rect></svg></div><div role="img" aria-label="Acompañar" style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: #14150f; box-shadow: 0 0 0 3px {{vacompanarC}}; opacity: {{vacompanarO}}"><svg width="34" height="34" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="1" width="2" height="2" fill="#e6dfc0"></rect><rect x="2" y="3" width="2" height="5" fill="#e6dfc0"></rect><rect x="1" y="8" width="1" height="3" fill="#e6dfc0"></rect><rect x="4" y="8" width="1" height="3" fill="#e6dfc0"></rect><rect x="8" y="3" width="2" height="2" fill="#e6dfc0"></rect><rect x="8" y="5" width="2" height="4" fill="#e6dfc0"></rect><rect x="7" y="9" width="1" height="2" fill="#e6dfc0"></rect><rect x="10" y="9" width="1" height="2" fill="#e6dfc0"></rect><rect x="4" y="5" width="4" height="1" fill="#e8b33a"></rect></svg></div><div role="img" aria-label="Convocar" style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: #14150f; box-shadow: 0 0 0 3px {{vconvocarC}}; opacity: {{vconvocarO}}"><svg width="34" height="34" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="3" height="3" fill="#e6dfc0"></rect><rect x="1" y="6" width="3" height="4" fill="#e6dfc0"></rect><rect x="6" y="3" width="3" height="3" fill="#e6dfc0"></rect><rect x="6" y="6" width="3" height="4" fill="#e6dfc0"></rect><rect x="10" y="4" width="1" height="3" fill="#e8b33a"></rect><rect x="9" y="5" width="3" height="1" fill="#e8b33a"></rect></svg></div><div role="img" aria-label="Hacer juntos" style="width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; background: #14150f; box-shadow: 0 0 0 3px {{vjuntosC}}; opacity: {{vjuntosO}}"><svg width="34" height="34" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="8" width="2" height="3" fill="#e6dfc0"></rect><rect x="5" y="8" width="2" height="3" fill="#e6dfc0"></rect><rect x="9" y="8" width="2" height="3" fill="#e6dfc0"></rect><rect x="1" y="4" width="2" height="4" fill="#e6dfc0"></rect><rect x="5" y="3" width="2" height="5" fill="#e6dfc0"></rect><rect x="9" y="4" width="2" height="4" fill="#e6dfc0"></rect><rect x="0" y="2" width="12" height="1" fill="#e8b33a"></rect></svg></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center">
+<sc-if value="{{slipOn}}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="Resbalones en el piso mojado: {{slipTxt}}" style="display: flex; align-items: center; gap: 10px"><img src="assets/img/mojado.png" alt="" style="width: 40px; height: auto; image-rendering: pixelated"><span style="font-size: 24px; color: #8ec8f0">{{slipTxt}}</span></div></sc-if>
+<span></span>
 <div role="img" aria-label="Tiempo que diste: {{total}}" style="display: flex; align-items: center; gap: 8px; opacity: {{totalOp}}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 10 10" shape-rendering="crispEdges"><rect x="1" y="2" width="3" height="1" fill="#e8b33a"></rect><rect x="6" y="2" width="3" height="1" fill="#e8b33a"></rect><rect x="0" y="3" width="10" height="2" fill="#e8b33a"></rect><rect x="1" y="5" width="8" height="1" fill="#e8b33a"></rect><rect x="2" y="6" width="6" height="1" fill="#e8b33a"></rect><rect x="3" y="7" width="4" height="1" fill="#e8b33a"></rect><rect x="4" y="8" width="2" height="1" fill="#e8b33a"></rect></svg><span style="font-size: 32px; color: #e8b33a">{{total}}</span></div>
 </div>
 </div>
 
 <div style="position: absolute; left: 480px; top: 40px; width: 320px; height: 640px; background: #1d1e18; border-radius: 30px; box-shadow: 0 0 0 4px #070705, 0 0 0 7px #3b3d2c, 12px 16px 0 0 rgba(0,0,0,.5); padding: 16px 14px; box-sizing: border-box">
-<div style="height: 100%; background: #0d100c; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; align-items: center">
+<div class="hires" style="height: 100%; background: linear-gradient(180deg, #1b1e26, #0f1116); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; align-items: center">
 
-<div style="align-self: stretch; display: flex; justify-content: space-between; align-items: center; padding: 8px 14px; font-size: 19px; color: #bdb795">
+<div style="align-self: stretch; display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; font-size: 13px; font-weight: 600; color: rgba(240,242,246,.8)">
 <span>{{hora}}</span>
 <div style="display: flex; align-items: center; gap: 8px">
 <svg role="img" aria-label="Señal baja" width="18" height="12" viewBox="0 0 9 6" shape-rendering="crispEdges"><rect x="0" y="4" width="2" height="2" fill="#bdb795"></rect><rect x="3" y="2" width="2" height="4" fill="#bdb795"></rect><rect x="6" y="0" width="2" height="6" fill="#3b3d2c"></rect></svg>
 <span>{{batt}}%</span>
-<svg role="img" aria-label="Batería {{batt}} por ciento" width="28" height="16" viewBox="0 0 14 8" shape-rendering="crispEdges"><rect x="0" y="0" width="12" height="1" fill="#bdb795"></rect><rect x="0" y="7" width="12" height="1" fill="#bdb795"></rect><rect x="0" y="0" width="1" height="8" fill="#bdb795"></rect><rect x="11" y="0" width="1" height="8" fill="#bdb795"></rect><rect x="12" y="2" width="2" height="4" fill="#bdb795"></rect><rect x="2" y="2" width="2" height="4" fill="#e8b33a"></rect></svg>
+<svg role="img" aria-label="Batería {{batt}} por ciento" width="28" height="16" viewBox="0 0 14 8" shape-rendering="crispEdges"><rect x="0" y="0" width="12" height="1" fill="#bdb795"></rect><rect x="0" y="7" width="12" height="1" fill="#bdb795"></rect><rect x="0" y="0" width="1" height="8" fill="#bdb795"></rect><rect x="11" y="0" width="1" height="8" fill="#bdb795"></rect><rect x="12" y="2" width="2" height="4" fill="#bdb795"></rect><rect x="2" y="2" width="2" height="4" fill="#e05a4a"></rect></svg>
 </div>
 </div>
 
 <div style="display: flex; align-items: center; gap: 12px; margin-top: 26px">
-<div style="width: 46px; height: 46px; border-radius: 50%; background: #f2c200; display: flex; align-items: center; justify-content: center; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 24px; color: #10110c">H</div>
-<span style="font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 20px; letter-spacing: 2px; color: #e6dfc0">LÍNEA H</span>
+<div style="width: 46px; height: 46px; border-radius: 50%; background: #f2c200; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 24px; color: #10110c">H</div>
+<span style="font-weight: 700; font-size: 20px; color: #f5f6f8">Línea H</span>
 </div>
 
 <svg role="img" aria-label="Alerta" style="margin-top: 34px" width="60" height="60" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="5" y="1" width="2" height="1" fill="#e05a4a"></rect><rect x="4" y="2" width="4" height="2" fill="#e05a4a"></rect><rect x="3" y="4" width="6" height="2" fill="#e05a4a"></rect><rect x="2" y="6" width="8" height="2" fill="#e05a4a"></rect><rect x="1" y="8" width="10" height="2" fill="#e05a4a"></rect><rect x="5" y="4" width="2" height="3" fill="#10110c"></rect><rect x="5" y="8" width="2" height="1" fill="#10110c"></rect></svg>
-<span class="blink" style="font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 30px; letter-spacing: 1px; color: #e05a4a; margin-top: 14px">DEMORADO</span>
-<span style="font-size: 24px; color: #bdb795; margin-top: 4px">servicio con demoras</span>
-
-<div role="img" aria-label="Lo que hiciste en las 10 situaciones" style="display: flex; gap: 5px; margin-top: 30px">
+<span class="blink" style="font-weight: 700; font-size: 30px; letter-spacing: .5px; color: #ff5a4a; margin-top: 14px">Demorado</span>
+<span style="font-size: 20px; color: rgba(240,242,246,.7); margin-top: 4px">servicio con demoras</span>
+<div role="img" aria-label="Lo que hiciste en las 10 situaciones" style="display: flex; gap: 5px; margin-top: 34px">
 <sc-for list="{{res}}" as="r" hint-placeholder-count="10"><div style="width: 15px; height: 15px; background: {{r.bg}}; box-shadow: 0 0 0 3px #070705; display: flex; align-items: center; justify-content: center"><sc-if value="{{r.h}}" hint-placeholder-val="{{ false }}"><div style="width: 5px; height: 5px; background: #10110c"></div></sc-if></div></sc-for>
 </div>
 
-<div class="shake" style="align-self: stretch; margin: 28px 14px 0; background: #2a1210; padding: 12px; display: flex; gap: 12px; align-items: center">
+<div class="shake" style="align-self: stretch; margin: 30px 14px 0; background: rgba(255,255,255,.08); border-radius: 16px; padding: 12px; display: flex; gap: 12px; align-items: center">
 <div style="width: 38px; height: 38px; border-radius: 50%; background: #6b4a7a; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 14px; color: #f0e6f5">J</div>
 <div style="display: flex; flex-direction: column; gap: 4px; flex: 1">
-<span style="font-family: 'Silkscreen', monospace; font-size: 10px; letter-spacing: 1px; color: #bdb795">TU JEFE · AHORA</span>
+<span style="font-size: 12px; font-weight: 600; color: rgba(240,242,246,.75)">Tu jefe · ahora</span>
 </div>
 <svg role="img" aria-label="Una cara enojada" width="56" height="56" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="4" y="1" width="4" height="1" fill="#e05a4a"></rect><rect x="2" y="2" width="8" height="1" fill="#e05a4a"></rect><rect x="1" y="3" width="10" height="6" fill="#e05a4a"></rect><rect x="2" y="9" width="8" height="1" fill="#e05a4a"></rect><rect x="4" y="10" width="4" height="1" fill="#e05a4a"></rect><rect x="3" y="4" width="2" height="1" fill="#10110c"></rect><rect x="5" y="5" width="1" height="1" fill="#10110c"></rect><rect x="7" y="4" width="2" height="1" fill="#10110c"></rect><rect x="6" y="5" width="1" height="1" fill="#10110c"></rect><rect x="4" y="6" width="1" height="1" fill="#10110c"></rect><rect x="7" y="6" width="1" height="1" fill="#10110c"></rect><rect x="4" y="8" width="4" height="1" fill="#10110c"></rect><rect x="3" y="9" width="1" height="1" fill="#10110c"></rect><rect x="8" y="9" width="1" height="1" fill="#10110c"></rect><rect x="1" y="1" width="1" height="1" fill="#e05a4a"></rect><rect x="10" y="1" width="1" height="1" fill="#e05a4a"></rect></svg>
 </div>
@@ -95,17 +77,21 @@ body{margin:0}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"res":{"editor":null,"tsType":"string"},"slip":{"editor":null,"tsType":"string"},"hora":{"editor":null,"tsType":"string"},"batt":{"editor":null,"tsType":"string"},"$preview":{"width":1280,"height":720}}'>
+<script type="text/x-dc" data-dc-script data-props='{"res":{"editor":null,"tsType":"string"},"slip":{"editor":null,"tsType":"string"},"hora":{"editor":null,"tsType":"string"},"batt":{"editor":null,"tsType":"string"},"verbs":{"editor":null,"tsType":"string"},"$preview":{"width":1280,"height":720}}'>
 class Component extends DCLogic {
   renderVals() {
-    const s = String(this.props.res || 'ihiihiiihi').padEnd(10, 'i').slice(0, 10).split('');
-    const W = ['Honestidad', 'Cuidado', 'Paciencia', 'Sensibilidad', 'Empatía', 'Responsabilidad', 'Solidaridad', 'Compromiso', 'Generosidad', 'Contención'];
+    const s = String(this.props.res || 'hihihhhiih').padEnd(10, 'i').slice(0, 10).split('');
+    // quiénes estaban: fila del dibujo, mirando hacia el centro
+    const WHO = [[13, 'Dueña del documento'], [2, 'Persona que dormía en el rincón'], [14, 'Persona que preguntaba por la línea'], [15, 'Artista'], [4, 'Persona que buscaba en la basura'], [3, 'Quien filmaba la pelea'], [16, 'Vendedor'], [22, 'Persona en silla de ruedas'], [18, 'Señora del molinete'], [23, 'Niña que se había perdido']];
+    const SPOT = [[70, 560], [150, 610], [230, 570], [310, 630], [390, 590], [870, 590], [950, 630], [1030, 570], [1110, 615], [1190, 575]];
     const n = s.filter((c) => c === 'h').length;
     const slips = parseInt(this.props.slip || '0', 10) || 0;
     const sec = slips * 30;
     return {
       res: s.map((c) => ({ bg: c === 'h' ? '#e8b33a' : '#6b6a55', h: c === 'h' })),
-      lines: s.map((c, i) => Object.assign({ help: c === 'h', text: W[i], bg: '#2a2a1c', f: 'none' }, Object.fromEntries(W.map((_, k) => ['k' + k, k === i])))).filter((l) => l.help),
+      people: s.map((c, k) => ({ l: (SPOT[k][0] - 24) + 'px', t: (SPOT[k][1] - 80) + 'px', z: SPOT[k][1], bp: '0px -' + WHO[k][0] * 80 + 'px', cls: c === 'h' ? '' : 'px16', f: c === 'h' ? 'saturate(1.15)' : 'grayscale(.9) brightness(.7)', fl: SPOT[k][0] < 640 ? '1' : '-1', heart: c === 'h', label: c === 'h' ? WHO[k][1] : 'Alguien entre la gente' })),
+      bgF: n >= 6 ? 'brightness(.62)' : n >= 3 ? 'url(#fpx8) brightness(.55)' : 'url(#fpx16) brightness(.5)',
+      ...Object.fromEntries(['mirar', 'ofrecer', 'acompanar', 'convocar', 'juntos'].flatMap((v) => { const on = (this.props.verbs || '').split(',').includes(v); return [['v' + v + 'C', on ? '#e8b33a' : '#2c2d21'], ['v' + v + 'O', on ? '1' : '.35']]; })),
       someOn: n > 0, hora: this.props.hora || '08:52', batt: this.props.batt || '21',
       count: n + ' / 10', total: (n * 2) + "'00\"", totalOp: n ? '1' : '.4',
       slipOn: slips > 0, slipTxt: '-' + Math.floor(sec / 60) + "'" + String(sec % 60).padStart(2, '0') + '"'
