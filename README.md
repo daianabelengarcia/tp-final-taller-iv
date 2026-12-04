@@ -20,6 +20,9 @@ La estación se ve en baja resolución, como los carteles de LED del subte. Lo �
 - Quedate quieto cerca de alguien (o dejá el cursor encima) para mirarlo.
 - M abre la mochila y B la billetera (también con los botones de abajo a la izquierda). Arrastrá lo que necesites hasta la persona; con teclado, flechas para elegir, espacio para tomar, flechas para mover y espacio para soltar.
 - Espacio o clic para hablarle a alguien o pedirle que se sume.
+- En la máquina de café, el kiosco, el puesto de medias y el intercomunicador: flechas o clic para elegir, espacio para confirmar y pagar. Si te chocan con el café en la mano, se vuelca.
+- Con el artista, apretá la flecha de cada paso cuando llega a la línea.
+- Si alguien tropieza, espacio cerca para ayudarlo a levantarse (no cuesta tiempo).
 - En el plano, elegí el destino y seguí el camino con el mouse o con las flechas.
 - En la escalera, subí tu mano (arrastrando hacia arriba o con la flecha) a la par de las demás.
 - Escape cierra lo que esté abierto o pone pausa (también P o el botón de pausa).

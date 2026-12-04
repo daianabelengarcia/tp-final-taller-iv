@@ -14,7 +14,7 @@ body{margin:0;background:#0a0a07}
 .led{-webkit-mask-image:radial-gradient(circle,#000 56%,transparent 64%);-webkit-mask-size:3px 3px;mask-image:radial-gradient(circle,#000 56%,transparent 64%);mask-size:3px 3px}
 .hires{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased;image-rendering:auto}
 .px8{background-image:url(assets/img/sprites-px8.png)!important}.px12{background-image:url(assets/img/sprites-px12.png)!important}.px16{background-image:url(assets/img/sprites-px16.png)!important}
-.spr{position:absolute;width:48px;height:80px;background-image:url(assets/img/sprites.png);background-size:288px 1920px;background-repeat:no-repeat;image-rendering:pixelated;transform-origin:50% 100%}
+.spr{position:absolute;width:48px;height:80px;background-image:url(assets/img/sprites.png);background-size:576px 1920px;background-repeat:no-repeat;image-rendering:pixelated;transform-origin:50% 100%}
 .shadow{position:absolute;height:8px;border-radius:50%;background:rgba(10,10,6,.34)}
 .restart{all:unset;cursor:pointer;box-sizing:border-box;padding:10px 16px;min-height:44px;display:flex;align-items:center;gap:10px;background:#14150f;box-shadow:3px 0 0 0 #3b3d2c,-3px 0 0 0 #3b3d2c,0 3px 0 0 #3b3d2c,0 -3px 0 0 #3b3d2c;font-family:'Silkscreen',monospace;font-size:12px;color:#e6dfc0}
 .restart:hover,.restart:focus-visible{box-shadow:3px 0 0 0 #e8b33a,-3px 0 0 0 #e8b33a,0 3px 0 0 #e8b33a,0 -3px 0 0 #e8b33a}
@@ -76,6 +76,10 @@ body{margin:0;background:#0a0a07}
 <sc-if value="{{showTrain}}" hint-placeholder-val="{{ false }}"><img class="layer" src="assets/img/tren-a.png" alt="Tren de la línea A que se va" style="left: {{trainX}}"></sc-if>
 <!-- Reloj de la estación (hall): misma hora que el celular -->
 <div role="img" aria-label="Reloj de la estación: {{phoneTime}}" style="position: absolute; left: 5884px; top: 94px; width: 80px; height: 40px; background: #111210; display: flex; align-items: center; justify-content: center; font-family: 'VT323', monospace; font-size: 38px; line-height: 1; color: #e05a4a; text-shadow: 0 0 6px rgba(224,90,74,.7)"><span class="led">{{phoneTime}}</span></div>
+<!-- Carteles de servicio de la estación: cambian según lo que pasa -->
+<sc-for list="{{svcBoards}}" as="sb" hint-placeholder-count="3">
+<div role="img" aria-label="Cartel de servicio: {{sb.txt}}" style="position: absolute; left: {{sb.l}}; top: {{sb.t}}; width: 250px; height: 30px; background: #0b0c09; box-shadow: 0 0 0 3px #3b3d2c, 0 4px 0 3px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; overflow: hidden"><span class="led {{sb.cls}}" style="font-family: 'VT323', monospace; font-size: 20px; line-height: 1; color: {{sb.c}}; white-space: nowrap; letter-spacing: 0">{{sb.txt}}</span></div>
+</sc-for>
 <sc-if value="{{showTrainH}}" hint-placeholder-val="{{ false }}"><img class="layer" src="assets/img/tren-h.png" alt="Tren de la línea H en el andén" style="left: {{trainHX}}"></sc-if>
 
 
@@ -194,6 +198,286 @@ body{margin:0;background:#0a0a07}
 <sc-if value="{{phMe}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: linear-gradient(#4a5468, #2a2f3a)"></div><div class="spr" style="left: 2px; top: -6px; background-position: {{pbp}}; transform: scale(.9)"></div></sc-if>
 <div style="position: absolute; left: 4px; top: 3px; display: flex; align-items: center; gap: 3px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 7px; font-weight: 600; color: #fff; letter-spacing: .2px"><span class="blink" style="width: 5px; height: 5px; border-radius: 50%; background: #ff3b30"></span>REC</div>
 </div></sc-if>
+<!-- Suciedad del piso: chicles, papeles, manchas, colillas, latas -->
+<div aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 8960px; height: 720px; pointer-events: none; z-index: 1">
+<div style="position:absolute;left:7431px;top:621px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:7649px;top:566px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-18deg)"></div>
+<div style="position:absolute;left:3045px;top:597px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(20deg)"></div>
+<div style="position:absolute;left:3070px;top:383px;width:8px;height:4px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-25deg)"></div>
+<div style="position:absolute;left:8845px;top:690px;width:37px;height:12px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:6510px;top:566px;width:37px;height:12px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:2600px;top:654px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:8676px;top:367px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3136px;top:458px;width:42px;height:14px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:7621px;top:502px;width:8px;height:4px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(3deg)"></div>
+<div style="position:absolute;left:3848px;top:662px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:95px;top:674px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:4577px;top:543px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:1383px;top:697px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3782px;top:597px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1170px;top:623px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:6580px;top:390px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:6352px;top:369px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:28px;top:444px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:877px;top:575px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-5deg)"></div>
+<div style="position:absolute;left:6897px;top:372px;width:24px;height:8px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:4440px;top:507px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:5469px;top:342px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:1953px;top:403px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1675px;top:340px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:7996px;top:425px;width:24px;height:8px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:7350px;top:595px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:2165px;top:549px;width:21px;height:7px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:6489px;top:550px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:27px;top:473px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:5003px;top:345px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:6479px;top:643px;width:21px;height:7px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:709px;top:409px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:4251px;top:339px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:5409px;top:486px;width:8px;height:4px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-25deg)"></div>
+<div style="position:absolute;left:3439px;top:633px;width:18px;height:6px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:6060px;top:525px;width:22px;height:7px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:7945px;top:629px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:6345px;top:428px;width:27px;height:9px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:3761px;top:647px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3129px;top:416px;width:35px;height:11px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:3240px;top:686px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:7925px;top:644px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:796px;top:388px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:8414px;top:465px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:6436px;top:466px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(1deg)"></div>
+<div style="position:absolute;left:4827px;top:601px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1146px;top:399px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1234px;top:478px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3361px;top:343px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:6760px;top:563px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:783px;top:425px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:8719px;top:627px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:1530px;top:520px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:7398px;top:504px;width:40px;height:13px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:8571px;top:634px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:594px;top:344px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(14deg)"></div>
+<div style="position:absolute;left:5128px;top:352px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1246px;top:581px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:5116px;top:498px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1206px;top:373px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(17deg)"></div>
+<div style="position:absolute;left:748px;top:695px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:5617px;top:515px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:7774px;top:374px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:6854px;top:350px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:258px;top:654px;width:30px;height:10px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:223px;top:646px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1505px;top:662px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:4234px;top:548px;width:30px;height:10px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:7519px;top:560px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-25deg)"></div>
+<div style="position:absolute;left:8518px;top:598px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1457px;top:581px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1869px;top:589px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:7987px;top:465px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:6048px;top:489px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3338px;top:600px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:5631px;top:672px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:8184px;top:458px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:4125px;top:436px;width:43px;height:14px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:3301px;top:444px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(28deg)"></div>
+<div style="position:absolute;left:5205px;top:442px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:8154px;top:514px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:684px;top:699px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:4555px;top:421px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:7742px;top:475px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:6802px;top:530px;width:33px;height:11px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:5187px;top:654px;width:8px;height:4px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(23deg)"></div>
+<div style="position:absolute;left:535px;top:477px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:699px;top:682px;width:36px;height:12px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:5823px;top:493px;width:36px;height:12px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:333px;top:663px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:7471px;top:432px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:4384px;top:456px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:789px;top:657px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1806px;top:657px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(21deg)"></div>
+<div style="position:absolute;left:6060px;top:374px;width:24px;height:8px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:7804px;top:466px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:196px;top:576px;width:8px;height:4px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-19deg)"></div>
+<div style="position:absolute;left:3730px;top:474px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:8862px;top:692px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:8218px;top:649px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:2628px;top:536px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:3688px;top:379px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-6deg)"></div>
+<div style="position:absolute;left:2148px;top:565px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(26deg)"></div>
+<div style="position:absolute;left:130px;top:527px;width:38px;height:12px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:8255px;top:510px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-17deg)"></div>
+<div style="position:absolute;left:1641px;top:663px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:2043px;top:444px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:6413px;top:379px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:8817px;top:499px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:276px;top:513px;width:8px;height:4px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-2deg)"></div>
+<div style="position:absolute;left:5624px;top:616px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(1deg)"></div>
+<div style="position:absolute;left:485px;top:446px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:1069px;top:554px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:2852px;top:607px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:2321px;top:575px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:8482px;top:600px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:7231px;top:587px;width:40px;height:13px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:1429px;top:448px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-12deg)"></div>
+<div style="position:absolute;left:2712px;top:602px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-14deg)"></div>
+<div style="position:absolute;left:5126px;top:678px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-17deg)"></div>
+<div style="position:absolute;left:5008px;top:407px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:8608px;top:474px;width:24px;height:8px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:6755px;top:609px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:100px;top:644px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-28deg)"></div>
+<div style="position:absolute;left:8474px;top:540px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-23deg)"></div>
+<div style="position:absolute;left:8065px;top:382px;width:20px;height:6px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:8846px;top:569px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-13deg)"></div>
+<div style="position:absolute;left:4055px;top:577px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-3deg)"></div>
+<div style="position:absolute;left:7827px;top:603px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3156px;top:549px;width:26px;height:8px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:2141px;top:694px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:393px;top:353px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3743px;top:341px;width:28px;height:9px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:5842px;top:460px;width:21px;height:7px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:8206px;top:633px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:8383px;top:654px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3259px;top:694px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-29deg)"></div>
+<div style="position:absolute;left:6176px;top:659px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(9deg)"></div>
+<div style="position:absolute;left:2636px;top:610px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:8769px;top:661px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3561px;top:612px;width:45px;height:15px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:2255px;top:454px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:5715px;top:427px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:5180px;top:434px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3207px;top:384px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3941px;top:402px;width:26px;height:8px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:6375px;top:384px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(4deg)"></div>
+<div style="position:absolute;left:2084px;top:437px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(21deg)"></div>
+<div style="position:absolute;left:310px;top:384px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:5878px;top:519px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:8305px;top:659px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:8257px;top:686px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:1175px;top:581px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:633px;top:617px;width:46px;height:15px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:7905px;top:410px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1903px;top:439px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:2609px;top:479px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:1580px;top:631px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:7590px;top:374px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:5374px;top:535px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-8deg)"></div>
+<div style="position:absolute;left:7066px;top:442px;width:18px;height:6px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:689px;top:437px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:7457px;top:519px;width:30px;height:10px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:3216px;top:644px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:8417px;top:342px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1409px;top:695px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:6647px;top:626px;width:34px;height:11px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:5606px;top:467px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1925px;top:416px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:6665px;top:403px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:8848px;top:690px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(18deg)"></div>
+<div style="position:absolute;left:2994px;top:542px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3048px;top:371px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:4962px;top:575px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:5846px;top:662px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:832px;top:453px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:4916px;top:507px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:6674px;top:626px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1278px;top:534px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(11deg)"></div>
+<div style="position:absolute;left:3513px;top:694px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:6497px;top:629px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1790px;top:456px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:6599px;top:593px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3222px;top:666px;width:8px;height:4px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-14deg)"></div>
+<div style="position:absolute;left:4130px;top:476px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:8875px;top:595px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(6deg)"></div>
+<div style="position:absolute;left:1652px;top:661px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-26deg)"></div>
+<div style="position:absolute;left:759px;top:532px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:2640px;top:532px;width:8px;height:4px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(24deg)"></div>
+<div style="position:absolute;left:8138px;top:612px;width:19px;height:6px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:7058px;top:588px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-5deg)"></div>
+<div style="position:absolute;left:5138px;top:522px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(11deg)"></div>
+<div style="position:absolute;left:4439px;top:622px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:4870px;top:348px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:4034px;top:634px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:2585px;top:544px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:6409px;top:362px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:6537px;top:360px;width:41px;height:13px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:5250px;top:372px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:3685px;top:554px;width:26px;height:8px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:4012px;top:358px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(28deg)"></div>
+<div style="position:absolute;left:7693px;top:408px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:4037px;top:644px;width:19px;height:6px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:6854px;top:568px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:872px;top:517px;width:8px;height:4px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-7deg)"></div>
+<div style="position:absolute;left:7275px;top:406px;width:32px;height:10px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:4314px;top:662px;width:31px;height:10px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:5984px;top:606px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:2264px;top:483px;width:25px;height:8px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:7902px;top:393px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(20deg)"></div>
+<div style="position:absolute;left:8332px;top:654px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:4521px;top:474px;width:41px;height:13px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:3133px;top:659px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3942px;top:432px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:8247px;top:669px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:667px;top:656px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:4459px;top:467px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-28deg)"></div>
+<div style="position:absolute;left:1698px;top:448px;width:8px;height:4px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(18deg)"></div>
+<div style="position:absolute;left:1436px;top:681px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:3866px;top:658px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:7950px;top:580px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-9deg)"></div>
+<div style="position:absolute;left:8120px;top:403px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:1238px;top:396px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(23deg)"></div>
+<div style="position:absolute;left:3512px;top:562px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-6deg)"></div>
+<div style="position:absolute;left:2488px;top:523px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:5351px;top:483px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(22deg)"></div>
+<div style="position:absolute;left:3032px;top:553px;width:36px;height:12px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:1609px;top:571px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:1306px;top:613px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:7963px;top:685px;width:8px;height:4px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-26deg)"></div>
+<div style="position:absolute;left:5101px;top:444px;width:8px;height:12px;background:#9a3a30;box-shadow:inset 0 3px 0 #c8c0b0;transform:rotate(90deg)"></div>
+<div style="position:absolute;left:1358px;top:690px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:5393px;top:479px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:3604px;top:518px;width:28px;height:9px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:6023px;top:395px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:7245px;top:626px;width:46px;height:15px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:4594px;top:559px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(-1deg)"></div>
+<div style="position:absolute;left:5223px;top:448px;width:12px;height:8px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(27deg)"></div>
+<div style="position:absolute;left:8476px;top:462px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:6009px;top:347px;width:10px;height:6px;background:#d8d2c0;box-shadow:2px 2px 0 rgba(0,0,0,.25);transform:rotate(7deg)"></div>
+<div style="position:absolute;left:6370px;top:434px;width:29px;height:9px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:6413px;top:611px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:2924px;top:425px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:7464px;top:479px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:3644px;top:599px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:2619px;top:625px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:386px;top:668px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:6946px;top:367px;width:27px;height:9px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:1397px;top:506px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:1746px;top:495px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:2377px;top:384px;width:38px;height:12px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:6934px;top:460px;width:33px;height:11px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:8565px;top:508px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:6481px;top:514px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:5475px;top:679px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:8016px;top:610px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+<div style="position:absolute;left:1207px;top:697px;width:19px;height:6px;background:rgba(70,52,30,.28);border-radius:50%"></div>
+<div style="position:absolute;left:6747px;top:676px;width:6px;height:4px;background:#2a2a24;opacity:.55"></div>
+<div style="position:absolute;left:83px;top:528px;width:8px;height:2px;background:#e8e2d0;box-shadow:-2px 0 0 #c8823a"></div>
+</div>
+<!-- Máquina de café (segundo tramo) -->
+<div role="img" aria-label="Máquina de café" style="position: absolute; left: 1950px; top: 250px; width: 60px; height: 104px; z-index: 352; filter: {{macGlow}}">
+<div style="position: absolute; inset: 0; background: #7a2a24; box-shadow: inset 0 0 0 4px #4a1a16, 0 0 0 3px #14130f"></div>
+<div style="position: absolute; left: 8px; top: 10px; width: 44px; height: 30px; background: #1a1c16; box-shadow: inset 0 0 0 2px #3b3d2c"><div style="position: absolute; left: 6px; top: 8px; font-size: 14px; line-height: 1">☕</div><div class="led" style="position: absolute; right: 4px; top: 9px; width: 10px; height: 10px; background: #7fd18a"></div></div>
+<div style="position: absolute; left: 10px; top: 48px; width: 10px; height: 8px; background: #e8b33a"></div><div style="position: absolute; left: 24px; top: 48px; width: 10px; height: 8px; background: #e6dfc0"></div><div style="position: absolute; left: 38px; top: 48px; width: 10px; height: 8px; background: #3bb3e6"></div>
+<div style="position: absolute; left: 16px; top: 64px; width: 28px; height: 26px; background: #0b0c09"></div>
+<div style="position: absolute; left: 48px; top: 64px; width: 6px; height: 10px; background: #14130f"></div>
+</div>
+<!-- Kiosco del pasillo (tercer tramo) -->
+<div role="img" aria-label="Kiosco" style="position: absolute; left: 2706px; top: 262px; width: 108px; height: 92px; z-index: 352; filter: {{kioGlow}}">
+<div style="position: absolute; left: -6px; right: -6px; top: 0; height: 18px; background: repeating-linear-gradient(90deg, #e05a4a 0 12px, #f4f0dc 12px 24px); box-shadow: 0 3px 0 #14130f"></div>
+<div style="position: absolute; left: 0; right: 0; top: 18px; bottom: 0; background: #3a5a8a; box-shadow: inset 0 0 0 3px #24324a, 0 0 0 3px #14130f"></div>
+<div style="position: absolute; left: 8px; right: 8px; top: 26px; height: 28px; background: #d8d0b0; display: flex; align-items: center; justify-content: space-around; font-size: 14px">🍫🥪🧃</div>
+<div style="position: absolute; left: 0; right: 0; top: 60px; height: 8px; background: #24324a"></div>
+</div>
+<!-- Lo que llevás en la mano: el café -->
+<sc-if value="{{carryOn}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" style="position: absolute; left: {{carryL}}; top: {{carryT}}; z-index: {{carryZ}}" width="16" height="20" viewBox="0 0 4 5" shape-rendering="crispEdges"><rect x="0" y="0" width="4" height="1" fill="#f4f0dc"></rect><rect x="0" y="1" width="4" height="4" fill="#c9a26a"></rect><rect x="0" y="2" width="4" height="1" fill="#7a5a3a"></rect></svg></sc-if>
 <!-- Escalera junto al ascensor roto -->
 <sc-if value="{{stairsDrawn}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 6236px; top: 278px; width: 164px; height: 92px; z-index: 290; pointer-events: none">
 <div style="position: absolute; left: 0; top: 74px; width: 164px; height: 18px; background: #6a6c5c; box-shadow: inset 0 3px 0 #8a8c7a"></div>
@@ -255,6 +539,8 @@ body{margin:0;background:#0a0a07}
 
 </div>
 
+<!-- Seguir de largo: la estación se va tiñendo de violeta y gris -->
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, rgba(90,60,140,{{purpleA}}) 0%, rgba(40,24,70,{{purpleB}}) 100%); mix-blend-mode: multiply; pointer-events: none; z-index: 929"></div>
 <!-- Viñeta y destellos -->
 <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at {{vigAt}}, rgba(0,0,0,0) {{vigIn}}, rgba(0,0,0,.62) 100%); pointer-events: none; z-index: 930"></div>
 <div style="position: absolute; inset: 0; background: radial-gradient(circle at {{flashAt}}, rgba(255,206,110,.55), rgba(255,206,110,0) 55%); opacity: {{warmOp}}; pointer-events: none; z-index: 931; mix-blend-mode: screen"></div>
@@ -319,7 +605,7 @@ body{margin:0;background:#0a0a07}
 
 <!-- Escape cierra el minijuego -->
 <sc-if value="{{escOn}}" hint-placeholder-val="{{ false }}">
-<button aria-label="Cerrar" onPointerDown="{{stopEv}}" onClick="{{escClose}}" class="pbtn" style="all: unset; cursor: pointer; position: absolute; left: 20px; top: 106px; z-index: 1003; display: flex; align-items: center; gap: 10px; padding: 6px 8px; background: rgba(14,15,10,.88); box-shadow: 0 0 0 2px #3b3d2c"><span class="key" style="height: 26px; font-size: 11px; padding: 0 8px">ESC</span><svg aria-hidden="true" width="22" height="22" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect x="0" y="0" width="2" height="2" fill="#e6dfc0"></rect><rect x="5" y="0" width="2" height="2" fill="#e6dfc0"></rect><rect x="2" y="2" width="3" height="3" fill="#e6dfc0"></rect><rect x="0" y="5" width="2" height="2" fill="#e6dfc0"></rect><rect x="5" y="5" width="2" height="2" fill="#e6dfc0"></rect></svg></button>
+<button aria-label="Cerrar" onPointerDown="{{stopEv}}" onClick="{{escClose}}" class="pbtn" style="all: unset; cursor: pointer; position: absolute; left: 20px; top: 200px; z-index: 1003; display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; background: #b8322a; border-radius: 30px; box-shadow: 0 0 0 3px #f2ecd6, 0 6px 0 rgba(0,0,0,.4)"><span style="width: 40px; height: 40px; border-radius: 50%; background: #f2ecd6; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M5 5 L19 19 M19 5 L5 19" stroke="#b8322a" stroke-width="5" stroke-linecap="round"></path></svg></span><span class="key" style="height: 26px; font-size: 11px; padding: 0 8px; background: rgba(0,0,0,.25); color: #f2ecd6">ESC</span></button>
 </sc-if>
 
 <!-- Flecha en el borde: hacia dónde está el oficial o el personal -->
@@ -368,6 +654,28 @@ body{margin:0;background:#0a0a07}
 <span style="position: absolute; right: 4px; bottom: 2px; font-family: 'VT323', monospace; font-size: 20px; color: #f4f0dc; text-shadow: 1px 1px 0 #070705">{{sl.n}}</span>
 </div></sc-for>
 <sc-if value="{{bagKeysOn}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 914px; top: {{bagKT}}; display: flex; gap: 6px; align-items: center; z-index: 966; pointer-events: none"><span class="key">&#9664;</span><span class="key">&#9654;</span><span class="key" style="min-width: 40px">&#9251;</span></div></sc-if>
+</sc-if>
+
+<!-- Puesto o intercomunicador: elegir, pagar, esperar -->
+<sc-if value="{{menuOn}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 330px; top: 170px; width: 620px; height: 280px; background: #14150f; box-shadow: 0 0 0 4px #3b3d2c, 0 0 0 7px #070705, 0 16px 34px rgba(0,0,0,.55); z-index: 970; transform: translateX({{menuShake}}); pointer-events: none">
+<div style="position: absolute; left: 18px; top: 14px; font-size: 30px; line-height: 1">{{menuHead}}</div>
+<sc-if value="{{menuShowPay}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position: absolute; right: 20px; top: 22px; display: flex; gap: 10px; align-items: center"><div style="width: 18px; height: 18px; border-radius: 50%; background: {{menuD1}}"></div><div style="width: 28px; height: 3px; background: #3b3d2c"></div><div style="width: 18px; height: 18px; border-radius: 50%; background: {{menuD2}}"></div><div style="width: 28px; height: 3px; background: #3b3d2c"></div><div style="width: 18px; height: 18px; border-radius: 50%; background: {{menuD3}}"></div></div></sc-if>
+<sc-if value="{{menuPay}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 70px; top: 18px; font-size: 24px; line-height: 1">👛</div></sc-if>
+</div>
+<sc-for list="{{menuOpts}}" as="mo" hint-placeholder-count="3"><div role="img" aria-label="{{mo.lab}}" style="position: absolute; left: {{mo.l}}; top: 262px; width: 120px; height: 140px; background: #1e2018; box-shadow: 0 0 0 4px {{mo.ring}}; opacity: {{mo.op}}; z-index: 972; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; transform: translateX({{menuShake}}); pointer-events: none"><div style="font-size: 54px; line-height: 1; filter: {{mo.f}}">{{mo.ic}}</div><div style="font-family: 'VT323', monospace; font-size: 26px; line-height: 1; color: #e8b33a; letter-spacing: 2px">{{mo.dots}}</div></div></sc-for>
+<sc-if value="{{menuWait}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 430px; top: 416px; width: 420px; height: 16px; background: #0b0c09; box-shadow: 0 0 0 3px #3b3d2c; z-index: 972"><div style="width: {{menuProg}}; height: 16px; background: #7fd18a"></div></div></sc-if>
+<sc-if value="{{menuSos}}" hint-placeholder-val="{{ false }}"><div class="blink" aria-hidden="true" style="position: absolute; left: 600px; top: 184px; width: 80px; height: 24px; background: #e05a4a; z-index: 972; font-family: 'Silkscreen', monospace; font-size: 14px; color: #f4f0dc; display: flex; align-items: center; justify-content: center">SOS</div></sc-if>
+<div aria-hidden="true" style="position: absolute; left: 470px; top: 466px; display: flex; gap: 8px; align-items: center; z-index: 972; pointer-events: none"><span class="key">&#9664;</span><span class="key">&#9654;</span><span class="key" style="min-width: 40px">&#9251;</span></div>
+</sc-if>
+
+<!-- Bailar con el artista: los pasos caen hasta la línea -->
+<sc-if value="{{danceOn}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 470px; top: 186px; width: 340px; height: 520px; background: linear-gradient(180deg, rgba(14,15,10,0) 0%, rgba(14,15,10,.82) 30%); z-index: 968; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; left: 480px; top: 626px; width: 320px; height: 76px; box-shadow: 0 0 0 3px {{danceRing}}; z-index: 969"></div>
+<sc-for list="{{danceArrows}}" as="da" hint-placeholder-count="4"><div aria-hidden="true" style="position: absolute; left: {{da.l}}; top: {{da.t}}; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 46px; line-height: 1; color: {{da.c}}; opacity: {{da.op}}; transform: {{da.sc}}; text-shadow: 3px 3px 0 #070705; z-index: 971">{{da.gl}}</div></sc-for>
+<div aria-hidden="true" style="position: absolute; left: 490px; top: 640px; display: flex; gap: 20px; z-index: 970"><span class="key" style="width: 60px; height: 48px; font-size: 22px; color: #e05a4a">&#9664;</span><span class="key" style="width: 60px; height: 48px; font-size: 22px; color: #7fd18a">&#9650;</span><span class="key" style="width: 60px; height: 48px; font-size: 22px; color: #3bb3e6">&#9660;</span><span class="key" style="width: 60px; height: 48px; font-size: 22px; color: #e8b33a">&#9654;</span></div>
+<div aria-label="Pasos acertados" style="position: absolute; left: 830px; top: 650px; font-family: 'VT323', monospace; font-size: 30px; color: #9be27a; z-index: 970; letter-spacing: 3px">{{danceScore}}</div>
 </sc-if>
 
 <!-- Plano de la combinación: hay que trazar el camino con el mouse -->
@@ -477,12 +785,12 @@ class Component extends DCLogic {
     this.g = {
       x: 110, y: 470, face: 1, left: 600, ff: 0, helps: 0, ignores: 0, res: Array(10).fill(null), phase: 'intro', t: 0, hold: false, keys: {},
       alt: { last: null, n: 0, at: 0 }, moved: false, dist: 0, peekT: 0, peekKind: null, peeked: {}, notifQ: [], buzzT: 0, stopT: 0, warmT: 0, grayT: 0,
-      flashAt: { x: 640, y: 360 }, parts: [], focus: 0, bumpT: 0, squashT: 0, beatT: 0, walkTo: null, stuckT: 0, mouseHold: false,
+      flashAt: { x: 640, y: 360 }, parts: [], rush: [], focus: 0, bumpT: 0, squashT: 0, beatT: 0, walkTo: null, stuckT: 0, mouseHold: false,
       trainX: 0, trainV: 0, trainT: 0, camX: 0, camY: 0, camInit: false, costT: 0, costTxt: '', stun: 0, slipT: 0, slips: 0, safeT: 0, shakeT: 0, mini: null, prog: 0,
       act: -1, inRange: false, noticed: -1, readerFlash: 0, paused: false, taught: false, arriveT: 0, pushT: 0, kidPushT: 0, train: { x: -1400, state: 'away', v: 0 },
       queued: false, cutT: 0, grumbleT: 0, gateWas: null, gateWasQ: null, sceneT: 0, glowT: 0, hopT: 0, hopI: -1, sadT: 0, sadI: -1, popT: 0, near: 0,
       seen: Array(10).fill(false), lookT: Array(10).fill(0), hover: null, lookTaught: false, gave: {}, sube: 1, hungryT: -1, candy: null, fans: [], recruits: [],
-      inv: { manta: 1, cafe: 1, food: 1, water: 1, candy: 0, dni: 0, sube: 1, coins: 4, bill: 1 }, verbs: {}, sinceHelp: 99, lq: []
+      inv: { manta: 1, cafe: 0, food: 0, water: 0, candy: 0, dni: 0, sube: 1, coins: 4, bill: 1 }, carry: null, verbs: {}, sinceHelp: 99, lq: []
     };
     this.setupWorld();
   }
@@ -491,9 +799,9 @@ class Component extends DCLogic {
     const g = this.g, L = (s, x) => this.L(s, x), r = this.rng(17);
     g.dni = { x: L(0, 700), y: 640, vx: 60, vy: 30, rot: 0, kickT: 1, picked: false, ownerOn: false };
     // quienes podrían ser el dueño del documento: hay que mirarles la cara
-    g.dniC = [{ x: L(0, 985), y: 600, row: 5, owner: false }, { x: L(0, 1120), y: 650, row: 13, owner: true }, { x: L(0, 1215), y: 520, row: 2, owner: false }].map((c) => Object.assign(c, { look: 0, seen: false, shrug: 0, ph: Math.random() * 6 }));
+    g.dniC = [{ x: L(1, 330), y: 600, row: 5, owner: false }, { x: L(1, 470), y: 640, row: 13, owner: true }, { x: L(1, 560), y: 500, row: 2, owner: false }, { x: L(1, 250), y: 470, row: 11, owner: false }].map((c) => Object.assign(c, { look: 0, seen: false, shrug: 0, ph: Math.random() * 6 }));
     // adultos en el andén de la H: uno es quien acompañaba al niño
-    g.kidC = [{ x: L(6, 660), y: 600, row: 8, parent: true }, { x: L(6, 760), y: 372, row: 6, parent: false }, { x: L(6, 210), y: 640, row: 11, parent: false }].map((c) => Object.assign(c, { look: 0, seen: false, shrug: 0, ph: Math.random() * 6 }));
+    g.kidC = [{ x: L(6, 110), y: 660, row: 8, parent: true, hidden: true }, { x: L(6, 760), y: 372, row: 6, parent: false }, { x: L(6, 210), y: 640, row: 11, parent: false }, { x: L(6, 600), y: 530, row: 3, parent: false }].map((c) => Object.assign(c, { look: 0, seen: false, shrug: 0, ph: Math.random() * 6 }));
     g.ask = { y: 620, moving: false, contact: false, dest: 'hosp' };
     g.art = { coin: false, hits: 0, beats: 0 };
     g.trash = { up: false };
@@ -507,6 +815,7 @@ class Component extends DCLogic {
     g.cleaner = { x: L(3, 140), y: 560, face: 1, dropT: 0 };
     g.puddles = [];
     for (let i = 0; i < 12; i++) g.puddles.push({ x: L(3, 140 + i * 24), y: 560 + Math.sin(i) * 6, t: 4 + i * 0.4 });
+    g.stalls = [{ id: 'cafe', x: L(1, 700), y: 352 }, { id: 'kiosco', x: L(2, 200), y: 352 }];
     g.queue = [0, 1, 2].map((k) => ({ row: Math.floor(r() * 12), x: L(5, 660) - k * 36, y: 654, state: 'wait', moving: false, ph: r() * 6 }));
     g.qSpawnT = 3;
     this.makeCrowd();
@@ -523,7 +832,12 @@ class Component extends DCLogic {
     // gente que filma la pelea con el celular
     crowd.push({ row: 3, x: L(3, 722), y: 348, vx: 0, idle: true, ph: 0, phone: true, rec: true, react: 0, blocker: true });
     crowd.push({ row: 9, x: L(3, 1150), y: 440, vx: 0, idle: true, ph: 1, phone: true, rec: true, react: 0 });
-    const n = this.props.crowd ?? 30;
+    // grupos que conversan (se miran, gesticulan, murmuran)
+    const talks = [[0, 700, 470], [1, 380, 560], [1, 1080, 640], [2, 620, 600], [2, 1180, 470], [3, 280, 640], [4, 360, 600], [4, 760, 660], [5, 1000, 470], [6, 700, 640], [6, 170, 610], [6, 60, 520]];
+    talks.forEach((p, k) => { const m = 2 + (k % 3 === 0 ? 1 : 0); for (let j = 0; j < m; j++) crowd.push({ row: Math.floor(r() * 12), x: L(p[0], p[1]) + j * 34, y: p[2] + (j === 2 ? 22 : 0), vx: 0, idle: true, talk: k, tj: j, ph: r() * 6, react: 0 }); });
+    // vendedores ambulantes que pasan ofreciendo
+    [[0, 300], [2, 200], [4, 100], [6, 400]].forEach((p, k) => crowd.push({ row: 16, x: L(p[0], p[1]), y: 380 + k * 70, vx: (k % 2 ? -1 : 1) * 38, idle: false, ph: r() * 6, zone: p[0] === 6 ? 1 : 0, react: 0, seller: true, callT: 1 + k }));
+    const n = this.props.crowd ?? 62;
     for (let i = 0; i < n; i++) {
       const zoneB = r() < 0.12;
       const x = zoneB ? L(5, 880) + r() * 1600 : r() * L(5, 460);
@@ -638,6 +952,33 @@ class Component extends DCLogic {
   ding() { this.note(1760, 0, 0.12, 0.07, 'square', 4000); this.note(2349, 0.1, 0.25, 0.06, 'square', 4000); }
   whoosh() { this.noise(0.55, 0.07, 400, 2600, 'bandpass'); }
   bump() { this.noise(0.08, 0.08, 300, 160, 'lowpass'); }
+  voice(sy, o) {
+    const A = this.A; if (!A || this.props.sound === false) return;
+    o = o || {};
+    const F = { a: [800, 1250], e: [480, 1900], i: [300, 2300], o: [500, 900], u: [340, 760] };
+    try {
+      const ctx = A.ctx; let t = ctx.currentTime + (o.at || 0);
+      const out = ctx.createGain(); out.gain.value = o.vol ?? 0.05;
+      let node = out; if (o.pan && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = Math.max(-1, Math.min(1, o.pan)); out.connect(p); node = p; }
+      node.connect(A.sfxG);
+      sy.forEach(([v, d, pf], k) => {
+        const os = ctx.createOscillator(); os.type = o.type || 'sawtooth';
+        const f0 = (o.f0 || 180) * (pf || 1); os.frequency.setValueAtTime(f0, t); os.frequency.linearRampToValueAtTime(f0 * (o.fall || 0.92), t + d);
+        const env = ctx.createGain(); env.gain.setValueAtTime(0.0001, t); env.gain.exponentialRampToValueAtTime(1, t + 0.02); env.gain.setValueAtTime(1, t + d * 0.7); env.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        (F[v] || F.a).forEach((ff, j) => { const b = ctx.createBiquadFilter(); b.type = 'bandpass'; b.frequency.value = ff; b.Q.value = 6; const gg = ctx.createGain(); gg.gain.value = j ? 0.5 : 1; os.connect(b); b.connect(gg); gg.connect(env); });
+        env.connect(out); os.start(t); os.stop(t + d + 0.05); t += d + (o.gap ?? 0.02);
+      });
+    } catch (e) {}
+  }
+  // insulto: sílabas rápidas, agudas y ásperas
+  insult(x) {
+    const g = this.g, pan = g ? (x - g.x) / 600 : 0, n = 3 + Math.floor(Math.random() * 3), sy = [];
+    for (let i = 0; i < n; i++) sy.push(['aeiou'[Math.floor(Math.random() * 5)], 0.07 + Math.random() * 0.06, i === n - 1 ? 1.25 : 1 + Math.random() * 0.2]);
+    this.voice(sy, { f0: 170 + Math.random() * 80, vol: 0.06, pan, gap: 0.01, fall: 1.05 });
+  }
+  ouch(x) { const g = this.g; this.voice([['a', 0.22, 1.4], ['i', 0.14, 1.1]], { f0: 240, vol: 0.05, pan: g ? (x - g.x) / 600 : 0, fall: 0.8 }); }
+  // el pregón del vendedor: "me-dias, me-dias"
+  sellCall(k, pan) { this.voice([['e', 0.13, 1.1], ['i', 0.08, 1.25], ['a', 0.24, 1.0], ['e', 0.13, 1.1], ['i', 0.08, 1.25], ['a', 0.3, 0.9]], { f0: 165, vol: 0.05 * k, pan, gap: 0.03, type: 'square' }); }
   siren() { for (let i = 0; i < 6; i++) this.note(i % 2 ? 660 : 880, i * 0.22, 0.2, 0.05, 'square', 2400); }
   slipSnd() { this.tone('sine', 1400, 300, 0.25, 0.08, 4000); this.later(() => this.noise(0.22, 0.2, 220, 80, 'lowpass'), 220); }
   grumble() { for (let i = 0; i < 4; i++) this.note(110 + Math.random() * 90, i * 0.07, 0.07, 0.05, 'sawtooth', 700); this.noise(0.25, 0.05, 500, 300); }
@@ -727,7 +1068,7 @@ class Component extends DCLogic {
     this.raf = requestAnimationFrame(this.loop);
   }
   dist(ax, ay, bx, by) { return Math.hypot(ax - bx, ay - by); }
-  Z() { return this.props.zoom ?? 1.5; }
+  Z() { return (this.g && this.g.zoom) || (this.props.zoom ?? 1.5); }
   viewW() { return 1280 / this.Z(); }
   visible(x, pad) { return Math.abs(x - this.g.camX) < this.viewW() / 2 + (pad || 60); }
   gateOpen() { return (this.g.t % 2.4) < 1.0; }
@@ -785,13 +1126,15 @@ class Component extends DCLogic {
     const g = this.g;
     g.sinceHelp = 0;
     if (g.res[i]) return;
-    g.res[i] = 'help'; g.helps++; g.ff += 120; g.costT = 1.7; g.costTxt = "-2'00\""; g.live = 'Ayudaste. Dos minutos menos.';
+    g.res[i] = 'help'; g.helps++; (g.helpAt = g.helpAt || {})[i] = g.t; g.ff += 120; g.costT = 1.7; g.costTxt = "-2'00\""; g.live = 'Ayudaste. Dos minutos menos.';
     const t = this.target(i, true);
     g.stopT = 0.11; g.warmT = 0.9; g.glowT = 1.8; g.hopT = 0.45; g.hopI = i; g.flashAt = { x: t.x, y: t.y - 30 };
     this.burst(t.x, t.y - 40);
     g.mini = null; g.prog = 0; this.holdStop();
     if (i === 0) g.taught = true;
     this.good();
+    if (g.helps >= 2) { const kind = g.helps >= 5 ? 'call' : g.helps % 2 ? 'angry' : 'call'; this.later(() => { if (g.phase === 'play') g.notifQ.push({ kind, at: g.pt }); }, 4500); }
+    if (g.helps >= 4) this.later(() => { if (g.phase === 'play') g.notifQ.push({ kind: 'late', at: g.pt }); }, 9000);
   }
   ignore(i, quiet) {
     const g = this.g;
@@ -809,7 +1152,7 @@ class Component extends DCLogic {
     const g = this.g, L = (s, x) => this.L(s, x);
     if (g.res[i] && !force) return null;
     switch (i) {
-      case 0: return g.dni.picked ? { x: L(0, 1105), y: 600 } : { x: g.dni.x, y: g.dni.y, obj: true };
+      case 0: return g.dni.picked ? { x: L(1, 430), y: 580 } : { x: g.dni.x, y: g.dni.y, obj: true };
       case 1: return { x: L(1, 150), y: 338, obj: true };
       case 2: return { x: L(1, 985), y: g.ask.y };
       case 3: return { x: L(2, 590), y: 330 };
@@ -864,6 +1207,18 @@ class Component extends DCLogic {
       if (m.held && !m.mouse) { m.hx = x; m.hy = y; return; }
       if (!m.held && (m.top ? sy < 150 : sy > 560)) return;
       if (!m.held) g.mini = null; else return;
+    }
+    if (m && m.type === 'menu') {
+      if (m.step === 'wait') return;
+      const n = m.step === 'pick' ? this.menuDef(m.kind).opts.length : this.payOpts(m.choice.price).length;
+      const k = [...Array(n).keys()].findIndex((q) => Math.abs(sx - (640 + (q - (n - 1) / 2) * 136)) < 60 && Math.abs(sy - 330) < 70);
+      if (k >= 0) { m.sel = k; this.menuChoose(k); }
+      return;
+    }
+    if (m && m.type === 'dance') {
+      const K = ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight'], k = K.findIndex((_, q) => Math.abs(sx - (520 + q * 80)) < 36 && Math.abs(sy - 664) < 36);
+      if (k >= 0) this.danceKey(K[k]);
+      return;
     }
     if (m && m.type === 'phone') { m.drag = true; m.y0 = sy; m.l0 = m.lower; return; }
     if (m && m.type === 'stairs') { m.drag = true; m.mouse = true; m.y0 = sy; m.you0 = m.you; return; }
@@ -952,6 +1307,8 @@ class Component extends DCLogic {
   update(dt) {
     const g = this.g;
     g.t += dt;
+    { const base = this.props.zoom ?? 1.5, close = g.mini && g.mini.type !== 'trace' ? 2.05 : (g.act >= 0 && g.seen[g.act] && g.inRange && !g.moving) || g.carry ? 1.8 : base; g.zoom = (g.zoom || base) + (close - (g.zoom || base)) * Math.min(1, dt * 3); }
+    ['callT', 'crouchT', 'reachT', 'spillT', 'wantT', 'newItem'].forEach((k) => { if (g[k] > 0) g[k] -= dt; });
     this.runLater(dt);
     g.sinceHelp += dt;
     if (g.phase === 'play' && !g.paused) g.pt = (g.pt || 0) + dt;
@@ -962,6 +1319,7 @@ class Component extends DCLogic {
     if (g.stopT > 0) { g.stopT -= dt; return; }
     this.body = this.bodies();
     this.updateCrowd(dt);
+    this.updateLife(dt);
     this.updateHelpers(dt);
     this.updateQueue(dt);
     this.updateCam(dt);
@@ -1039,7 +1397,8 @@ class Component extends DCLogic {
       if (g.x === px0 && g.y === py0 && g.bumpT <= 0) {
         g.bumpT = 0.5; g.squashT = 0.12; this.bump();
         const c = g.crowd.find((q) => Math.abs(nx - q.x) < 24 && Math.abs(ny - q.y) < 13);
-        if (c) { c.react = 0.9; c.rtag = 'ex'; }
+        if (c && g.carry) this.spill();
+        if (c) { const mad = Math.random() < 0.45 + g.ignores * 0.07; c.react = 1.1; c.rtag = mad ? 'grr' : 'ex'; if (mad) this.insult(c.x); }
       }
       if (Math.abs(dx) > 0.2) g.face = Math.sign(dx);
       g.moving = g.x !== px0 || g.y !== py0;
@@ -1140,13 +1499,70 @@ class Component extends DCLogic {
       }
     }
   }
+  /* lo que pasa sin que nadie lo pida: apurados, tropiezos, discusiones, el murmullo */
+  updateLife(dt) {
+    const g = this.g;
+    if (g.phase !== 'play') return;
+    const mood = Math.min(1, g.ignores / 7);
+    // apurados que cruzan sin mirar: hay que esquivarlos
+    g.rushT = (g.rushT ?? 5) - dt;
+    if (g.rushT <= 0 && !g.mini) {
+      g.rushT = 7 - mood * 3 + Math.random() * 4;
+      const side = Math.random() < 0.5 ? 1 : -1, vw = this.viewW();
+      const x0 = g.camX + side * (vw / 2 + 30), tx = g.x + g.face * 40, ty = g.y + (Math.random() - 0.5) * 40;
+      const y0 = Math.min(680, Math.max(330, ty + (Math.random() < 0.5 ? -1 : 1) * (60 + Math.random() * 80)));
+      const d = Math.hypot(tx - x0, ty - y0) || 1;
+      if (x0 > 30 && x0 < this.W - 30) g.rush.push({ row: Math.floor(Math.random() * 12), x: x0, y: y0, vx: (tx - x0) / d * 210, vy: (ty - y0) / d * 210, ph: Math.random() * 6, t: 0, hit: false });
+    }
+    g.rush.forEach((q) => {
+      q.t += dt; q.x += q.vx * dt; q.y = Math.min(688, Math.max(322, q.y + q.vy * dt));
+      if (q.react > 0) q.react -= dt;
+      if (!q.hit && !g.mini && this.dist(q.x, q.y, g.x, g.y) < 24) {
+        q.hit = true; q.react = 1.2; g.stun = 0.3; g.squashT = 0.15; g.shakeT = this.reduced ? 0 : 0.15;
+        g.x += Math.sign(q.vx || 1) * 18; this.bump(); this.insult(q.x); this.spill(); g.bumped = (g.bumped || 0) + 1;
+      }
+    });
+    g.rush = g.rush.filter((q) => q.t < 9 && q.x > -60 && q.x < this.W + 60);
+    // alguien tropieza y se le cae algo: reaccionar es opcional
+    g.tripT = (g.tripT ?? 9) - dt;
+    if (g.tripT <= 0) {
+      g.tripT = 12 + Math.random() * 8;
+      const c = g.crowd.find((q) => !q.idle && !q.seller && !q.fall && this.visible(q.x, -60) && Math.abs(q.x - g.x) > 90);
+      if (c) { c.fall = 3.2; c.vx0 = c.vx; c.drop = { x: c.x + Math.sign(c.vx || 1) * 26, y: c.y + 6, kind: Math.random() < 0.5 ? 'paper' : 'coin' }; this.thump(); this.later(() => this.ouch(c.x), 80); }
+    }
+    g.crowd.forEach((c) => {
+      if (c.fall > 0) { c.fall -= dt; if (c.fall <= 0) { c.vx = c.vx0 || 60; c.drop = null; if (c.helpedUp) c.rtag = 'ok', c.react = 1; } }
+      if (c.argue > 0) c.argue -= dt;
+    });
+    // discusiones: cuantas más veces seguiste de largo, más seguido
+    g.argT = (g.argT ?? 20) - dt * (0.4 + mood * 1.6);
+    if (g.argT <= 0) {
+      g.argT = 16 + Math.random() * 6;
+      const c = g.crowd.find((q) => q.talk !== undefined && this.visible(q.x, 80));
+      if (c) { g.crowd.forEach((q) => { if (q.talk === c.talk) q.argue = 3.5; }); this.insult(c.x); this.later(() => this.insult(c.x + 30), 700); }
+    }
+    // murmullo: más fuerte cuanta más gente hay cerca
+    g.murT = (g.murT ?? 0) - dt;
+    if (g.murT <= 0) {
+      let n = 0; g.crowd.forEach((c) => { if (Math.abs(c.x - g.x) < 360 && (c.talk !== undefined || c.idle)) n++; });
+      g.murT = 0.16 + Math.random() * 0.2 + (n ? 0 : 0.6);
+      if (n) this.voice([['aeiou'[Math.floor(Math.random() * 5)], 0.09 + Math.random() * 0.1]], { f0: 110 + Math.random() * 120, vol: Math.min(0.022, 0.006 + n * 0.0016) * (1 + mood * 0.6), pan: (Math.random() - 0.5) * 0.8 });
+    }
+    // vendedores: "medias, medias"
+    g.crowd.forEach((c) => {
+      if (!c.seller) return;
+      c.callT -= dt;
+      if (c.callT <= 0) { c.callT = 3.5 + Math.random() * 2; const d = Math.abs(c.x - g.x); if (d < 700) { c.calling = 1.2; this.sellCall(Math.max(0.15, 1 - d / 700), (c.x - g.x) / 700); } }
+      if (c.calling > 0) c.calling -= dt;
+    });
+  }
   updateCrowd(dt) {
     const g = this.g, L5 = this.L(5, 0);
     const zones = [[0, L5 + 470], [L5 + 870, this.W]];
     g.crowd.forEach((c) => {
       if (c.react > 0) c.react -= dt;
       if (c.idle) return;
-      let vx = c.react > 0 ? 0 : c.vx;
+      let vx = c.react > 0 || c.fall > 0 ? 0 : c.vx;
       // abrir paso: no te atraviesan, se corren
       const ahead = c.x + vx * 0.35;
       if (Math.abs(ahead - g.x) < 30 && Math.abs(c.y - g.y) < 16) { c.y += (c.y >= g.y ? 1 : -1) * 110 * dt; vx *= 0.15; }
@@ -1322,18 +1738,18 @@ class Component extends DCLogic {
         if (D.y < 470 || D.y > 684) { D.vy *= -1; D.y = Math.min(684, Math.max(470, D.y)); }
         if (g.act === 0) g.inRange = d < 60;
         // al quedarte quieto encima, lo levantás y va a tu billetera
-        if (g.act === 0 && d < 46 && g.seen[0] && !g.moving) { D.pickT = (D.pickT || 0) + dt; if (D.pickT > 0.35) { D.picked = true; D.ownerOn = true; g.inv.dni = 1; this.sfx('papel', { vol: 1 }); g.noticed = -1; g.squashT = 0.15; } } else D.pickT = 0;
+        if (g.act === 0 && d < 46 && g.seen[0] && !g.moving) { D.pickT = (D.pickT || 0) + dt; if (D.pickT > 0.35) { D.picked = true; D.ownerOn = true; g.inv.dni = 1; g.rushT = 1.6; this.later(() => { g.interrupt = true; }, 2600); this.sfx('papel', { vol: 1 }); g.noticed = -1; g.squashT = 0.15; } } else D.pickT = 0;
       } else {
         g.dniC.forEach((c) => { c.shrug = Math.max(0, c.shrug - dt); if (this.lookAt(c, dt, 150)) this.note(880, 0, 0.05, 0.02, 'square', 2600); });
         if (g.act === 0) g.inRange = g.dniC.some((c) => this.dist(g.x, g.y, c.x, c.y) < 95);
       }
       if (g.x > L(0, 1260) && !D.picked) this.ignore(0);
-      if (D.picked && g.x > L(1, 200)) { g.inv.dni = 0; this.ignore(0); }
+      if (D.picked && g.x > L(1, 800)) { g.inv.dni = 0; this.ignore(0); }
     }
     // 1 · persona durmiendo: taparla despacio y dejarle un café sin despertarla
     if (!g.res[1]) {
       if (g.act === 1) g.inRange = near(1);
-      if (g.x > L(1, 520)) this.ignore(1);
+      if (g.x > L(2, 330)) this.ignore(1);
     }
     if (g.stir > 0) g.stir -= dt;
     // 2 · alguien pregunta por la línea y se te pone adelante
@@ -1450,7 +1866,7 @@ class Component extends DCLogic {
     // 9 · niño perdido: acercarte despacio, entender a quién busca y llevarlo de la mano
     const K = g.kid;
     K.t += dt;
-    g.kidC.forEach((c) => { c.shrug = Math.max(0, c.shrug - dt); if (K.stage === 1) this.lookAt(c, dt, 150); });
+    g.kidC.forEach((c) => { c.shrug = Math.max(0, c.shrug - dt); if (c.tx != null && Math.abs(c.tx - c.x) > 2) { c.x += Math.sign(c.tx - c.x) * Math.min(Math.abs(c.tx - c.x), 70 * dt); c.walking = true; } else c.walking = false; if (K.stage === 1 && !c.hidden) this.lookAt(c, dt, 150); });
     if (!g.res[9]) {
       if (K.stage === 0) {
         K.face = Math.floor(K.t / 0.9) % 2 ? 1 : -1;
@@ -1461,7 +1877,7 @@ class Component extends DCLogic {
         K.calm = g.seen[9];
         if (g.act === 9) g.inRange = d < 90;
         // ya tranquilo, si te quedás a su lado te da la mano
-        if (K.calm && d < 90 && !g.moving) { K.reach = (K.reach || 0) + dt; if (K.reach > 1) { K.stage = 1; g.verbs.acompanar = true; this.chime(); g.noticed = -1; } } else K.reach = 0;
+        if (K.calm && d < 90 && !g.moving) { K.reach = (K.reach || 0) + dt; if (K.reach > 1) { K.stage = 1; g.kidC.forEach((c) => { if (c.hidden) { c.hidden = false; c.x = L(6, -80); c.tx = L(6, 110); } }); g.verbs.acompanar = true; this.chime(); g.noticed = -1; } } else K.reach = 0;
       } else if (K.stage === 1) {
         K.follow += dt;
         const d = this.dist(K.x, K.y, g.x, g.y);
@@ -1473,7 +1889,7 @@ class Component extends DCLogic {
         if (g.act === 9) g.inRange = false;
         // al llegar con el niño junto a alguien que ya miraste: si es quien lo acompañaba, corre hacia esa persona
         g.kidC.forEach((c) => {
-          if (!c.seen || this.dist(K.x, K.y, c.x, c.y) > 120 || this.dist(g.x, g.y, c.x, c.y) > 150) return;
+          if (c.hidden || !c.seen || this.dist(K.x, K.y, c.x, c.y) > 120 || this.dist(g.x, g.y, c.x, c.y) > 150) return;
           if (c.parent) { K.stage = 2; K.moving = false; g.kidC = g.kidC.filter((q) => q !== c); K.parent = { x: c.x, y: c.y, row: c.row, moving: true }; this.help(9); }
           else if (!c.tried) { c.tried = true; c.shrug = 1.4; this.note(300, 0, 0.1, 0.03, 'triangle', 900); }
         });
@@ -1484,6 +1900,22 @@ class Component extends DCLogic {
   }
   updateMini(dt, dx, dy) {
     const g = this.g, m = g.mini;
+    if (m.type === 'menu') {
+      m.t += dt; if (m.shake > 0) m.shake -= dt;
+      if (m.step === 'wait' && m.t >= this.menuDef(m.kind).wait) this.menuDone();
+      return;
+    }
+    if (m.type === 'dance') {
+      m.t += dt; if (m.flash > 0) m.flash -= dt; if (m.flash < 0) m.flash += dt;
+      m.seq.forEach((q) => { if (!q.hit && m.t - q.at > 0.3) { q.hit = -1; m.miss++; } });
+      const last = m.seq[m.seq.length - 1];
+      if (m.t > last.at + 0.8) {
+        g.mini = null;
+        if (m.hits >= 5) { g.verbs.acompanar = true; g.art.danced = true; this.help(3); }
+        else { this.sigh(); g.art.listen = 0; }
+      }
+      return;
+    }
     if (m.type === 'bag') {
       m.t += dt;
       if (!m.held) return;
@@ -1535,8 +1967,7 @@ class Component extends DCLogic {
     const sn = (k) => g.seen[k];
     if (!g.res[1] && sn(1) && (id === 'manta' || id === 'cafe')) out.push(id === 'manta' ? { who: 1, x: L(1, 150), y: 334, r: 48, mode: 'drop', slow: true } : { who: 1, x: L(1, 214), y: 352, r: 26, mode: 'drop' });
     if (!g.res[3] && sn(3) && (id === 'coins' || id === 'bill')) out.push({ who: 3, x: L(2, 602), y: 326, r: 30, mode: 'drop' });
-    if (!g.res[4] && sn(4) && !g.trash.drop && ['food', 'water', 'coins', 'bill'].includes(id)) out.push({ who: 4, x: L(2, 1062), y: 316, r: 28, mode: 'hold', acc: 1.1 });
-    if (!g.res[6] && sn(6) && (id === 'coins' || id === 'bill')) out.push({ who: 6, x: L(4, 746), y: 611, r: 26, mode: 'hold', acc: 0.6 });
+    if (!g.res[4] && sn(4) && !g.trash.drop && ['food', 'water'].includes(id)) out.push({ who: 4, x: L(2, 1062), y: 316, r: 28, mode: 'hold', acc: 1.1 });
     if (id === 'candy' && g.res[6] === 'help') out.push({ who: 'kid6', x: g.vend.kx + 10, y: g.vend.ky - 38, r: 24, mode: 'hold', acc: 0.6 });
     if (!g.res[8] && sn(8) && !g.sen.paid && id === 'sube') out.push({ who: 8, x: L(5, 708), y: 374, r: 26, mode: 'hold', acc: 0.5 });
     if (!g.res[0] && id === 'dni') g.dniC.forEach((c) => { if (c.seen) out.push({ who: 0, x: c.x, y: c.y - 40, r: 44, mode: 'hold', acc: 0.7, cand: c }); });
@@ -1579,7 +2010,7 @@ class Component extends DCLogic {
     if (T && T.mode === 'drop') { this.bagApply(T, id); return; }
     m.held = null; m.tgt = null;
     // en la basura: si lo soltás antes de que lo agarre, se cae; arriba del tacho no lo toma
-    if (!g.res[4] && ['food', 'water', 'coins', 'bill'].includes(id)) {
+    if (!g.res[4] && ['food', 'water'].includes(id)) {
       if (this.dist(m.hx, m.hy, L(2, 1112), 330) < 30) { g.trash.onBin = { id, t: 0 }; this.later(() => { g.trash.onBin = null; }, 1600); this.sigh(); return; }
       if (this.dist(m.hx, m.hy, L(2, 1062), 316) < 120) { g.inv[id]--; g.trash.drop = { id, t: 0, x: m.hx, y: 360 }; g.gave[4] = id; g.trash.shame = true; g.mini = null; this.thump(); this.help(4); g.verbs.ofrecer = true; return; }
     }
@@ -1624,6 +2055,99 @@ class Component extends DCLogic {
     b.called = true; b.react = 1.4; b.rtag = 'ex'; this.chime();
     this.later(() => { if (g.res[5]) return; this.siren(); g.fight.phase = 1; g.fight.guard = { x: L(3, 1380), y: 420, face: -1, moving: true }; this.help(5); }, 1600);
   }
+  /* ---- puestos: elegir, pagar, esperar ---- */
+  menuDef(kind) {
+    return {
+      cafe: { opts: [{ ic: '☕', id: 'cafe', price: 1, lab: 'Café' }, { ic: '🍵', id: 'cafe', price: 1, lab: 'Té' }, { ic: '💧', id: 'water', price: 1, lab: 'Agua' }], wait: 2.2 },
+      kiosco: { opts: [{ ic: '🥪', id: 'food', price: 2, lab: 'Sánguche' }, { ic: '🍫', id: 'food', price: 1, lab: 'Alfajor' }, { ic: '🧃', id: 'water', price: 1, lab: 'Jugo' }], wait: 0.9 },
+      medias: { opts: [{ ic: '🧦', id: 'medias', price: 2, lab: 'Medias rojas', hue: 0 }, { ic: '🧦', id: 'medias', price: 2, lab: 'Medias verdes', hue: 120 }, { ic: '🧦', id: 'medias', price: 2, lab: 'Medias azules', hue: 220 }], wait: 0.7 },
+      sos: { opts: [{ ic: '👊', id: 'pelea', lab: 'Pelea' }, { ic: '🔥', id: 'fuego', lab: 'Fuego' }, { ic: '🩹', id: 'herido', lab: 'Alguien herido' }, { ic: '🔑', id: 'perdido', lab: 'Objeto perdido' }], wait: 1.2 }
+    }[kind];
+  }
+  openMenu(kind) {
+    const g = this.g;
+    if (g.mini) return;
+    g.mini = { type: 'menu', kind, step: 'pick', sel: 0, t: 0, shake: 0, wrong: 0, pay: 0 };
+    g.walkTo = null; g.hold = false; g.mouseHold = false;
+    if (kind === 'sos') this.tone('square', 440, 440, 0.12, 0.04, 2000); else this.note(660, 0, 0.06, 0.03, 'square', 2200);
+  }
+  payOpts(price) { const g = this.g, o = []; if (g.inv.coins >= price) o.push({ ic: '🪙', id: 'coins', lab: 'Monedas', n: g.inv.coins }); if (g.inv.bill > 0) o.push({ ic: '💵', id: 'bill', lab: 'Billete', n: g.inv.bill }); return o; }
+  menuChoose(k) {
+    const g = this.g, m = g.mini, D = this.menuDef(m.kind);
+    if (m.step === 'pick') {
+      const o = D.opts[k]; if (!o) return;
+      m.sel = k; m.choice = o;
+      if (m.kind === 'sos') {
+        if (o.id === 'pelea') { m.step = 'wait'; m.t = 0; this.chime(); }
+        else { m.shake = 0.35; m.wrong++; this.oops(); }
+        return;
+      }
+      if (!this.payOpts(o.price).length) { m.shake = 0.35; this.oops(); return; }
+      m.step = 'pay'; m.pay = 0; m.sel = 0; this.note(784, 0, 0.06, 0.03, 'square', 2400);
+      return;
+    }
+    if (m.step === 'pay') {
+      const p = this.payOpts(m.choice.price)[k]; if (!p) return;
+      if (p.id === 'coins') { g.inv.coins -= m.choice.price; for (let i = 0; i < m.choice.price; i++) this.note(1568 + i * 200, i * 0.09, 0.06, 0.03, 'square', 4000); }
+      else { g.inv.bill--; g.inv.coins += 5 - m.choice.price; this.sfx('papel', { rate: 1.4, vol: 0.8 }); this.later(() => { for (let i = 0; i < 5 - m.choice.price; i++) this.note(1568, i * 0.08, 0.05, 0.025, 'square', 4000); }, 500); }
+      m.step = 'wait'; m.t = 0;
+      if (m.kind === 'cafe') this.noise(2.1, 0.05, 900, 400, 'bandpass');
+    }
+  }
+  menuDone() {
+    const g = this.g, m = g.mini, o = m.choice;
+    g.mini = null;
+    if (m.kind === 'sos') { this.siren(); g.fight.phase = 1; g.fight.guard = { x: this.L(3, 1380), y: 420, face: -1, moving: true }; g.verbs.convocar = true; this.help(5); return; }
+    if (m.kind === 'medias') { g.reachT = 0.6; g.socks = o.hue; this.help(6); g.verbs.ofrecer = true; g.candy = { t: 0, stage: 'give' }; this.later(() => { if (g.candy) { g.candy.stage = 'have'; g.candy.t = 0; g.inv.candy = 1; } }, 900); return; }
+    if (o.id === 'cafe') { g.carry = { id: 'cafe', t: 0 }; this.ding(); return; }
+    g.inv[o.id] = (g.inv[o.id] || 0) + 1; g.newItem = 1.2; this.sfx('papel', { rate: 0.9, vol: 0.7 });
+  }
+  spill() {
+    const g = this.g;
+    if (!g.carry) return;
+    g.carry = null; g.spillT = 1.6; this.oops(); this.noise(0.3, 0.08, 1200, 300);
+    g.puddles.push({ x: g.x + g.face * 14, y: g.y + 4, t: 6 });
+  }
+  /* ---- artista: pasos de baile que caen hasta la línea ---- */
+  openDance() {
+    const g = this.g;
+    if (g.mini) return;
+    const K = ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight'], seq = [];
+    let r = 7 + (g.danceTry || 0) * 3;
+    for (let i = 0; i < 8; i++) { r = (r * 9301 + 49297) % 233280; seq.push({ k: K[r % 4], at: 1.6 + i * 0.75, hit: 0 }); }
+    g.mini = { type: 'dance', t: 0, seq, hits: 0, miss: 0, flash: 0 };
+    g.danceTry = (g.danceTry || 0) + 1; g.walkTo = null; g.hold = false;
+  }
+  danceKey(key) {
+    const g = this.g, m = g.mini;
+    const n = m.seq.find((q) => !q.hit && Math.abs(q.at - m.t) < 0.26);
+    if (n && n.k === key) { n.hit = 1; m.hits++; m.flash = 0.25; g.callT = 0.25; this.note([523, 659, 784, 1047][['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight'].indexOf(key)], 0, 0.1, 0.04, 'square', 2600); if (m.hits % 2 === 0 && g.fans.length < 4) this.addFan(); }
+    else { if (n) n.hit = -1; m.miss++; m.flash = -0.25; this.oops(); }
+  }
+  menuVals() {
+    const g = this.g, m = g.mini;
+    if (!m || m.type !== 'menu') return { menuOn: false, menuOpts: [], menuWait: false, menuPick: false, menuPay: false, menuShake: '0px', menuHead: '', menuShowPay: false, menuD1: '#3b3d2c', menuD2: '#3b3d2c', menuD3: '#3b3d2c', menuProg: '0%', menuSos: false };
+    const D = this.menuDef(m.kind), pay = m.step === 'pay';
+    const list = m.step === 'pick' || m.step === 'wait' && !m.choice ? D.opts : pay ? this.payOpts(m.choice.price) : [m.choice];
+    const n = list.length;
+    const head = { cafe: '☕', kiosco: '🏪', medias: '🧦', sos: '🆘' }[m.kind];
+    return {
+      menuOn: true, menuHead: head, menuSos: m.kind === 'sos',
+      menuPick: m.step === 'pick', menuPay: pay, menuWait: m.step === 'wait',
+      menuShake: m.shake > 0 ? (Math.floor(m.t * 40) % 2 ? 6 : -6) + 'px' : '0px',
+      menuProg: Math.round(Math.min(1, m.t / D.wait) * 100) + '%',
+      menuD1: m.step === 'pick' ? '#e8b33a' : '#7fd18a', menuD2: pay ? '#e8b33a' : m.step === 'wait' ? '#7fd18a' : '#3b3d2c', menuD3: m.step === 'wait' ? '#e8b33a' : '#3b3d2c',
+      menuShowPay: m.kind !== 'sos',
+      menuOpts: list.map((o, k) => ({ l: Math.round(640 + (k - (n - 1) / 2) * 136 - 60) + 'px', ic: o.ic, lab: o.lab + (o.price ? ', ' + o.price + (o.price > 1 ? ' monedas' : ' moneda') : ''), dots: o.price ? '●'.repeat(o.price) : o.n != null ? '×' + o.n : '', ring: (m.step === 'wait' || k === m.sel) ? '#e8b33a' : '#3b3d2c', f: o.hue != null ? 'hue-rotate(' + o.hue + 'deg) saturate(1.4)' : 'none', op: m.step === 'wait' ? 1 : k === m.sel ? 1 : 0.7 }))
+    };
+  }
+  danceVals() {
+    const g = this.g, m = g.mini;
+    if (!m || m.type !== 'dance') return { danceOn: false, danceArrows: [], danceRing: '#f4f0dc', danceScore: '' };
+    const GL = { ArrowLeft: '◀', ArrowUp: '▲', ArrowDown: '▼', ArrowRight: '▶' }, COL = { ArrowLeft: '#e05a4a', ArrowUp: '#7fd18a', ArrowDown: '#3bb3e6', ArrowRight: '#e8b33a' }, IX = { ArrowLeft: 0, ArrowUp: 1, ArrowDown: 2, ArrowRight: 3 };
+    const arr = m.seq.filter((q) => q.at - m.t < 2.2 && m.t - q.at < 0.5).map((q) => ({ l: Math.round(520 + IX[q.k] * 80 - 30) + 'px', t: Math.round(664 - 34 - (q.at - m.t) * 210) + 'px', gl: GL[q.k], c: q.hit === 1 ? '#f4f0dc' : COL[q.k], op: q.hit === -1 ? 0.25 : q.hit === 1 ? 0.5 : 1, sc: q.hit === 1 ? 'scale(1.3)' : 'scale(1)' }));
+    return { danceOn: true, danceArrows: arr, danceScore: '●'.repeat(m.hits) + '○'.repeat(Math.max(0, 5 - m.hits)), danceRing: m.flash > 0 ? '#9be27a' : m.flash < 0 ? '#e05a4a' : '#f4f0dc' };
+  }
   pickDest(k) {
     const g = this.g, m = g.mini;
     if (this.DEST[k].id === g.ask.dest) { m.pick = false; this.chime(); this.sfx('papel', { rate: 1.2 }); }
@@ -1635,8 +2159,21 @@ class Component extends DCLogic {
     const i = g.act, m = g.mini;
     if (m && m.type === 'bag') { this.bagKey(); return; }
     if (m && m.type === 'trace' && m.pick) { this.pickDest(m.sel); return; }
+    if (m && m.type === 'menu') { if (m.step !== 'wait') { const k = m.sel; if (m.step === 'pick') this.menuChoose(k); else this.menuChoose(Math.min(k, this.payOpts(m.choice.price).length - 1)); } return; }
     if (m) return;
     const nearC = (arr, r) => arr.reduce((a, c) => { const d = this.dist(c.x, c.y, g.x, g.y); return d < r && (!a || d < this.dist(a.x, a.y, g.x, g.y)) ? c : a; }, null);
+    // reaccionar: ayudar a levantarse a quien tropezó (no cuesta tiempo)
+    const fallen = nearC(g.crowd.filter((c) => c.fall > 0.6 && !c.helpedUp), 80);
+    if (fallen && !(g.inRange && g.act >= 0)) { fallen.helpedUp = true; fallen.fall = Math.min(fallen.fall, 1.4); g.reachT = 0.6; g.crouchT = 0.4; g.reacts = (g.reacts || 0) + 1; this.chime(); if (g.verbs) g.verbs.reaccionar = true; return; }
+    // dejarle el café a quien duerme
+    if (g.carry && g.carry.id === 'cafe' && !g.res[1] && g.seen[1] && this.dist(g.x, g.y, L(1, 250), 362) < 140) {
+      g.carry = null; g.crouchT = 0.6; g.sleep = Object.assign(g.sleep || {}, { cafe: true }); this.sfx('papel', { rate: 1.5, vol: 0.7 }); g.verbs.ofrecer = true;
+      if (g.sleep.manta) this.help(1); else this.note(660, 0, 0.08, 0.03, 'square', 2000);
+      return;
+    }
+    // un puesto cerca: máquina de café o kiosco
+    const st = g.stalls.find((q) => this.dist(g.x, g.y, q.x, q.y + 30) < 80);
+    if (st) { this.openMenu(st.id); return; }
     // pedirle a alguien de la multitud que se sume (ascensor)
     if (i === 7 && !g.res[7] && g.lift.stage === 1 && g.recruits.length < 2) {
       const c = nearC(g.crowd.filter((q) => !q.recruit && !q.rec && !q.blocker && q.seen), 140);
@@ -1653,11 +2190,11 @@ class Component extends DCLogic {
     const box = this.needBox(i);
     if (box) { this.openBox(box); return; }
     if (i === 2 && g.ask.contact) { g.mini = { type: 'trace', step: 0, drag: false, cur: null, shake: 0, pick: true, sel: 0 }; this.sfx('papel', { rate: 0.8, vol: 0.8 }); g.walkTo = null; g.hold = false; g.mouseHold = false; return; }
-    if (i === 5) {
-      const b = g.crowd.find((c) => c.blocker);
-      if (this.near(5)) { this.siren(); g.fight.phase = 1; g.fight.guard = { x: L(3, 1380), y: 420, face: -1, moving: true }; this.help(5); }
-      return;
-    }
+    if (i === 5) { if (this.near(5)) this.openMenu('sos'); return; }
+    if (i === 6) { if (this.near(6)) this.openMenu('medias'); return; }
+    if (i === 3) { this.openDance(); return; }
+    if (i === 4 && !g.inv.food && !g.inv.water) { g.lookPulse = 0.6; g.wantT = 2.4; this.note(300, 0, 0.1, 0.03, 'triangle', 900); return; }
+    if (i === 1 && !g.carry && !(g.sleep && g.sleep.manta)) { /* manta desde la mochila */ }
     if (i === 7) {
       if (g.lift.stage === 0 && this.near(7)) { g.lift.stage = 1; this.chime(); g.noticed = -1; }
       else if (g.lift.stage === 2 && this.near(7)) { g.mini = { type: 'stairs', t: 0, team: 0, you: 0, tilt: 0, stepDone: 0, wob: 0, drag: false, mouse: false, y0: 0, you0: 0, count: 0 }; g.walkTo = null; }
@@ -1667,13 +2204,15 @@ class Component extends DCLogic {
   needBox(i) {
     const g = this.g;
     if (i === 0) return g.dni.picked ? 'billetera' : null;
-    if (i === 1 || i === 4) return 'mochila';
-    if (i === 3 || i === 6) return 'billetera';
+    if (i === 1) return g.carry ? null : 'mochila';
+    if (i === 4) return g.inv.food || g.inv.water ? 'mochila' : null;
+    if (i === 3 || i === 6) return null;
     if (i === 8) return g.sen.paid ? null : 'billetera';
     return null;
   }
   recruit(c) {
     const g = this.g;
+    g.callT = 0.8;
     g.verbs.convocar = true; g.recruitGo = null;
     c.recruit = true; g.crowd = g.crowd.filter((q) => q !== c);
     g.recruits.push({ x: c.x, y: c.y, row: c.row, moving: true, face: 1, there: false, tagT: 1.2 });
@@ -1683,6 +2222,14 @@ class Component extends DCLogic {
   arrowInMini(key) {
     const g = this.g, m = g.mini;
     if (!m) return false;
+    if (m.type === 'dance') { this.danceKey(key); return true; }
+    if (m.type === 'menu') {
+      if (m.step === 'wait') return true;
+      const n = m.step === 'pick' ? this.menuDef(m.kind).opts.length : this.payOpts(m.choice.price).length;
+      if (key === 'ArrowLeft' || key === 'ArrowUp') m.sel = (m.sel + n - 1) % n; else m.sel = (m.sel + 1) % n;
+      this.note(440, 0, 0.04, 0.02, 'square', 2000);
+      return true;
+    }
     if (m.type === 'bag' && !m.held) {
       const n = this.boxItems(m.box).length;
       if (n && (key === 'ArrowLeft' || key === 'ArrowRight')) { m.sel = (m.sel + (key === 'ArrowRight' ? 1 : n - 1)) % n; this.note(440, 0, 0.04, 0.02, 'square', 2000); }
@@ -1735,15 +2282,16 @@ class Component extends DCLogic {
     const pm = 8 * 60 + 50 + Math.floor(Math.round(600 - left) / 60);
     const phoneTime = String(Math.floor(pm / 60)).padStart(2, '0') + ':' + String(pm % 60).padStart(2, '0');
     // resolución: 0 nítido, 1 un poco pixelado, 2 pixelado, 3 una mancha
-    const PX = ['', 'url(#px8) ', 'url(#px12) ', 'url(#px16) '];
+    const PX = ['', 'blur(.7px) ', 'blur(1.4px) ', 'blur(2.2px) '];
     const r05 = (v) => (Math.round(v * 20) / 20).toFixed(2);
     // la multitud gana definición a medida que aprendés a mirar, y la pierde si ignorás
     const V = g.verbs, tier = (V.ofrecer ? 1 : 0) + (V.acompanar ? 1 : 0) + (V.convocar ? 1 : 0) + (V.juntos ? 1 : 0);
     const crowdLvl = Math.min(3, Math.max(0, 2 - Math.floor(tier / 2) + Math.min(1, Math.floor(g.ignores / 3))));
     const crowdSat = r05(Math.max(0.15, 0.4 + tier * 0.12 - g.ignores * 0.03)), crowdBr = r05(0.9 - g.focus * 0.14);
-    const crowdTint = PX[crowdLvl] + 'saturate(' + crowdSat + ') brightness(' + crowdBr + ')';
+    const crowdTint = 'saturate(' + crowdSat + ') brightness(' + crowdBr + ')';
+    const crowdF = (c) => (Math.abs(c.x - g.x) > 420 ? PX[Math.min(3, crowdLvl + 1)] : Math.abs(c.x - g.x) > 240 ? PX[Math.min(2, crowdLvl)] : '') + crowdTint;
     const seenTint = 'saturate(1.05)';
-    const lookF = (o) => (o.seen ? seenTint : o.look > 0.45 ? PX[1] + 'saturate(.7)' : PX[2] + 'saturate(.45) brightness(.9)');
+    const lookF = (o) => (o.seen ? seenTint : o.look > 0.45 ? 'grayscale(.35) brightness(.95)' : 'grayscale(.8) brightness(.82)');
     const inView = (x) => Math.abs(x - g.camX) < vw / 2 + 90;
     const sprite = (x, y, row, frame, o) => {
       const sc = o.sc || 1, sq = o.squash ? 0.92 : 1;
@@ -1755,9 +2303,9 @@ class Component extends DCLogic {
       if (mm) { cls = 'px' + mm[1]; f = f.replace(mm[0], '') || 'none'; }
       return { l: P(x - 24), t: P(y - 76 - (o.hop || 0)), z: Math.round(y), bp: '-' + frame * 48 + 'px -' + row * 80 + 'px', tr, sl: P(x - 15 * sc), st: P(y - 4), sw: P(30 * sc), filter: f, cls, label: o.label || 'Persona en la estación' };
     };
-    const walkF = (ph, rate) => 1 + (Math.floor(g.t * (rate || 7) + (ph || 0)) % 2);
+    const walkF = (ph, rate) => [1, 6, 2, 7][Math.floor(g.t * (rate || 7) * 2 + (ph || 0)) % 4];
     const tags = [];
-    const TAG = { ask: ['?', '#e8b33a'], q: ['?', '#e6dfc0'], ex: ['!', '#e8b33a'], x: ['X', '#e05a4a'], dots: ['...', '#bdb795'], zzz: ['z z', '#8ec8f0'], grr: ['#@$%!', '#ffb09a'], help: ['?!', '#8ec8f0'], hm: ['...', '#bdb795'] };
+    const TAG = { ask: ['?', '#e8b33a'], q: ['?', '#e6dfc0'], ex: ['!', '#e8b33a'], x: ['X', '#e05a4a'], dots: ['...', '#bdb795'], zzz: ['z z', '#8ec8f0'], grr: ['#@$%!', '#ffb09a'], help: ['?!', '#8ec8f0'], hm: ['...', '#bdb795'], ok: [':)', '#9be27a'], steam: ['~', '#f2ecd6'], ouch: ['!!', '#ffb09a'], sock: ['$', '#9be27a'], cafeQ: ['☕ ?', '#e8b33a'], foodQ: ['🥪 ?', '#e8b33a'], menu: ['≡', '#f2ecd6'], up: ['▲ ▲', '#9be27a'], sos: ['SOS', '#e05a4a'] };
     const tag = (x, y, kind) => {
       if (!inView(x)) return;
       const t = TAG[kind];
@@ -1767,12 +2315,27 @@ class Component extends DCLogic {
     g.crowd.forEach((c) => {
       if (!inView(c.x)) return;
       const lookUp = c.react > 0 || (c.idle && this.dist(c.x, c.y, g.x, g.y) < 64);
+      if (c.fall > 0) {
+        if (c.drop && inView(c.drop.x)) tags.push({ l: P(c.drop.x - 6), t: P(c.drop.y - 8), cls: 'tag', isTxt: true, txt: c.drop.kind === 'coin' ? '●' : '▭', color: c.drop.kind === 'coin' ? '#e8b33a' : '#e6dfc0', heart: false });
+        if (c.fall > 0.6) { tag(c.x, c.y, c.helpedUp ? 'ok' : 'ouch'); actors.push(sprite(c.x, c.y, c.row, 0, { flip: c.vx0 < 0 ? -1 : 1, rot: (c.vx0 < 0 ? -1 : 1) * 80, filter: 'saturate(.9)', label: 'Alguien tropezó y se le cayó algo' })); return; }
+      }
       if (c.react > 0) tag(c.x, c.y, c.rtag || 'q');
+      else if (c.argue > 0) { if (Math.floor(g.t * 2.5 + c.tj) % 2 === 0) tag(c.x, c.y, 'grr'); }
+      else if (c.talk !== undefined && Math.floor(g.t * 0.9 + c.talk) % 3 === c.tj) tag(c.x, c.y, 'dots');
+      else if (c.seller && c.calling > 0) tag(c.x, c.y, 'sock');
       else if (c.rec && g.fight.phase < 2 && Math.floor(g.t * 1.5 + c.ph) % 3 === 0) tag(c.x, c.y, 'rec');
+      if (c.talk !== undefined && !c.called && !c.react) {
+        const mate = g.crowd.find((q) => q.talk === c.talk && q !== c);
+        const fr2 = c.argue > 0 ? (Math.floor(g.t * 5 + c.tj) % 2 ? 9 : 8) : Math.floor(g.t * 0.9 + c.talk) % 3 === c.tj ? (Math.floor(g.t * 3) % 2 ? 8 : 0) : 0;
+        actors.push(sprite(c.x, c.y, c.row, fr2, { flip: mate && mate.x < c.x ? -1 : 1, squash: c.argue > 0 && Math.floor(g.t * 8 + c.tj) % 2 === 0, filter: c.seen ? seenTint : c.argue > 0 ? 'saturate(1.2)' : crowdF(c), label: c.argue > 0 ? 'Dos personas discuten' : 'Personas que conversan' }));
+        return;
+      }
       const fr = c.called ? (c.moving ? walkF(c.ph) : 0) : lookUp ? 0 : c.idle ? (c.phone ? 3 + (Math.floor(g.t * 0.8 + c.ph) % 2) : 0) : (c.moving ? walkF(c.ph) : 0);
       const flip = c.rec ? (L(3, 985) > c.x ? 1 : -1) : lookUp ? (g.x >= c.x ? 1 : -1) : (c.vx < 0 ? -1 : 1);
-      actors.push(sprite(c.x, c.y, c.row, fr, { flip: c.called ? 1 : flip, filter: c.called || c.seen ? seenTint : c.look > 0.45 ? PX[Math.max(0, crowdLvl - 1)] + 'saturate(.7)' : crowdTint, label: c.seen ? 'Persona que te devuelve la mirada' : 'Persona en la estación' }));
+      actors.push(sprite(c.x, c.y, c.row, fr, { flip: c.called ? 1 : flip, filter: c.called || c.seen ? seenTint : c.look > 0.45 ? 'saturate(.8)' : crowdF(c), label: c.seen ? 'Persona que te devuelve la mirada' : 'Persona en la estación' }));
     });
+    // apurados que cruzan sin mirar
+    g.rush.forEach((q) => { if (!inView(q.x)) return; if (q.react > 0) tag(q.x, q.y, 'grr'); actors.push(sprite(q.x, q.y, q.row, walkF(q.ph, 11), { flip: q.vx < 0 ? -1 : 1, filter: 'saturate(1.05)', label: 'Alguien apurado que se cruza sin mirar' })); });
     // la fila del molinete (se enojan si te colás)
     const angry = g.cutT > 0;
     g.queue.forEach((q, k) => {
@@ -1789,12 +2352,12 @@ class Component extends DCLogic {
     const glow = g.glowT > 0 ? ' drop-shadow(0 0 6px rgba(255,200,90,.9))' : '';
     // quien necesita algo: borroso (pixelado) hasta que lo mirás; si lo ignorás, se deshace en la multitud
     const needyF = (k) => {
-      if (g.res[k] === 'ignore') return PX[3] + 'grayscale(.9) brightness(.8)';
+      if (g.res[k] === 'ignore') return 'blur(1.2px) grayscale(1) brightness(.7)';
       if (g.res[k] === 'help') return 'saturate(1.2)' + (g.hopI === k ? glow : '');
-      if (!g.seen[k]) return g.lookT[k] > 0.45 ? PX[1] + 'saturate(.7)' : PX[2] + 'saturate(.45) brightness(.9)';
+      if (!g.seen[k]) return g.lookT[k] > 0.45 ? 'grayscale(.35) brightness(.95)' : 'grayscale(.8) brightness(.82)';
       // ya la miraste, pero si te alejás se vuelve a deshacer de a poco
       const t = this.target(k), d = t ? Math.abs(t.x - g.x) : 0;
-      return (d > 700 ? PX[2] + 'saturate(.6)' : d > 380 ? PX[1] + 'saturate(.85)' : 'saturate(1.2) brightness(' + r05(1 + (g.act === k ? 0.15 * (g.near || 0) : 0)) + ')') + (g.hopI === k ? glow : '');
+      return (d > 700 ? 'grayscale(.5) ' + PX[1] : d > 380 ? 'grayscale(.25) ' : 'saturate(1.2) brightness(' + r05(1 + (g.act === k ? 0.15 * (g.near || 0) : 0)) + ')') + (g.hopI === k ? glow : '');
     };
     const candF = lookF;
     const hopOf = (k) => (g.hopI === k && g.hopT > 0 ? Math.sin((0.45 - g.hopT) / 0.45 * Math.PI) * 10 : 0);
@@ -1810,8 +2373,16 @@ class Component extends DCLogic {
       else if (c.owner && c.seen && !g.res[0] && Math.floor(g.t * 0.9) % 3 === 0) tag(c.x, c.y, 'q');
     });
     // 1 · durmiendo
-    prop(Math.floor(g.t * 0.8) % 2 ? this.IMG.sleep2 : this.IMG.sleep1, L(1, 150), 346, 104, 36, 'Persona durmiendo sobre un cartón en un rincón', { f: needyF(1), tr: g.stir > 0 && Math.floor(g.t * 10) % 2 ? 'translateX(2px)' : 'none' });
-    if (g.stir > 0) tag(L(1, 150), 400, 'ex');
+    const wokeT = g.res[1] === 'help' ? g.t - g.helpAt[1] : -1;
+    if (wokeT > 1.2) {
+      // se despierta, se sienta con la manta y toma el café; te saluda
+      const sx = L(1, 150);
+      if (inView(sx)) actors.push(sprite(sx, 344, 7, wokeT < 4 && Math.floor(wokeT * 2) % 2 ? 9 : wokeT < 4 ? 8 : 10, { filter: 'saturate(1.15)', label: 'La persona se despertó, se tapó con la manta y toma el café', flip: g.x > sx ? 1 : -1 }));
+      if (wokeT < 6) tag(sx, 344, Math.floor(wokeT * 1.5) % 2 ? 'heart' : 'ok');
+      if (wokeT > 4 && Math.floor(g.t * 1.2) % 2) tag(sx + 18, 330, 'steam');
+    } else prop(Math.floor(g.t * 0.8) % 2 ? this.IMG.sleep2 : this.IMG.sleep1, L(1, 150), 346, 104, 36, 'Persona durmiendo sobre un cartón en un rincón', { f: needyF(1), tr: g.stir > 0 && Math.floor(g.t * 10) % 2 ? 'translateX(2px)' : 'none' });
+    if (wokeT > 0 && wokeT <= 1.2) tag(L(1, 150), 400, 'ex');
+    else if (g.stir > 0) tag(L(1, 150), 400, 'ex');
     else if (g.res[1] !== 'help' && Math.floor(g.t * 0.7) % 3 !== 2) tag(L(1, 120), 400, 'zzz');
     // 2
     needy(2, L(1, 985), g.ask.y, 14, g.ask.moving ? walkF(0) : 0, 'Persona que pregunta por la línea');
@@ -1875,7 +2446,8 @@ class Component extends DCLogic {
     if (K.stage === 0 && !g.res[9] && !K.calm) tag(K.x + 26, K.y + 12, Math.floor(g.t * 1.2) % 2 ? 'q' : 'tear');
     if (K.stage === 1 && K.lost > 0.3) tag(K.x + 20, K.y + 12, 'tear');
     g.kidC.forEach((c) => {
-      if (!inView(c.x)) return;
+      if (c.hidden || !inView(c.x)) return;
+      if (c.walking) { actors.push(sprite(c.x, c.y, c.row, walkF(c.ph), { flip: 1, label: 'Alguien que busca entre la gente' })); tag(c.x, c.y, 'q'); return; }
       const sh = c.shrug > 0;
       actors.push(sprite(c.x, c.y, c.row, sh ? 0 : c.parent && c.seen ? (Math.floor(g.t * 1.6) % 2 ? 3 : 0) : 3 + (Math.floor(g.t * 0.7 + c.ph) % 2), { flip: sh ? (Math.floor(g.t * 8) % 2 ? 1 : -1) : (Math.floor(g.t * 0.5 + c.ph) % 2 ? 1 : -1), filter: K.stage === 1 && !g.res[9] ? candF(c) : crowdTint, label: c.parent && c.seen ? 'Persona que busca a alguien con la mirada' : 'Persona esperando el tren' }));
       if (sh) tag(c.x, c.y, 'x');
@@ -1883,6 +2455,21 @@ class Component extends DCLogic {
       if (c.parent && K.stage === 1 && K.follow > 16 && Math.floor(g.t * 2) % 2) tag(c.x, c.y, 'ex');
     });
     if (K.parent && inView(K.parent.x)) { actors.push(sprite(K.parent.x, K.parent.y, K.parent.row || 8, K.parent.moving ? walkF(0) : 0, { flip: -1, label: 'Quien acompañaba al niño' })); if (!K.parent.moving) tag(K.parent.x, K.parent.y, 'heart'); }
+    // pistas: qué le falta a cada quien y dónde se consigue
+    const txtTag = (x, y, txt, color) => { if (inView(x)) tags.push({ l: P(x - 11), t: P(y - 108), cls: 'tag', isTxt: true, txt, color, heart: false }); };
+    const wantCafe = g.seen[1] && !g.res[1] && !g.carry && !(g.sleep && g.sleep.cafe);
+    const wantFood = g.seen[4] && !g.res[4] && !g.inv.food && !g.inv.water;
+    if (wantCafe && Math.floor(g.t * 0.8) % 2) tag(L(1, 190), 400, 'cafeQ');
+    if (wantFood && (g.wantT > 0 || Math.floor(g.t * 0.8) % 2)) tag(L(2, 1080), 352, 'foodQ');
+    g.stalls.forEach((q) => { const want = (q.id === 'cafe' && wantCafe) || (q.id === 'kiosco' && wantFood); if (this.dist(g.x, g.y, q.x, q.y + 30) < 80 || (want && Math.floor(g.t * 2) % 2)) tag(q.x, q.y - 40, 'menu'); });
+    if (g.carry && g.seen[1] && !g.res[1] && Math.floor(g.t * 2) % 2) tag(L(1, 150), 400, 'ex');
+    if (g.spillT > 0) tag(g.x, g.y, 'ouch');
+    if (!g.res[5] && g.seen[5] && F.phase === 0 && Math.floor(g.t * 2) % 2) tag(L(3, 720), 330, 'sos');
+    if (!g.res[7] && g.seen[7]) {
+      if (A7.stage === 0 && Math.floor(g.t) % 2) tag(A7.px, A7.py, 'help');
+      if (A7.stage === 1) txtTag(A7.px + 30, A7.py, '●'.repeat(g.recruits.length) + '○'.repeat(Math.max(0, 2 - g.recruits.length)), '#9be27a');
+      if (A7.stage === 2 && !mL && Math.floor(g.t * 2) % 2) tag(A7.px, A7.py, 'up');
+    }
     // el caramelo del hijo del vendedor y el desayuno que regalaste
     if (g.candy && g.candy.stage === 'have') tag(g.x, g.y, 'candy');
     if (g.candy && g.candy.stage === 'shared' && g.candy.t < 2.5) { tag(g.vend.kx, g.vend.ky + 16, 'heart'); tag(g.x, g.y, 'candy'); }
@@ -1915,7 +2502,8 @@ class Component extends DCLogic {
     const m = g.mini;
     // personaje (se cae si pisa lo mojado)
     const fallen = g.slipT > 0;
-    const pframe = g.moving ? 1 + (Math.floor(g.dist / 16) % 2) : 0;
+    const m1 = g.mini;
+    const pframe = g.callT > 0 ? 9 : g.crouchT > 0 ? 10 : (g.carry && !g.moving) || (m1 && m1.type === 'bag' && m1.held) || g.reachT > 0 ? 8 : g.moving ? [1, 6, 2, 7][Math.floor(g.dist / 9) % 4] : (m1 && m1.type === 'stairs') ? 9 : 0;
     const squash = g.squashT > 0;
     const ptr = fallen ? 'scale(' + (g.face < 0 ? -1 : 1) + ',1) rotate(' + (g.slipT > 0.5 ? 90 : 35) + 'deg)' : 'scale(' + ((g.face < 0 ? -1 : 1) * (squash ? 1.07 : 1)).toFixed(2) + ',' + (squash ? '0.92' : '1') + ')';
     // ícono de acción
@@ -2017,16 +2605,27 @@ class Component extends DCLogic {
       showTrain: g.trainX < 1400 && segIdx <= 1, trainX: Math.round(g.trainX / 4) * 4 + 'px',
       showTrainH: ['in', 'stop', 'out'].includes(g.train.state) && segIdx >= 5, trainHX: (6 * 1280 + Math.round(g.train.x / 4) * 4) + 'px',
       boardOn: !ended && g.phase !== 'intro',
+      purpleA: (Math.min(1, g.ignores / 7) * 0.22).toFixed(3), purpleB: (Math.min(1, g.ignores / 7) * 0.5).toFixed(3),
+      svcBoards: [[1, 560], [3, 160], [5, 1000]].map(([sg, x], k) => {
+        // al ayudar la línea se demora (bien); al seguir de largo, todo se rompe
+        const h = g.helps, ig = g.ignores, cyc = Math.floor(g.t / 3 + k) % 3;
+        const list = h >= 4 ? [['LÍNEA H  DEMORADA', '#e05a4a', 'blink'], ['SERVICIO CON DEMORAS', '#e8b33a', ''], ['ESCALERA EN REPARACIÓN', '#e8b33a', '']]
+          : ig >= 4 ? [['ASCENSOR ROTO', '#e05a4a', ''], ['ESCALERA EN REPARACIÓN', '#e05a4a', 'blink'], ['NO SE DETENGA', '#bdb795', '']]
+          : h >= 2 ? [['LÍNEA H  DEMORADA', '#e8b33a', ''], ['SERVICIO NORMAL', '#7fd18a', ''], ['ASCENSOR EN REPARACIÓN', '#e8b33a', '']]
+          : [['SERVICIO NORMAL', '#7fd18a', ''], ['COMBINACIÓN H  ▸', '#7fd18a', ''], ['ASCENSOR EN REPARACIÓN', '#e8b33a', '']];
+        const it = list[cyc];
+        return { l: (sg * 1280 + x) + 'px', t: '222px', txt: it[0], c: it[1], cls: it[2] };
+      }),
       boardTxt: g.phase === 'arrive' || ended ? (g.late ? 'SALIENDO' : 'DEMORADO') : clock, boardC: g.phase === 'arrive' || ended ? (g.late ? '#e8b33a' : '#e05a4a') : left > 120 ? '#7fd18a' : '#e8b33a', boardCls: g.phase === 'arrive' || ended ? 'blink' : '',
       // al guardar el celular, la estación pasa de mancha de puntos a nítida
-      worldFilter: (g.phase === 'play' && (g.pt || 0) < 1.3 ? ((g.pt || 0) < 0.6 ? 'url(#wpx12) ' : 'url(#wpx6) ') : '') + 'grayscale(' + Math.min(0.35, g.ignores * 0.035).toFixed(2) + ') saturate(' + ((1 + g.helps * 0.05) * (g.peekT > 0 && !ended ? 0.55 : 1)).toFixed(2) + ') brightness(' + (1 - g.focus * 0.16).toFixed(2) + ')' + (g.peekT > 0 && !ended ? ' blur(1.6px)' : ''),
+      worldFilter: (g.phase === 'play' && (g.pt || 0) < 1.3 ? ((g.pt || 0) < 0.6 ? 'blur(5px) ' : 'blur(2px) ') : '') + 'grayscale(' + Math.min(0.5, g.ignores * 0.06).toFixed(2) + ') saturate(' + ((1 + g.helps * 0.05) * (g.peekT > 0 && !ended ? 0.55 : 1)).toFixed(2) + ') brightness(' + (1 - g.focus * 0.16).toFixed(2) + ')' + (g.peekT > 0 && !ended ? ' blur(1.6px)' : ''),
       sosL: P(L(3, 706)), sosFx: !g.res[5] && g.act === 5 ? 'filter: drop-shadow(0 0 6px #e05a4a)' : F.phase === 1 ? 'filter: brightness(1.6) drop-shadow(0 0 10px #e05a4a)' : '',
       puddles, gates, props, tags,
       showDni: !g.dni.picked && !g.res[0], dniL: P(g.dni.x - 14), dniT: P(g.dni.y - 10), dniRot: Math.round((g.dni.rot % 40) - 20) + 'deg',
       carryDni: false, cdL: P(g.x + (g.face > 0 ? 6 : -24)), cdT: P(g.y - 44),
       showNotes: g.res[3] !== 'ignore' && inView(L(2, 590)), noteColor: g.res[3] === 'help' ? '#e8b33a' : '#c9d97a',
       notes: [{ l: P(L(2, 584)), t: '250px', d: '0s' }, { l: P(L(2, 604)), t: '242px', d: '.8s' }, { l: P(L(2, 570)), t: '260px', d: '1.6s' }],
-      coinInCase: !!g.art.coin, showCup: !!(g.sleep && g.sleep.cafe), showBlanket: !!(g.sleep && g.sleep.manta),
+      coinInCase: !!g.art.coin, showCup: !!(g.sleep && g.sleep.cafe) && !(g.res[1] === 'help' && g.t - g.helpAt[1] > 4), showBlanket: !!(g.sleep && g.sleep.manta),
       trashDrop: !!(g.trash.drop && g.trash.drop.t < 1.8), tdFood: (g.trash.drop || g.trash.onBin || {}).id === 'food', tdWater: (g.trash.drop || g.trash.onBin || {}).id === 'water', tdCoins: (g.trash.drop || g.trash.onBin || {}).id === 'coins', tdL: P(g.trash.drop ? g.trash.drop.x - 12 : 0), onBin: !!g.trash.onBin, tdId: g.trash.drop ? g.trash.drop.id : g.trash.onBin ? g.trash.onBin.id : '',
       showSpot: !!tgt && inView(tgt.x) && seenI, spotL: P(tgt ? tgt.x - 110 : 0), spotT: P(tgt ? tgt.y - 80 : 0), spotOp: (0.35 + 0.65 * (g.near || 0)).toFixed(2),
       showPulse: !!tgt && g.phase === 'play' && !m && inView(tgt.x) && seenI, pulseOp: (0.4 + 0.6 * (g.near || 0)).toFixed(2),
@@ -2058,7 +2657,11 @@ class Component extends DCLogic {
       flashAt: Math.round(flS[0]) + 'px ' + Math.round(flS[1]) + 'px',
       warmOp: Math.max(0, g.warmT / 0.9).toFixed(2), grayOp: Math.max(0, g.grayT / 0.8).toFixed(2),
       ffOn: g.ff > 0 && !ended, costTxt: g.costTxt, hudOn: !(m && (m.type === 'trace' || m.type === 'stairs' || (m.type === 'bag' && m.top))), pauseOn: g.paused, pauseLabel: g.paused ? 'Reanudar' : 'Pausa', pausePressed: g.paused ? 'true' : 'false',
-      escOn: !!(m && (m.type === 'trace' || m.type === 'bag' || m.type === 'phone' || m.type === 'stairs')),
+      carryOn: !!g.carry, carryL: P(g.x + g.face * 16 - 8), carryT: P(g.y - 50 + (g.moving ? Math.abs(Math.sin(g.dist / 9)) * -2 : 0)), carryZ: Math.round(g.y) + 2,
+      macGlow: g.seen[1] && !g.res[1] && !g.carry && !(g.sleep && g.sleep.cafe) ? 'drop-shadow(0 0 8px rgba(232,179,58,' + (0.5 + 0.4 * Math.sin(g.t * 5)).toFixed(2) + '))' : 'none',
+      kioGlow: g.seen[4] && !g.res[4] && !g.inv.food && !g.inv.water ? 'drop-shadow(0 0 8px rgba(232,179,58,' + (0.5 + 0.4 * Math.sin(g.t * 5)).toFixed(2) + '))' : 'none',
+      ...this.menuVals(), ...this.danceVals(),
+      escOn: !!(m && (m.type === 'trace' || m.type === 'bag' || m.type === 'phone' || m.type === 'stairs' || m.type === 'menu' || m.type === 'dance')),
       timerColor: left > 240 ? '#e6dfc0' : left > 0 ? '#e8b33a' : '#e05a4a',
       clock, phoneTime,
       clockCls: !ended && (g.ff > 0 || (left < 120 && left > -30)) ? 'beat' : (g.lostT > 0 ? 'shk' : ''),
