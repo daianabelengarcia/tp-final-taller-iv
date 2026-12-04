@@ -14,7 +14,7 @@ body{margin:0;background:#0a0a07}
 .led{-webkit-mask-image:radial-gradient(circle,#000 56%,transparent 64%);-webkit-mask-size:3px 3px;mask-image:radial-gradient(circle,#000 56%,transparent 64%);mask-size:3px 3px}
 .hires{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased;image-rendering:auto}
 .px8{background-image:url(assets/img/sprites-px8.png)!important}.px12{background-image:url(assets/img/sprites-px12.png)!important}.px16{background-image:url(assets/img/sprites-px16.png)!important}
-.spr{position:absolute;width:48px;height:80px;background-image:url(assets/img/sprites.png);background-size:576px 1920px;background-repeat:no-repeat;image-rendering:pixelated;transform-origin:50% 100%}
+.spr{position:absolute;width:48px;height:80px;background-image:url(assets/img/sprites.png);background-size:576px 2240px;background-repeat:no-repeat;image-rendering:pixelated;transform-origin:50% 100%}
 .shadow{position:absolute;height:8px;border-radius:50%;background:rgba(10,10,6,.34)}
 .restart{all:unset;cursor:pointer;box-sizing:border-box;padding:10px 16px;min-height:44px;display:flex;align-items:center;gap:10px;background:#14150f;box-shadow:3px 0 0 0 #3b3d2c,-3px 0 0 0 #3b3d2c,0 3px 0 0 #3b3d2c,0 -3px 0 0 #3b3d2c;font-family:'Silkscreen',monospace;font-size:12px;color:#e6dfc0}
 .restart:hover,.restart:focus-visible{box-shadow:3px 0 0 0 #e8b33a,-3px 0 0 0 #e8b33a,0 3px 0 0 #e8b33a,0 -3px 0 0 #e8b33a}
@@ -821,9 +821,9 @@ class Component extends DCLogic {
   rng(seed) { let s = seed; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
   setupWorld() {
     const g = this.g, L = (s, x) => this.L(s, x), r = this.rng(17);
-    g.dni = { x: L(0, 700), y: 640, vx: 60, vy: 30, rot: 0, kickT: 1, picked: false, ownerOn: false };
+    g.dni = { x: L(0, 700), y: 640, vx: 60, vy: 30, rot: -12, kickT: 1, picked: false, ownerOn: false };
     // quienes podrían ser el dueño del documento: hay que mirarles la cara
-    g.dniC = [{ x: L(1, 330), y: 600, row: 5, owner: false }, { x: L(1, 470), y: 640, row: 13, owner: true }, { x: L(1, 560), y: 500, row: 2, owner: false }, { x: L(1, 250), y: 470, row: 11, owner: false }].map((c) => Object.assign(c, { look: 0, seen: false, shrug: 0, ph: Math.random() * 6 }));
+    g.dniC = [{ x: L(1, 300), y: 610, row: 24, owner: false }, { x: L(1, 470), y: 650, row: 13, owner: true }, { x: L(1, 560), y: 500, row: 25, owner: false }, { x: L(1, 250), y: 470, row: 26, owner: false }, { x: L(1, 640), y: 600, row: 27, owner: false }, { x: L(1, 400), y: 520, row: 5, owner: false }].map((c) => Object.assign(c, { look: 0, seen: false, shrug: 0, ph: Math.random() * 6 }));
     // adultos en el andén de la H: uno es quien acompañaba al niño
     g.kidC = [{ x: L(6, 130), y: 660, row: 8, parent: true, hidden: true }, { x: L(6, 760), y: 372, row: 6, parent: false }, { x: L(6, 210), y: 640, row: 11, parent: false }, { x: L(6, 600), y: 530, row: 3, parent: false }].map((c) => Object.assign(c, { look: 0, seen: false, shrug: 0, ph: Math.random() * 6 }));
     g.ask = { y: 620, moving: false, contact: false, dest: 'hosp' };
@@ -1104,7 +1104,7 @@ class Component extends DCLogic {
     g.crowd.forEach((c) => add(c.x, c.y));
     g.queue.forEach((q) => { if (q.state === 'wait') add(q.x, q.y); });
     add(L(2, 590), 330); add(L(4, 720), 655); add(g.lift.px, g.lift.py, 22, 10);
-    add(g.off.x, g.off.y); g.guards.forEach((q) => add(q.x, q.y));
+    g.guards.forEach((q) => add(q.x, q.y));
     if (g.fight.phase < 2) { add(g.fight.ax, g.fight.y); add(g.fight.bx, g.fight.y); }
     add(L(1, 150), 338, 54, 12); add(L(2, 1100), 352, 34, 10); add(g.cleaner.x, g.cleaner.y);
     if (g.kid.stage === 0) add(g.kid.x, g.kid.y, 16, 8);
@@ -1253,6 +1253,13 @@ class Component extends DCLogic {
     if (m && m.type === 'phone') { m.drag = true; m.y0 = sy; m.l0 = m.lower; return; }
     if (m && m.type === 'stairs') { m.drag = true; m.mouse = true; m.y0 = sy; m.you0 = m.you; return; }
     if (g.stun > 0) return;
+    // clic en la máquina de café o en el kiosco: ir hasta ahí y abrir el panel
+    const stc = g.stalls.find((q) => Math.abs(x - q.x) < 64 && y > q.y - 110 && y < q.y + 40);
+    if (stc && !m) {
+      if (this.dist(g.x, g.y, stc.x, stc.y + 30) < 80) this.openMenu(stc.id);
+      else { g.stallGo = stc; g.walkTo = { x: stc.x, y: stc.y + 30 }; }
+      return;
+    }
     // amague: clics rápidos sobre tu propio personaje
     const i = g.act;
     const t = i >= 0 ? this.target(i) : null;
@@ -1355,6 +1362,7 @@ class Component extends DCLogic {
     this.body = this.bodies();
     this.updateCrowd(dt);
     this.updateLife(dt);
+    if (g.stallGo) { const q = g.stallGo; if (!g.walkTo || g.mini) { if (!g.mini && this.dist(g.x, g.y, q.x, q.y + 30) < 80) this.openMenu(q.id); g.stallGo = null; } }
     this.updateHelpers(dt);
     this.updateQueue(dt);
     this.updateCam(dt);
@@ -1433,7 +1441,7 @@ class Component extends DCLogic {
         g.bumpT = 0.5; g.squashT = 0.12; this.bump();
         const c = g.crowd.find((q) => Math.abs(nx - q.x) < 24 && Math.abs(ny - q.y) < 13);
         if (c && g.carry) this.spill();
-        if (c) { const mad = Math.random() < 0.45 + g.ignores * 0.07; c.react = 1.1; c.rtag = mad ? 'grr' : 'ex'; if (mad) this.insult(c.x); }
+        if (c) { const mad = Math.random() < 0.45 + (g.ignores + (g.behind || 0)) * 0.07; c.react = 1.1; c.rtag = mad ? 'grr' : 'ex'; if (mad) this.insult(c.x); }
       }
       if (Math.abs(dx) > 0.2) g.face = Math.sign(dx);
       g.moving = g.x !== px0 || g.y !== py0;
@@ -1539,7 +1547,7 @@ class Component extends DCLogic {
   updateLife(dt) {
     const g = this.g;
     if (g.phase !== 'play') return;
-    const mood = Math.min(1, g.ignores / 7);
+    const mood = Math.min(1, (g.ignores + (g.behind || 0)) / 7);
     // apurados que cruzan sin mirar: hay que esquivarlos
     g.rushT = (g.rushT ?? 5) - dt;
     if (g.rushT <= 0 && !g.mini) {
@@ -1732,6 +1740,8 @@ class Component extends DCLogic {
   }
   events(dt) {
     const g = this.g, L = (s, x) => this.L(s, x);
+    // situaciones que quedaron atrás sin resolver: siguen siendo posibles hasta el molinete, pero la estación ya lo siente
+    let behind = 0;
     // la situación sin resolver más cercana
     let best = -1, bd = 760;
     for (let i = 0; i < 10; i++) {
@@ -1774,10 +1784,6 @@ class Component extends DCLogic {
         if (d < 70) { D.vx *= Math.max(0, 1 - dt * 8); D.vy *= Math.max(0, 1 - dt * 8); D.kickT = Math.max(D.kickT, 0.6); }
         if (g.mouseHold && g.act === 0) g.walkTo = { x: D.x, y: D.y };
         D.kickT -= dt;
-        if (D.kickT <= 0) { D.kickT = 0.9 + Math.random() * 0.8; const a = Math.random() * Math.PI * 2; D.vx = Math.cos(a) * 80; D.vy = Math.sin(a) * 50; if (this.visible(D.x)) this.noise(0.05, 0.05, 900, 500); }
-        D.x += D.vx * dt; D.y += D.vy * dt; D.rot += D.vx * dt * 0.6;
-        if (D.x < L(0, 640) || D.x > L(0, 800)) { D.vx *= -1; D.x = Math.min(L(0, 800), Math.max(L(0, 640), D.x)); }
-        if (D.y < 470 || D.y > 684) { D.vy *= -1; D.y = Math.min(684, Math.max(470, D.y)); }
         if (g.act === 0) g.inRange = d < 60;
         // al quedarte quieto encima, lo levantás y va a tu billetera
         if (g.act === 0 && d < 46 && g.seen[0] && !g.moving) { D.pickT = (D.pickT || 0) + dt; if (D.pickT > 0.35) { D.picked = true; D.ownerOn = true; g.inv.dni = 1; g.rushT = 1.6; this.later(() => { g.interrupt = true; }, 2600); this.sfx('papel', { vol: 1 }); g.noticed = -1; g.squashT = 0.15; } } else D.pickT = 0;
@@ -1785,13 +1791,14 @@ class Component extends DCLogic {
         g.dniC.forEach((c) => { c.shrug = Math.max(0, c.shrug - dt); if (this.lookAt(c, dt, 150)) this.note(880, 0, 0.05, 0.02, 'square', 2600); });
         if (g.act === 0) g.inRange = g.dniC.some((c) => this.dist(g.x, g.y, c.x, c.y) < 95);
       }
-      if (g.x > L(0, 1260) && !D.picked) this.ignore(0);
-      if (D.picked && g.x > L(1, 800)) { g.inv.dni = 0; this.ignore(0); }
+      if ((g.x > L(0, 1260) && !D.picked) || (D.picked && g.x > L(1, 800))) behind++;
+      if (g.x > L(5, 770)) { g.inv.dni = 0; this.ignore(0, true); }
     }
     // 1 · persona durmiendo: taparla despacio y dejarle un café sin despertarla
     if (!g.res[1]) {
       if (g.act === 1) g.inRange = near(1);
-      if (g.x > L(2, 330)) this.ignore(1);
+      if (g.x > L(2, 330)) behind++;
+      if (g.x > L(5, 770)) this.ignore(1, true);
     }
     if (g.stir > 0) g.stir -= dt;
     // 2 · alguien pregunta por la línea y se te pone adelante
@@ -1803,7 +1810,8 @@ class Component extends DCLogic {
       Q.contact = g.x > L(1, 880) && g.x < L(1, 1060) && Math.abs(g.y - Q.y) < 80;
       if (Q.contact) g.seen[2] = true;
       if (g.act === 2) g.inRange = Q.contact;
-      if (g.x > L(1, 1080)) this.ignore(2);
+      if (g.x > L(1, 1080)) behind++;
+      if (g.x > L(5, 770)) this.ignore(2, true);
     } else { const prev = Q.y; Q.y += (330 - Q.y) * Math.min(1, dt * 2); Q.moving = Math.abs(Q.y - prev) > 0.5; Q.contact = false; }
     // 3 · artista: acompañar con palmas; si sostenés el ritmo, se suma más gente
     if (!g.res[3]) {
@@ -1811,13 +1819,15 @@ class Component extends DCLogic {
       if (g.act === 3) g.inRange = dA < 220;
       // si te quedás a escuchar, otros también se detienen
       if (g.seen[3] && dA < 240 && !g.moving) { g.art.listen = (g.art.listen || 0) + dt; if (g.art.listen > 1.4 * (g.fans.length + 1) && g.fans.length < 4) this.addFan(); }
-      if (g.x > L(2, 880)) this.ignore(3);
+      if (g.x > L(2, 880)) behind++;
+      if (g.x > L(5, 770)) this.ignore(3, true);
     }
     g.fans.forEach((f) => { const d = this.dist(f.x, f.y, f.tx, f.ty); if (d > 3) { f.x += (f.tx - f.x) / d * Math.min(d, 110 * dt); f.y += (f.ty - f.y) / d * Math.min(d, 110 * dt); f.moving = true; } else f.moving = false; });
     // 4 · alguien buscando en la basura: darle algo en la mano
     if (!g.res[4]) {
       if (g.act === 4) g.inRange = near(4);
-      if (g.x > L(3, 60)) this.ignore(4);
+      if (g.x > L(3, 60)) behind++;
+      if (g.x > L(5, 770)) this.ignore(4, true);
     }
     if (g.trash.drop) { const T = g.trash.drop; T.t += dt; if (T.t > 1.8) g.trash.up = true; }
     // te quedaste sin desayuno: más adelante se nota
@@ -1851,7 +1861,8 @@ class Component extends DCLogic {
     }
     if (!g.res[5]) {
       if (g.act === 5) g.inRange = near(5);
-      if (g.x > L(3, 1200)) this.ignore(5);
+      if (g.x > L(3, 1200)) behind++;
+      if (g.x > L(5, 770)) this.ignore(5, true);
     }
     if (F.phase === 1 && F.guard) {
       const gd = F.guard, tx = (F.ax + F.bx) / 2 + 20, d = tx - gd.x;
@@ -1865,7 +1876,8 @@ class Component extends DCLogic {
     V.looking = !g.res[6] && this.dist(g.x, g.y, V.kx, V.ky) < 170;
     if (!g.res[6]) {
       if (g.act === 6) g.inRange = this.dist(g.x, g.y, L(4, 720), 655) < 150;
-      if (g.x > L(4, 990)) this.ignore(6);
+      if (g.x > L(4, 990)) behind++;
+      if (g.x > L(5, 770)) this.ignore(6, true);
     }
     if (g.candy) { g.candy.t += dt; if (g.candy.stage === 'have' && (g.candy.t > 9 || this.dist(g.x, g.y, V.kx, V.ky) > 320)) { g.candy.stage = 'kept'; g.inv.candy = 0; } }
     // 7 · ascensor roto: hace falta más gente para subir la silla por la escalera
@@ -1873,7 +1885,8 @@ class Component extends DCLogic {
     if (!g.res[7]) {
       if (g.act === 7) g.inRange = near(7) || (A.stage === 1 && g.crowd.some((c) => !c.recruit && !c.rec && !c.blocker && this.dist(c.x, c.y, g.x, g.y) < 110));
       if (A.stage === 1 && g.recruits.length >= 2 && g.recruits.every((r) => r.there)) { A.stage = 2; this.chime(); }
-      if (g.x > L(5, 80)) this.ignore(7);
+      if (g.x > L(5, 80)) behind++;
+      if (g.x > L(5, 770)) this.ignore(7, true);
     }
     const spots = [[A.px - 40, A.py + 26], [A.px + 34, A.py + 22]];
     g.recruits.forEach((r, k) => {
@@ -1944,6 +1957,7 @@ class Component extends DCLogic {
         });
       }
     }
+    g.behind = behind;
     if (K.stage === 2 && K.parent) { const P = K.parent, tx = K.x + 30, d = tx - P.x; P.x += Math.sign(d) * Math.min(Math.abs(d), 90 * dt); P.moving = Math.abs(d) > 2; }
     this.holdStop();
   }
@@ -1970,10 +1984,7 @@ class Component extends DCLogic {
       m.t += dt;
       if (!m.held) return;
       if (!m.mouse) {
-        m.hx += dx * 120 * dt; m.hy += dy * 120 * dt;
-        // con teclado: cerca de quien lo recibe, la mano se acerca sola (imán)
-        const near = this.bagTargets(m.held).reduce((a, q) => { const d = this.dist(m.hx, m.hy, q.x, q.y); return d < 80 && (!a || d < a.d) ? { q, d } : a; }, null);
-        if (near && !dx && !dy && near.d > 2) { const st = Math.min(near.d, 140 * dt); m.hx += (near.q.x - m.hx) / near.d * st; m.hy += (near.q.y - m.hy) / near.d * st; }
+        m.hx += dx * 140 * dt; m.hy += dy * 140 * dt;
         const d0 = this.dist(m.hx, m.hy, g.x, g.y - 40); if (d0 > 170) { m.hx = g.x + (m.hx - g.x) * 170 / d0; m.hy = g.y - 40 + (m.hy - g.y + 40) * 170 / d0; } }
       const v = Math.hypot(m.hx - m.px, m.hy - m.py) / Math.max(dt, 1e-3);
       m.spd += (v - m.spd) * Math.min(1, dt * 10);
@@ -2572,16 +2583,15 @@ class Component extends DCLogic {
     g.recruits.forEach((r, k) => {
       if (!inView(r.x) || A7.fade < 0.05) return;
       const raise = !!mL;
-      actors.push(sprite(r.x, r.y, r.row, r.moving ? walkF(k) : raise ? 3 : 0, { flip: r.face, filter: 'saturate(1.05) opacity(' + A7.fade.toFixed(2) + ')', label: 'Persona que se sumó a ayudar' }));
+      actors.push(sprite(r.x, r.y, r.row, r.moving ? walkF(k) : raise ? 9 : 0, { flip: r.face, filter: 'saturate(1.05) opacity(' + A7.fade.toFixed(2) + ')', label: 'Persona que se sumó a ayudar' }));
     });
     if (A7.stage === 1 && !g.res[7]) {
       tag(A7.px, A7.py, 'help');
       // a quién le podés pedir que se sume: levanta la vista
-      g.crowd.forEach((c) => { if (!c.rec && !c.blocker && this.dist(c.x, c.y, g.x, g.y) < 230 && Math.abs(c.x - A7.px) < 700) tag(c.x, c.y, 'ask'); });
     }
     g.recruits.forEach((r) => { if (r.tagT > 0) tag(r.x, r.y, 'ex'); });
     const O = g.off;
-    if (inView(O.x)) actors.push(sprite(O.x, O.y, 19, O.moving ? walkF(0) : O.seen ? 0 : 3 + (Math.floor(g.t * 0.7) % 2), { flip: O.face, label: 'Oficial de la estación', filter: lookF(O) }));
+    if (false && inView(O.x)) actors.push(sprite(O.x, O.y, 19, O.moving ? walkF(0) : O.seen ? 0 : 3 + (Math.floor(g.t * 0.7) % 2), { flip: O.face, label: 'Oficial de la estación', filter: lookF(O) }));
     // 8 · señora
     if (!g.sen.gone) {
       needy(8, g.sen.x, g.sen.y, 18, g.sen.moving ? walkF(0, 5) : 0, 'Señora con la tarjeta rechazada', { flip: g.sen.paid && !g.sen.left ? 1 : -1 });
@@ -2627,7 +2637,7 @@ class Component extends DCLogic {
       if (A7.stage === 0 && Math.floor(g.t) % 2) tag(A7.px, A7.py, 'help');
       if (A7.stage === 1) txtTag(A7.px + 30, A7.py, '●'.repeat(g.recruits.length) + '○'.repeat(Math.max(0, 2 - g.recruits.length)), '#9be27a');
       // a quién le podés pedir: una mano que saluda sobre las personas más cercanas
-      if (A7.stage === 1 && g.recruits.length < 2) g.crowd.filter((q) => !q.recruit && !q.rec && !q.blocker && !q.seller && !(q.fall > 0) && Math.abs(q.x - A7.px) < 520 && inView(q.x)).sort((a, b) => this.dist(a.x, a.y, g.x, g.y) - this.dist(b.x, b.y, g.x, g.y)).slice(0, 3).forEach((q, k) => { if (Math.floor(g.t * 2 + k) % 2) pxTag(q.x, q.y, 'mano', '', '?'); });
+      if (A7.stage === 1 && g.recruits.length < 2) g.crowd.filter((q) => !q.recruit && !q.rec && !q.blocker && !q.seller && !(q.fall > 0) && Math.abs(q.x - A7.px) < 520 && inView(q.x)).sort((a, b) => this.dist(a.x, a.y, g.x, g.y) - this.dist(b.x, b.y, g.x, g.y)).slice(0, 3).forEach((q, k) => { if (Math.floor(g.t * 2 + k) % 2) txtTag(q.x, q.y, '👋', '#e8b33a'); });
       if (A7.stage === 2 && !mL && Math.floor(g.t * 2) % 2) tag(A7.px, A7.py, 'up');
     }
     // el caramelo del hijo del vendedor y el desayuno que regalaste
@@ -2649,7 +2659,6 @@ class Component extends DCLogic {
       const wave = g.phase !== 'play' && Math.floor(g.t * 3 + k) % 2;
       actors.push(sprite(wx0, y, row, wave ? 3 : 0, { flip: -1, label: 'Una persona que ayudaste en el camino', filter: 'saturate(1.1)' }));
       if (k === 6) actors.push(sprite(wx0 + 30, y + 6, 17, 0, { sc: 0.8, flip: -1, label: 'El hijo del vendedor' }));
-      if (k === 7) actors.push(sprite(wx0 - 44, y + 4, 19, 0, { flip: 1, label: 'Oficial de la estación' }));
       if (g.phase !== 'play' && Math.floor(g.t * 1.5 + k) % 3 === 0) tag(wx0, y, 'heart');
     });
     // corazones y puntos suspensivos de quien ayudaste o ignoraste
@@ -2765,7 +2774,7 @@ class Component extends DCLogic {
       showTrain: g.trainX < 1400 && segIdx <= 1, trainX: Math.round(g.trainX / 4) * 4 + 'px',
       showTrainH: ['in', 'stop', 'out'].includes(g.train.state) && segIdx >= 5, trainHX: (6 * 1280 + Math.round(g.train.x / 4) * 4) + 'px',
       boardOn: false,
-      purpleA: (Math.min(1, g.ignores / 7) * 0.22).toFixed(3), purpleB: (Math.min(1, g.ignores / 7) * 0.5).toFixed(3),
+      purpleA: (Math.min(1, (g.ignores + (g.behind || 0)) / 7) * 0.22).toFixed(3), purpleB: (Math.min(1, (g.ignores + (g.behind || 0)) / 7) * 0.5).toFixed(3),
       svcBoards: [[1, 560], [3, 160], [5, 1000]].map(([sg, x], k) => {
         // carteles sin palabras y que no mienten: cuánto falta para la H (el mismo reloj), y qué está roto
         const cyc = Math.floor(g.t / 3 + k) % 2, left = Math.round(g.left - g.ff), mood = g.ignores >= 4;
@@ -2776,7 +2785,7 @@ class Component extends DCLogic {
       }),
       boardTxt: g.phase === 'arrive' || ended ? (g.late ? 'SALIENDO' : 'DEMORADO') : clock, boardC: g.phase === 'arrive' || ended ? (g.late ? '#e8b33a' : '#e05a4a') : left > 120 ? '#7fd18a' : '#e8b33a', boardCls: g.phase === 'arrive' || ended ? 'blink' : '',
       // al guardar el celular, la estación pasa de mancha de puntos a nítida
-      worldFilter: (g.phase === 'play' && (g.pt || 0) < 1.3 ? ((g.pt || 0) < 0.6 ? 'blur(5px) ' : 'blur(2px) ') : '') + 'grayscale(' + Math.min(0.5, g.ignores * 0.06).toFixed(2) + ') saturate(' + ((1 + g.helps * 0.05) * (g.peekT > 0 && !ended ? 0.55 : 1)).toFixed(2) + ') brightness(' + (1 - g.focus * 0.16).toFixed(2) + ')' + (g.peekT > 0 && !ended ? ' blur(1.6px)' : ''),
+      worldFilter: (g.phase === 'play' && (g.pt || 0) < 1.3 ? ((g.pt || 0) < 0.6 ? 'blur(5px) ' : 'blur(2px) ') : '') + 'grayscale(' + Math.min(0.5, (g.ignores + (g.behind || 0)) * 0.06).toFixed(2) + ') saturate(' + ((1 + g.helps * 0.05) * (g.peekT > 0 && !ended ? 0.55 : 1)).toFixed(2) + ') brightness(' + (1 - g.focus * 0.16).toFixed(2) + ')' + (g.peekT > 0 && !ended ? ' blur(1.6px)' : ''),
       sosL: P(L(3, 706)), sosFx: !g.res[5] && g.act === 5 ? 'filter: drop-shadow(0 0 6px #e05a4a)' : F.phase === 1 ? 'filter: brightness(1.6) drop-shadow(0 0 10px #e05a4a)' : '',
       puddles, gates, props, tags: tags.map((t) => Object.assign({ px: [], pxOn: false, pre: '', post: '' }, t, { pxOn: !!(t.px && t.px.length) })),
       showDni: !g.dni.picked && !g.res[0], dniL: P(g.dni.x - 14), dniT: P(g.dni.y - 10), dniRot: Math.round((g.dni.rot % 40) - 20) + 'deg',
@@ -2809,7 +2818,7 @@ class Component extends DCLogic {
       bS: g.lookPulse > 0 ? '1.15' : g.inRange ? '1' : '0.62', bOp: g.inRange ? '1' : '0.9', bRing: g.inRange ? '#e8b33a' : '#8f8c72', bGlow: g.inRange ? '.6' : '0',
       iLook: !seenI, lookPct: Math.round(Math.min(1, i >= 0 ? g.lookT[i] : 0) * 100) + '%', lookTeach: !seenI && !g.lookTaught && g.near > 0.4,
       iGrab: seenI && i === 0 && !g.dni.picked, iDni: seenI && i === 0 && g.dni.picked, iEye: seenI && i === 1, iPortrait: seenI && ((i === 0 && g.dni.picked) || (i === 9 && g.kid.stage === 1)), portBp: '-0px -' + ((i === 9 ? 8 : 13) * 80 + 6) + 'px', iCall: seenI && i === 7 && g.lift.stage === 1, iLiftUp: seenI && i === 7 && g.lift.stage === 2,
-      costGhost: g.inRange && seenI ? "-2'00\"" : '', teachOn: !g.taught && seenI && i === 0 && g.inRange, iExplain: seenI && i === 2, iNote: seenI && i === 3, iFood: seenI && i === 4, iAlarm: seenI && i === 5, iMoney: seenI && i === 6, iStaff: seenI && i === 7 && g.lift.stage === 0, iCard: seenI && i === 8, iHand: seenI && i === 9 && g.kid.stage === 0,
+      costGhost: g.inRange && seenI ? "-2'00\"" : '', teachOn: !g.taught && seenI && i === 0 && g.inRange, iExplain: (seenI && i === 2) || (seenI && i === 7 && g.lift.stage === 0), iNote: seenI && i === 3, iFood: seenI && i === 4, iAlarm: seenI && i === 5, iMoney: seenI && i === 6, iStaff: false, iCard: seenI && i === 8, iHand: seenI && i === 9 && g.kid.stage === 0,
       traceOn: !!(m && m.type === 'trace'), trLines, trStops, trTrail, trNextL: P(trNext[0]), trNextT: P(trNext[1]), trShake: m && m.shake > 0 ? (Math.round(g.t * 50) % 2 ? '8px' : '-8px') : '0px',
       vigAt: Math.round(fS[0]) + 'px ' + Math.round(fS[1]) + 'px', vigIn: Math.round(62 - g.focus * 34) + '%',
       flashAt: Math.round(flS[0]) + 'px ' + Math.round(flS[1]) + 'px',

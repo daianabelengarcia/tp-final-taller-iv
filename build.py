@@ -19,7 +19,7 @@ NAMES = {  # nombres legibles para los archivos del sitio
     "6b951be773a38246e9b3ab722b9bc4f2": "ambiente", "b83d510f4cd6221807d9ce156a80d66c": "artista", "125e44b4f34220a6aa6aeb1a2a09e7df": "papel",
     "7be023788ae3c0d0c03a4f8ee205f3b6": "puerta", "77e479a7bc96b90959deb5886095c71f": "timbre", "0db6f002e9dfd08f9e07bbd4e20c373b": "tren",
     "603b2a40e6211807ad2937a5aa3d679a": "ventiladores",
-    "f9d2c57da1371508ed1ce23a16a829ce": "tren-h", "43cd79a8fc4f3db98671310de8c07f46": "sprites-v1", "0d8ba70ecf263564b91d0aa3a3e42f54": "sprites", "0cc1680dab393569b3870391d40e5a0e": "sprites-px8", "a1b2b174c79ee8d6e64d96baf3acf6ac": "sprites-px12", "f67870518831382a0a649a0e63cd5a1a": "sprites-px16",
+    "f9d2c57da1371508ed1ce23a16a829ce": "tren-h", "43cd79a8fc4f3db98671310de8c07f46": "sprites-v1", "0d8ba70ecf263564b91d0aa3a3e42f54": "sprites-v2", "dc1712dd6f934974f60f2006fa78c8f7": "sprites", "0cc1680dab393569b3870391d40e5a0e": "sprites-px8", "a1b2b174c79ee8d6e64d96baf3acf6ac": "sprites-px12", "f67870518831382a0a649a0e63cd5a1a": "sprites-px16",
 }
 
 def main():
