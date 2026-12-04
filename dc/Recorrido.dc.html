@@ -78,7 +78,7 @@ body{margin:0;background:#0a0a07}
 <div role="img" aria-label="Reloj de la estación: {{phoneTime}}" style="position: absolute; left: 5884px; top: 94px; width: 80px; height: 40px; background: #111210; display: flex; align-items: center; justify-content: center; font-family: 'VT323', monospace; font-size: 38px; line-height: 1; color: #e05a4a; text-shadow: 0 0 6px rgba(224,90,74,.7)"><span class="led">{{phoneTime}}</span></div>
 <!-- Carteles de servicio de la estación: cambian según lo que pasa -->
 <sc-for list="{{svcBoards}}" as="sb" hint-placeholder-count="3">
-<div role="img" aria-label="Cartel de servicio: {{sb.txt}}" style="position: absolute; left: {{sb.l}}; top: {{sb.t}}; width: 250px; height: 30px; background: #0b0c09; box-shadow: 0 0 0 3px #3b3d2c, 0 4px 0 3px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; overflow: hidden"><span class="led {{sb.cls}}" style="font-family: 'VT323', monospace; font-size: 20px; line-height: 1; color: {{sb.c}}; white-space: nowrap; letter-spacing: 0">{{sb.txt}}</span></div>
+<div role="img" aria-label="Cartel: {{sb.lab}}" style="position: absolute; left: {{sb.l}}; top: {{sb.t}}; width: 150px; height: 34px; background: #0b0c09; box-shadow: 0 0 0 3px #3b3d2c, 0 4px 0 3px rgba(0,0,0,.35); display: flex; align-items: center; justify-content: center; gap: 10px; overflow: hidden"><sc-if value="{{sb.isH}}" hint-placeholder-val="{{ true }}"><div style="width: 22px; height: 22px; border-radius: 50%; background: #f2c200; font-family: 'Silkscreen', monospace; font-size: 12px; font-weight: 700; color: #10110c; display: flex; align-items: center; justify-content: center">H</div><span class="led {{sb.cls}}" style="font-family: 'VT323', monospace; font-size: 26px; line-height: 1; color: {{sb.c}}">{{sb.txt}}</span></sc-if><sc-if value="{{sb.pxOn}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges"><sc-for list="{{sb.px}}" as="r" hint-placeholder-count="3"><rect x="{{r.x}}" y="{{r.y}}" width="{{r.w}}" height="{{r.h}}" fill="{{r.c}}"></rect></sc-for></svg></sc-if></div>
 </sc-for>
 <sc-if value="{{showTrainH}}" hint-placeholder-val="{{ false }}"><img class="layer" src="assets/img/tren-h.png" alt="Tren de la línea H en el andén" style="left: {{trainHX}}"></sc-if>
 
@@ -128,7 +128,7 @@ body{margin:0;background:#0a0a07}
 </sc-if>
 <!-- Café que le dejaste a quien duerme -->
 <sc-if value="{{showBlanket}}" hint-placeholder-val="{{ false }}">
-<svg aria-hidden="true" style="position: absolute; left: 1402px; top: 316px; z-index: 347" width="72" height="26" viewBox="0 0 18 6" shape-rendering="crispEdges"><rect x="0" y="1" width="18" height="5" fill="#14130f"></rect><rect x="1" y="1" width="16" height="4" fill="#3a5a8a"></rect><rect x="1" y="1" width="16" height="1" fill="#4a6a9a"></rect><rect x="8" y="1" width="1" height="4" fill="#24324a"></rect><rect x="4" y="3" width="1" height="1" fill="#8ec8f0"></rect><rect x="12" y="3" width="1" height="1" fill="#8ec8f0"></rect><rect x="0" y="0" width="4" height="2" fill="#2f4c78"></rect></svg>
+<svg aria-hidden="true" style="position: absolute; left: 1402px; top: 316px; z-index: 347" width="72" height="26" viewBox="0 0 18 6" shape-rendering="crispEdges"><rect x="1" y="2" width="10" height="8" fill="#b8322a"></rect><rect x="1" y="2" width="10" height="1" fill="#d8574a"></rect><rect x="1" y="4" width="10" height="1" fill="#e8b33a"></rect><rect x="1" y="7" width="10" height="1" fill="#e8b33a"></rect><rect x="4" y="2" width="1" height="8" fill="#7a1e18"></rect><rect x="8" y="2" width="1" height="8" fill="#7a1e18"></rect><rect x="1" y="6" width="10" height="1" fill="#7a1e18"></rect><rect x="1" y="10" width="1" height="1" fill="#e6dfc0"></rect><rect x="3" y="10" width="1" height="1" fill="#e6dfc0"></rect><rect x="5" y="10" width="1" height="1" fill="#e6dfc0"></rect><rect x="7" y="10" width="1" height="1" fill="#e6dfc0"></rect><rect x="9" y="10" width="1" height="1" fill="#e6dfc0"></rect></svg>
 </sc-if>
 <sc-if value="{{showCup}}" hint-placeholder-val="{{ false }}">
 <svg aria-hidden="true" style="position: absolute; left: 1486px; top: 334px; z-index: 353" width="16" height="20" viewBox="0 0 4 5" shape-rendering="crispEdges"><rect x="0" y="0" width="4" height="1" fill="#f4f0dc"></rect><rect x="0" y="1" width="4" height="4" fill="#c9a26a"></rect><rect x="0" y="2" width="4" height="1" fill="#7a5a3a"></rect></svg>
@@ -161,13 +161,14 @@ body{margin:0;background:#0a0a07}
 <div class="spr" role="img" aria-label="Tu personaje" style="left: {{pl}}; top: {{pt}}; z-index: {{pz}}; background-position: {{pbp}}; transform: {{ptr}}"></div>
 <sc-if value="{{carryDni}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" style="position: absolute; left: {{cdL}}; top: {{cdT}}; z-index: {{pz}}" width="18" height="13" viewBox="0 0 14 10" shape-rendering="crispEdges"><rect x="0" y="0" width="14" height="10" fill="#14130f"></rect><rect x="1" y="1" width="12" height="8" fill="#d8d0b0"></rect><rect x="2" y="2" width="3" height="5" fill="#7d7a62"></rect></svg></sc-if>
 <sc-if value="{{showMe}}" hint-placeholder-val="{{ true }}">
-<div class="float" style="position: absolute; left: {{meL}}; top: {{meT}}; z-index: 945; pointer-events: none"><svg role="img" aria-label="Este sos vos" width="20" height="14" viewBox="0 0 10 7" shape-rendering="crispEdges"><rect x="0" y="0" width="10" height="2" fill="#14130f"></rect><rect x="1" y="2" width="8" height="2" fill="#14130f"></rect><rect x="3" y="4" width="4" height="2" fill="#14130f"></rect><rect x="1" y="0" width="8" height="1" fill="#f0ecdc"></rect><rect x="2" y="1" width="6" height="2" fill="#f0ecdc"></rect><rect x="4" y="3" width="2" height="2" fill="#f0ecdc"></rect></svg></div>
+<div class="float" style="position: absolute; left: {{meL}}; top: {{meT}}; z-index: 945; pointer-events: none"><svg role="img" aria-label="Este sos vos" width="24" height="17" viewBox="0 0 10 7" shape-rendering="crispEdges"><rect x="0" y="0" width="10" height="2" fill="#14130f"></rect><rect x="1" y="2" width="8" height="2" fill="#14130f"></rect><rect x="3" y="4" width="4" height="2" fill="#14130f"></rect><rect x="1" y="0" width="8" height="1" fill="#f2c200"></rect><rect x="2" y="1" width="6" height="2" fill="#f2c200"></rect><rect x="4" y="3" width="2" height="2" fill="#f2c200"></rect></svg></div>
 </sc-if>
 
 <!-- Globitos: lo que hace y siente la gente -->
 <sc-for list="{{tags}}" as="tg" hint-placeholder-count="0">
 <div class="{{tg.cls}}" style="left: {{tg.l}}; top: {{tg.t}}; z-index: 941; color: {{tg.color}}">
 <sc-if value="{{tg.isTxt}}" hint-placeholder-val="{{ true }}"><span>{{tg.txt}}</span></sc-if>
+<sc-if value="{{tg.pxOn}}" hint-placeholder-val="{{ false }}"><span style="display: inline-flex; align-items: center; gap: 3px">{{tg.pre}}<svg aria-hidden="true" width="20" height="20" viewBox="0 0 12 12" shape-rendering="crispEdges"><sc-for list="{{tg.px}}" as="r" hint-placeholder-count="3"><rect x="{{r.x}}" y="{{r.y}}" width="{{r.w}}" height="{{r.h}}" fill="{{r.c}}"></rect></sc-for></svg>{{tg.post}}</span></sc-if>
 <sc-if value="{{tg.heart}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 10 10" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="2" width="3" height="1" fill="#e05a4a"></rect><rect x="6" y="2" width="3" height="1" fill="#e05a4a"></rect><rect x="0" y="3" width="10" height="3" fill="#e05a4a"></rect><rect x="1" y="6" width="8" height="1" fill="#e05a4a"></rect><rect x="2" y="7" width="6" height="1" fill="#e05a4a"></rect><rect x="3" y="8" width="4" height="1" fill="#e05a4a"></rect><rect x="4" y="9" width="2" height="1" fill="#e05a4a"></rect></svg></sc-if>
 <sc-if value="{{tg.card}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#2f7d6d"></rect><rect x="1" y="7" width="10" height="1" fill="#e8b33a"></rect><rect x="2" y="4" width="2" height="2" fill="#d8c27a"></rect></svg></sc-if>
 <sc-if value="{{tg.note}}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="1" width="6" height="2" fill="#c9d97a"></rect><rect x="4" y="3" width="1" height="5" fill="#c9d97a"></rect><rect x="9" y="3" width="1" height="4" fill="#c9d97a"></rect><rect x="2" y="7" width="3" height="3" fill="#c9d97a"></rect><rect x="7" y="6" width="3" height="3" fill="#c9d97a"></rect></svg></sc-if>
@@ -189,7 +190,7 @@ body{margin:0;background:#0a0a07}
 <!-- Lo que tenés en la mano: aros tenues donde sirve, y uno fuerte cuando estás encima -->
 <sc-for list="{{bagHints}}" as="hn" hint-placeholder-count="0"><div style="position: absolute; left: {{hn.l}}; top: {{hn.t}}; width: {{hn.s}}; height: {{hn.s}}; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(232,179,58,.45); pointer-events: none; z-index: 959"></div></sc-for>
 <sc-if value="{{bTon}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: {{bTL}}; top: {{bTT}}; width: {{bTS}}; height: {{bTS}}; border-radius: 50%; box-shadow: inset 0 0 0 3px #e8b33a, 0 0 14px rgba(232,179,58,.6); pointer-events: none; z-index: 960; overflow: hidden"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{bAcc}}; background: rgba(232,179,58,.45)"></div></div></sc-if>
-<sc-if value="{{bagHeld}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: {{bhL}}; top: {{bhT}}; z-index: 962; pointer-events: none; filter: drop-shadow(2px 2px 0 #070705)"><sc-if value="{{hManta}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="1" width="6" height="2" fill="#24324a"></rect><rect x="2" y="2" width="8" height="8" fill="#3a5a8a"></rect><rect x="0" y="3" width="2" height="7" fill="#3a5a8a"></rect><rect x="10" y="3" width="2" height="7" fill="#2f4c78"></rect><rect x="5" y="2" width="2" height="8" fill="#24324a"></rect><rect x="3" y="5" width="1" height="2" fill="#8ec8f0"></rect><rect x="8" y="5" width="1" height="2" fill="#8ec8f0"></rect><rect x="2" y="10" width="8" height="1" fill="#24324a"></rect></svg></sc-if><sc-if value="{{hCafe}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="0" width="1" height="2" fill="#bdb795"></rect><rect x="6" y="1" width="1" height="2" fill="#bdb795"></rect><rect x="2" y="3" width="7" height="1" fill="#f4f0dc"></rect><rect x="2" y="4" width="7" height="6" fill="#c9a26a"></rect><rect x="2" y="6" width="7" height="1" fill="#7a5a3a"></rect><rect x="9" y="5" width="2" height="1" fill="#c9a26a"></rect><rect x="10" y="6" width="1" height="2" fill="#c9a26a"></rect><rect x="9" y="8" width="2" height="1" fill="#c9a26a"></rect></svg></sc-if><sc-if value="{{hFood}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="4" fill="#e0a24a"></rect><rect x="8" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="1" fill="#f0c070"></rect><rect x="3" y="8" width="6" height="1" fill="#a86a2a"></rect><rect x="5" y="5" width="1" height="2" fill="#a86a2a"></rect></svg></sc-if><sc-if value="{{hWater}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="2" fill="#3bb3e6"></rect><rect x="4" y="2" width="4" height="1" fill="#8ec8f0"></rect><rect x="3" y="3" width="6" height="8" fill="#8ec8f0"></rect><rect x="4" y="5" width="4" height="4" fill="#3b8fd0"></rect><rect x="3" y="11" width="6" height="1" fill="#5a7aa0"></rect></svg></sc-if><sc-if value="{{hCandy}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="4" width="4" height="4" fill="#e05a4a"></rect><rect x="5" y="5" width="2" height="2" fill="#f4f0dc"></rect><rect x="2" y="4" width="2" height="1" fill="#f2c200"></rect><rect x="1" y="3" width="1" height="3" fill="#f2c200"></rect><rect x="8" y="7" width="2" height="1" fill="#f2c200"></rect><rect x="10" y="6" width="1" height="3" fill="#f2c200"></rect></svg></sc-if><sc-if value="{{hDni}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#d8d0b0"></rect><rect x="2" y="4" width="3" height="4" fill="#7d7a62"></rect><rect x="6" y="5" width="4" height="1" fill="#7d7a62"></rect><rect x="6" y="7" width="3" height="1" fill="#7d7a62"></rect></svg></sc-if><sc-if value="{{hSube}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#2f7d6d"></rect><rect x="1" y="3" width="10" height="1" fill="#24645a"></rect><rect x="1" y="7" width="10" height="1" fill="#e8b33a"></rect><rect x="2" y="4" width="2" height="2" fill="#d8c27a"></rect></svg></sc-if><sc-if value="{{hCoins}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="5" width="6" height="6" fill="#b88a20"></rect><rect x="2" y="6" width="4" height="4" fill="#e8b33a"></rect><rect x="5" y="2" width="6" height="6" fill="#b88a20"></rect><rect x="6" y="3" width="4" height="4" fill="#e8b33a"></rect><rect x="7" y="4" width="2" height="2" fill="#b88a20"></rect></svg></sc-if><sc-if value="{{hBill}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="3" width="12" height="6" fill="#3a6a4a"></rect><rect x="1" y="4" width="10" height="4" fill="#7fb48a"></rect><rect x="5" y="5" width="2" height="2" fill="#3a6a4a"></rect><rect x="2" y="5" width="1" height="2" fill="#3a6a4a"></rect><rect x="9" y="5" width="1" height="2" fill="#3a6a4a"></rect></svg></sc-if></div></sc-if>
+<sc-if value="{{bagHeld}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: {{bhL}}; top: {{bhT}}; z-index: 962; pointer-events: none; filter: drop-shadow(2px 2px 0 #070705)"><sc-if value="{{hManta}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="2" width="10" height="8" fill="#b8322a"></rect><rect x="1" y="2" width="10" height="1" fill="#d8574a"></rect><rect x="1" y="4" width="10" height="1" fill="#e8b33a"></rect><rect x="1" y="7" width="10" height="1" fill="#e8b33a"></rect><rect x="4" y="2" width="1" height="8" fill="#7a1e18"></rect><rect x="8" y="2" width="1" height="8" fill="#7a1e18"></rect><rect x="1" y="6" width="10" height="1" fill="#7a1e18"></rect><rect x="1" y="10" width="1" height="1" fill="#e6dfc0"></rect><rect x="3" y="10" width="1" height="1" fill="#e6dfc0"></rect><rect x="5" y="10" width="1" height="1" fill="#e6dfc0"></rect><rect x="7" y="10" width="1" height="1" fill="#e6dfc0"></rect><rect x="9" y="10" width="1" height="1" fill="#e6dfc0"></rect></svg></sc-if><sc-if value="{{hCafe}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="0" width="1" height="2" fill="#bdb795"></rect><rect x="6" y="1" width="1" height="2" fill="#bdb795"></rect><rect x="2" y="3" width="7" height="1" fill="#f4f0dc"></rect><rect x="2" y="4" width="7" height="6" fill="#c9a26a"></rect><rect x="2" y="6" width="7" height="1" fill="#7a5a3a"></rect><rect x="9" y="5" width="2" height="1" fill="#c9a26a"></rect><rect x="10" y="6" width="1" height="2" fill="#c9a26a"></rect><rect x="9" y="8" width="2" height="1" fill="#c9a26a"></rect></svg></sc-if><sc-if value="{{hFood}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="4" fill="#e0a24a"></rect><rect x="8" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="1" fill="#f0c070"></rect><rect x="3" y="8" width="6" height="1" fill="#a86a2a"></rect><rect x="5" y="5" width="1" height="2" fill="#a86a2a"></rect></svg></sc-if><sc-if value="{{hWater}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="2" fill="#3bb3e6"></rect><rect x="4" y="2" width="4" height="1" fill="#8ec8f0"></rect><rect x="3" y="3" width="6" height="8" fill="#8ec8f0"></rect><rect x="4" y="5" width="4" height="4" fill="#3b8fd0"></rect><rect x="3" y="11" width="6" height="1" fill="#5a7aa0"></rect></svg></sc-if><sc-if value="{{hCandy}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="4" width="4" height="4" fill="#e05a4a"></rect><rect x="5" y="5" width="2" height="2" fill="#f4f0dc"></rect><rect x="2" y="4" width="2" height="1" fill="#f2c200"></rect><rect x="1" y="3" width="1" height="3" fill="#f2c200"></rect><rect x="8" y="7" width="2" height="1" fill="#f2c200"></rect><rect x="10" y="6" width="1" height="3" fill="#f2c200"></rect></svg></sc-if><sc-if value="{{hDni}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#d8d0b0"></rect><rect x="2" y="4" width="3" height="4" fill="#7d7a62"></rect><rect x="6" y="5" width="4" height="1" fill="#7d7a62"></rect><rect x="6" y="7" width="3" height="1" fill="#7d7a62"></rect></svg></sc-if><sc-if value="{{hSube}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#2f7d6d"></rect><rect x="1" y="3" width="10" height="1" fill="#24645a"></rect><rect x="1" y="7" width="10" height="1" fill="#e8b33a"></rect><rect x="2" y="4" width="2" height="2" fill="#d8c27a"></rect></svg></sc-if><sc-if value="{{hCoins}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="5" width="6" height="6" fill="#b88a20"></rect><rect x="2" y="6" width="4" height="4" fill="#e8b33a"></rect><rect x="5" y="2" width="6" height="6" fill="#b88a20"></rect><rect x="6" y="3" width="4" height="4" fill="#e8b33a"></rect><rect x="7" y="4" width="2" height="2" fill="#b88a20"></rect></svg></sc-if><sc-if value="{{hBill}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="3" width="12" height="6" fill="#3a6a4a"></rect><rect x="1" y="4" width="10" height="4" fill="#7fb48a"></rect><rect x="5" y="5" width="2" height="2" fill="#3a6a4a"></rect><rect x="2" y="5" width="1" height="2" fill="#3a6a4a"></rect><rect x="9" y="5" width="1" height="2" fill="#3a6a4a"></rect></svg></sc-if></div></sc-if>
 <!-- El cuadro de quien filma, marcado en el piso: si te parás adentro, te ve a vos y baja el celular -->
 <sc-if value="{{frameOn}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: {{frL}}; top: {{frT}}; width: {{frW}}; height: {{frH}}; clip-path: {{frPoly}}; background: rgba(142,200,240,{{frOp}}); box-shadow: inset 0 0 0 2px rgba(142,200,240,.5); pointer-events: none; z-index: 300"></div></sc-if>
 <!-- La pantalla del celular: lo único en alta definición -->
@@ -477,7 +478,20 @@ body{margin:0;background:#0a0a07}
 <div style="position: absolute; left: 0; right: 0; top: 60px; height: 8px; background: #24324a"></div>
 </div>
 <!-- Lo que llevás en la mano: el café -->
-<sc-if value="{{carryOn}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" style="position: absolute; left: {{carryL}}; top: {{carryT}}; z-index: {{carryZ}}" width="16" height="20" viewBox="0 0 4 5" shape-rendering="crispEdges"><rect x="0" y="0" width="4" height="1" fill="#f4f0dc"></rect><rect x="0" y="1" width="4" height="4" fill="#c9a26a"></rect><rect x="0" y="2" width="4" height="1" fill="#7a5a3a"></rect></svg></sc-if>
+<sc-if value="{{carryOn}}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" style="position: absolute; left: {{carryL}}; top: {{carryT}}; z-index: {{carryZ}}; transform: {{carryRot}}; filter: {{carryGlow}}" width="20" height="25" viewBox="0 0 4 5" shape-rendering="crispEdges"><rect x="0" y="0" width="4" height="1" fill="#f4f0dc"></rect><rect x="0" y="1" width="4" height="4" fill="#c9a26a"></rect><rect x="0" y="2" width="4" height="1" fill="#7a5a3a"></rect></svg></sc-if>
+<!-- Lo que hace tropezar a alguien -->
+<sc-if value="{{obOn}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: {{obL}}; top: {{obT}}; width: 28px; height: 14px; z-index: {{obZ}}; pointer-events: none">
+<sc-if value="{{obBolsa}}" hint-placeholder-val="{{ false }}"><svg width="28" height="14" viewBox="0 0 14 7" shape-rendering="crispEdges"><rect x="2" y="2" width="10" height="5" fill="#e6dfc0"></rect><rect x="2" y="2" width="10" height="1" fill="#14130f"></rect><rect x="4" y="0" width="1" height="2" fill="#14130f"></rect><rect x="9" y="0" width="1" height="2" fill="#14130f"></rect><rect x="5" y="4" width="4" height="1" fill="#e05a4a"></rect></svg></sc-if>
+<sc-if value="{{obCharco}}" hint-placeholder-val="{{ false }}"><svg width="28" height="14" viewBox="0 0 14 7" shape-rendering="crispEdges"><rect x="1" y="2" width="12" height="4" fill="#5a7a9a"></rect><rect x="3" y="1" width="8" height="1" fill="#5a7a9a"></rect><rect x="4" y="3" width="3" height="1" fill="#cfe6f4"></rect></svg></sc-if>
+<sc-if value="{{obCable}}" hint-placeholder-val="{{ false }}"><svg width="28" height="14" viewBox="0 0 14 7" shape-rendering="crispEdges"><rect x="0" y="4" width="4" height="1" fill="#14130f"></rect><rect x="4" y="3" width="3" height="1" fill="#14130f"></rect><rect x="7" y="4" width="3" height="1" fill="#14130f"></rect><rect x="10" y="5" width="4" height="1" fill="#14130f"></rect><rect x="12" y="4" width="2" height="1" fill="#e8b33a"></rect></svg></sc-if>
+</div></sc-if>
+<!-- Arriba de la escalera: el descanso y la puerta al pasillo de arriba -->
+<div aria-hidden="true" style="position: absolute; left: 6360px; top: 150px; width: 150px; height: 132px; z-index: 250; pointer-events: none">
+<div style="position: absolute; left: 0; top: 124px; width: 150px; height: 8px; background: #929488; box-shadow: inset 0 2px 0 #b2b4a8, 0 3px 0 #3b3d2c"></div>
+<div style="position: absolute; left: 56px; top: 30px; width: 70px; height: 94px; background: #0b0c09; box-shadow: 0 0 0 5px #55574a, 0 0 0 8px #2a2c22"></div>
+<div style="position: absolute; left: 62px; top: 36px; width: 58px; height: 88px; background: linear-gradient(180deg, #1a1c16, #0b0c09)"></div>
+<div style="position: absolute; left: 66px; top: 0; width: 50px; height: 22px; background: #14150f; box-shadow: 0 0 0 3px #3b3d2c; display: flex; align-items: center; justify-content: center; gap: 4px"><svg width="14" height="14" viewBox="0 0 7 7" shape-rendering="crispEdges"><rect x="3" y="0" width="1" height="7" fill="#e6dfc0"></rect><rect x="2" y="1" width="3" height="1" fill="#e6dfc0"></rect><rect x="1" y="2" width="5" height="1" fill="#e6dfc0"></rect></svg><div style="width: 16px; height: 16px; border-radius: 50%; background: #f2c200; font-family: 'Silkscreen', monospace; font-size: 10px; font-weight: 700; color: #10110c; display: flex; align-items: center; justify-content: center">H</div></div>
+</div>
 <!-- Escalera junto al ascensor roto -->
 <sc-if value="{{stairsDrawn}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 6236px; top: 278px; width: 164px; height: 92px; z-index: 290; pointer-events: none">
 <div style="position: absolute; left: 0; top: 74px; width: 164px; height: 18px; background: #6a6c5c; box-shadow: inset 0 3px 0 #8a8c7a"></div>
@@ -489,6 +503,7 @@ body{margin:0;background:#0a0a07}
 </div></sc-if>
 <!-- Subir entre varios: ella cuenta con la mano, y tu mano va a la par de las demás -->
 <sc-if value="{{stairsOn}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 1010px; top: 560px; display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 963; pointer-events: none"><span class="key" style="width: 56px; height: 46px; font-size: 24px">&#9650;</span><svg width="40" height="40" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="3" y="5" width="6" height="6" fill="#d9a77a"></rect><rect x="3" y="2" width="1" height="3" fill="#d9a77a"></rect><rect x="5" y="1" width="1" height="4" fill="#d9a77a"></rect><rect x="7" y="2" width="1" height="3" fill="#d9a77a"></rect><rect x="9" y="5" width="2" height="1" fill="#d9a77a"></rect></svg></div>
 <div aria-hidden="true" style="position: absolute; left: {{stCL}}; top: {{stCT}}; display: flex; gap: 5px; z-index: 963; pointer-events: none"><sc-for list="{{stCount}}" as="cn" hint-placeholder-count="3"><div style="width: 10px; height: 10px; background: {{cn.bg}}; box-shadow: 0 0 0 2px #070705"></div></sc-for></div>
 <div role="img" aria-label="Medidor: llevá tu mano a la altura de las demás" style="position: absolute; left: {{stL}}; top: 222px; width: 22px; height: 156px; background: rgba(14,15,10,.88); box-shadow: 0 0 0 3px #bdb795, 0 0 0 5px #070705; z-index: 963; pointer-events: none"><div style="position: absolute; left: 0; right: 0; top: 37px; height: 2px; background: #55574a"></div><div style="position: absolute; left: 0; right: 0; top: 76px; height: 2px; background: #55574a"></div><div style="position: absolute; left: 0; right: 0; top: 115px; height: 2px; background: #55574a"></div>
 <div style="position: absolute; left: -8px; top: {{stTeam}}; margin-top: -224px; width: 38px; height: 6px; background: #e8b33a; box-shadow: 0 0 8px #e8b33a"></div>
@@ -510,7 +525,8 @@ body{margin:0;background:#0a0a07}
 <sc-if value="{{showBubble}}" hint-placeholder-val="{{ false }}">
 <div class="float" style="position: absolute; left: {{bL}}; top: {{bT}}; pointer-events: none; z-index: 960">
 <div style="display: flex; flex-direction: column; align-items: center; transform: scale({{bS}}); transform-origin: 50% 100%; opacity: {{bOp}}; transition: transform .2s ease-out, opacity .2s">
-<div style="position: relative; width: 52px; height: 52px; background: #14150f; box-shadow: 0 0 0 3px {{bRing}}, 0 0 0 6px #070705, 0 0 20px rgba(232,179,58,{{bGlow}}); display: flex; align-items: center; justify-content: center">
+<div style="position: relative; width: 56px; height: 52px; border-radius: 22px; background: #14150f; box-shadow: 0 0 0 3px {{bRing}}, 0 0 0 6px #070705, 0 0 20px rgba(232,179,58,{{bGlow}}); display: flex; align-items: center; justify-content: center">
+<div aria-hidden="true" style="position: absolute; left: 22px; top: 62px; width: 12px; height: 12px; border-radius: 50%; background: #14150f; box-shadow: 0 0 0 3px {{bRing}}"></div><div aria-hidden="true" style="position: absolute; left: 30px; top: 82px; width: 7px; height: 7px; border-radius: 50%; background: #14150f; box-shadow: 0 0 0 2px {{bRing}}"></div>
 <div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{holdPct}}; background: rgba(232,179,58,.55)"></div>
 <span style="position: absolute; left: 66px; top: 2px; white-space: nowrap; font-size: 24px; line-height: 1; color: #e05a4a; text-shadow: 2px 2px 0 #070705">{{costGhost}}</span>
 <sc-if value="{{teachOn}}" hint-placeholder-val="{{ false }}"><div class="blink" style="position: absolute; left: 66px; top: 30px; display: flex; align-items: flex-end; gap: 8px"><div style="width: 56px; height: 20px; background: #e6dfc0; box-shadow: 0 0 0 2px #070705; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; box-sizing: border-box"><div style="width: 34px; height: 3px; background: #10110c"></div></div><svg aria-hidden="true" width="18" height="24" viewBox="0 0 8 11" shape-rendering="crispEdges"><rect x="0" y="0" width="8" height="11" fill="#070705"></rect><rect x="1" y="1" width="6" height="9" fill="#e6dfc0"></rect><rect x="1" y="1" width="3" height="4" fill="#e8b33a"></rect><rect x="4" y="1" width="1" height="4" fill="#070705"></rect></svg></div></sc-if>
@@ -546,7 +562,7 @@ body{margin:0;background:#0a0a07}
 <div style="position: absolute; inset: 0; background: radial-gradient(circle at {{flashAt}}, rgba(255,206,110,.55), rgba(255,206,110,0) 55%); opacity: {{warmOp}}; pointer-events: none; z-index: 931; mix-blend-mode: screen"></div>
 <div style="position: absolute; inset: 0; background: rgba(120,120,116,.5); opacity: {{grayOp}}; pointer-events: none; z-index: 931; mix-blend-mode: saturation"></div>
 
-<sc-if value="{{scanlines}}" hint-placeholder-val="{{ true }}"><div class="scan" style="position: absolute; inset: 0; z-index: 990"></div></sc-if>
+<sc-if value="{{scanlines}}" hint-placeholder-val="{{ true }}"><div class="scan" style="position: absolute; inset: 0; z-index: 990; left: 6px; top: -4px"></div></sc-if>
 <sc-if value="{{ffOn}}" hint-placeholder-val="{{ false }}"><div class="vhs" style="position: absolute; inset: 0; background-color: rgba(30,40,60,.18); pointer-events: none; z-index: 991"></div></sc-if>
 
 <!-- HUD: lo que falta para que salga el tren de la H y cuánto falta para el andén -->
@@ -556,30 +572,22 @@ body{margin:0;background:#0a0a07}
 <svg role="img" aria-label="Lo que falta para que salga el tren de la H" width="34" height="34" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="2" y="1" width="8" height="8" fill="#bdb795"></rect><rect x="3" y="2" width="6" height="3" fill="#1d1e18"></rect><rect x="3" y="6" width="2" height="2" fill="#f2c200"></rect><rect x="7" y="6" width="2" height="2" fill="#f2c200"></rect><rect x="2" y="5" width="8" height="1" fill="#f2c200"></rect><rect x="3" y="9" width="1" height="2" fill="#bdb795"></rect><rect x="8" y="9" width="1" height="2" fill="#bdb795"></rect><rect x="1" y="11" width="10" height="1" fill="#55574a"></rect></svg>
 <span class="{{clockCls}}" style="font-size: 48px; line-height: .8; color: {{timerColor}}; display: inline-block">{{clock}}</span>
 <sc-if value="{{ffOn}}" hint-placeholder-val="{{ false }}"><span class="blink" style="font-size: 30px; line-height: .8; color: #e05a4a">{{costTxt}}</span></sc-if>
+<sc-if value="{{clkStill}}" hint-placeholder-val="{{ false }}"><svg role="img" aria-label="Caminar no descuenta tiempo" width="22" height="22" viewBox="0 0 6 6" shape-rendering="crispEdges"><rect x="1" y="1" width="1" height="4" fill="#bdb795"></rect><rect x="4" y="1" width="1" height="4" fill="#bdb795"></rect></svg></sc-if>
 </div>
 <div role="img" aria-label="{{routeLabel}}" style="display: flex; align-items: center; gap: 10px">
 <div style="width: 26px; height: 26px; border-radius: 50%; background: #3bb3e6; display: flex; align-items: center; justify-content: center; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 13px; color: #10110c; box-shadow: 0 0 0 3px #070705">A</div>
 <div style="position: relative; width: 230px; height: 26px">
 <div style="position: absolute; left: 0; right: 0; top: 11px; height: 4px; background: #2c2d21"></div>
 <div style="position: absolute; left: 0; width: {{routePct}}; top: 11px; height: 4px; background: #e6dfc0"></div>
-<svg role="img" aria-label="Molinetes" style="position: absolute; left: 158px; top: 4px" width="14" height="18" viewBox="0 0 7 9" shape-rendering="crispEdges"><rect x="0" y="2" width="2" height="7" fill="#b8bab4"></rect><rect x="5" y="2" width="2" height="7" fill="#b8bab4"></rect><rect x="2" y="4" width="3" height="1" fill="#e05a4a"></rect><rect x="0" y="1" width="2" height="1" fill="#7fd18a"></rect><rect x="5" y="1" width="2" height="1" fill="#7fd18a"></rect></svg>
+
 <div style="position: absolute; left: {{routePos}}; top: 3px; width: 12px; height: 20px; margin-left: -6px; background: #3b70bc; box-shadow: 0 0 0 2px #070705, 0 0 0 4px #e6dfc0"></div>
 </div>
 <div style="width: 26px; height: 26px; border-radius: 50%; background: #f2c200; display: flex; align-items: center; justify-content: center; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 13px; color: #10110c; box-shadow: 0 0 0 3px #070705">H</div>
-<span style="font-size: 24px; line-height: 1; color: #bdb795; min-width: 64px">{{meters}}</span>
 </div>
 <div style="display: flex; align-items: center; gap: 16px; zoom: 1.5; padding-top: 4px">
 <div class="{{msgCls}}" role="img" aria-label="{{msgLabel}}" style="position: relative; width: 22px; height: 32px; background: #1d1e18; box-shadow: 0 0 0 2px #070705, 0 0 0 4px #55574a; border-radius: 4px">
 <div style="position: absolute; left: 3px; top: 4px; right: 3px; bottom: 6px; background: {{msgScreen}}"></div>
 <sc-if value="{{msgOn}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 12px; top: -10px; min-width: 20px; height: 20px; padding: 0 4px; box-sizing: border-box; border-radius: 10px; background: #e05a4a; box-shadow: 0 0 0 2px #070705; display: flex; align-items: center; justify-content: center; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 10px; color: #f4f0dc">{{msgN}}</div></sc-if>
-</div>
-<div class="{{battCls}}" role="img" aria-label="{{battLabel}}" style="display: flex; align-items: center; gap: 6px">
-<div style="position: relative; width: 30px; height: 16px; box-shadow: inset 0 0 0 2px #bdb795"><div style="position: absolute; left: 4px; top: 4px; bottom: 4px; width: {{battW}}; background: {{battC}}"></div><div style="position: absolute; right: -5px; top: 5px; width: 3px; height: 6px; background: #bdb795"></div></div>
-<span style="font-size: 22px; line-height: 1; color: {{battC}}">{{battTxt}}</span>
-</div>
-<div class="{{presCls}}" role="img" aria-label="{{presLabel}}" style="display: flex; align-items: center; gap: 8px">
-<div style="position: relative; width: 22px; height: 24px; display: flex; align-items: flex-end; justify-content: center"><svg aria-hidden="true" style="position: absolute; left: 0; top: 0" width="22" height="24" viewBox="0 0 11 12" shape-rendering="crispEdges"><rect x="2" y="0" width="3" height="4" fill="#3b70bc"></rect><rect x="6" y="0" width="3" height="4" fill="#e05a4a"></rect><rect x="2" y="4" width="7" height="7" fill="#070705"></rect><rect x="3" y="5" width="5" height="5" fill="{{presC}}"></rect><rect x="5" y="6" width="1" height="3" fill="#070705"></rect></svg><sc-if value="{{presLost}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: -4px; right: -4px; top: 9px; height: 4px; background: #e05a4a; transform: rotate(-40deg); box-shadow: 0 0 0 1px #070705"></div></sc-if></div>
-<div style="width: 76px; height: 8px; background: #2c2d21; box-shadow: 0 0 0 2px #070705"><div style="width: {{presW}}; height: 8px; background: {{presC}}"></div></div>
 </div>
 </div>
 </div>
@@ -649,24 +657,39 @@ body{margin:0;background:#0a0a07}
 <sc-if value="{{bagIsWallet}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 400px; top: {{bagBgT}}; opacity: {{bagOp}}; width: 480px; height: 124px; background: #2a2a22; box-shadow: 0 0 0 4px #14130f, 0 0 0 7px #070705; z-index: 964"><div style="position: absolute; left: 0; right: 0; top: 0; height: 12px; background: #3a3a2e"></div></div></sc-if>
 <sc-for list="{{bagSlots}}" as="sl" hint-placeholder-count="3"><div role="img" aria-label="Algo que llevás" style="position: absolute; left: {{sl.l}}; top: {{bagSlT}}; width: 68px; height: 68px; background: rgba(7,7,5,.55); box-shadow: inset 0 0 0 2px rgba(240,236,220,.15); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; opacity: {{sl.op}}; z-index: 966; cursor: grab">
 <sc-if value="{{sl.sel}}" hint-placeholder-val="{{ false }}"><div class="blink" style="position: absolute; inset: -3px; box-shadow: 0 0 0 3px #e8b33a"></div></sc-if>
-<sc-if value="{{sl.manta}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="1" width="6" height="2" fill="#24324a"></rect><rect x="2" y="2" width="8" height="8" fill="#3a5a8a"></rect><rect x="0" y="3" width="2" height="7" fill="#3a5a8a"></rect><rect x="10" y="3" width="2" height="7" fill="#2f4c78"></rect><rect x="5" y="2" width="2" height="8" fill="#24324a"></rect><rect x="3" y="5" width="1" height="2" fill="#8ec8f0"></rect><rect x="8" y="5" width="1" height="2" fill="#8ec8f0"></rect><rect x="2" y="10" width="8" height="1" fill="#24324a"></rect></svg></sc-if><sc-if value="{{sl.cafe}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="0" width="1" height="2" fill="#bdb795"></rect><rect x="6" y="1" width="1" height="2" fill="#bdb795"></rect><rect x="2" y="3" width="7" height="1" fill="#f4f0dc"></rect><rect x="2" y="4" width="7" height="6" fill="#c9a26a"></rect><rect x="2" y="6" width="7" height="1" fill="#7a5a3a"></rect><rect x="9" y="5" width="2" height="1" fill="#c9a26a"></rect><rect x="10" y="6" width="1" height="2" fill="#c9a26a"></rect><rect x="9" y="8" width="2" height="1" fill="#c9a26a"></rect></svg></sc-if><sc-if value="{{sl.food}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="4" fill="#e0a24a"></rect><rect x="8" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="1" fill="#f0c070"></rect><rect x="3" y="8" width="6" height="1" fill="#a86a2a"></rect><rect x="5" y="5" width="1" height="2" fill="#a86a2a"></rect></svg></sc-if><sc-if value="{{sl.water}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="2" fill="#3bb3e6"></rect><rect x="4" y="2" width="4" height="1" fill="#8ec8f0"></rect><rect x="3" y="3" width="6" height="8" fill="#8ec8f0"></rect><rect x="4" y="5" width="4" height="4" fill="#3b8fd0"></rect><rect x="3" y="11" width="6" height="1" fill="#5a7aa0"></rect></svg></sc-if><sc-if value="{{sl.candy}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="4" width="4" height="4" fill="#e05a4a"></rect><rect x="5" y="5" width="2" height="2" fill="#f4f0dc"></rect><rect x="2" y="4" width="2" height="1" fill="#f2c200"></rect><rect x="1" y="3" width="1" height="3" fill="#f2c200"></rect><rect x="8" y="7" width="2" height="1" fill="#f2c200"></rect><rect x="10" y="6" width="1" height="3" fill="#f2c200"></rect></svg></sc-if><sc-if value="{{sl.dni}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#d8d0b0"></rect><rect x="2" y="4" width="3" height="4" fill="#7d7a62"></rect><rect x="6" y="5" width="4" height="1" fill="#7d7a62"></rect><rect x="6" y="7" width="3" height="1" fill="#7d7a62"></rect></svg></sc-if><sc-if value="{{sl.sube}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#2f7d6d"></rect><rect x="1" y="3" width="10" height="1" fill="#24645a"></rect><rect x="1" y="7" width="10" height="1" fill="#e8b33a"></rect><rect x="2" y="4" width="2" height="2" fill="#d8c27a"></rect></svg></sc-if><sc-if value="{{sl.coins}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="5" width="6" height="6" fill="#b88a20"></rect><rect x="2" y="6" width="4" height="4" fill="#e8b33a"></rect><rect x="5" y="2" width="6" height="6" fill="#b88a20"></rect><rect x="6" y="3" width="4" height="4" fill="#e8b33a"></rect><rect x="7" y="4" width="2" height="2" fill="#b88a20"></rect></svg></sc-if><sc-if value="{{sl.bill}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="3" width="12" height="6" fill="#3a6a4a"></rect><rect x="1" y="4" width="10" height="4" fill="#7fb48a"></rect><rect x="5" y="5" width="2" height="2" fill="#3a6a4a"></rect><rect x="2" y="5" width="1" height="2" fill="#3a6a4a"></rect><rect x="9" y="5" width="1" height="2" fill="#3a6a4a"></rect></svg></sc-if>
+<sc-if value="{{sl.manta}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="2" width="10" height="8" fill="#b8322a"></rect><rect x="1" y="2" width="10" height="1" fill="#d8574a"></rect><rect x="1" y="4" width="10" height="1" fill="#e8b33a"></rect><rect x="1" y="7" width="10" height="1" fill="#e8b33a"></rect><rect x="4" y="2" width="1" height="8" fill="#7a1e18"></rect><rect x="8" y="2" width="1" height="8" fill="#7a1e18"></rect><rect x="1" y="6" width="10" height="1" fill="#7a1e18"></rect><rect x="1" y="10" width="1" height="1" fill="#e6dfc0"></rect><rect x="3" y="10" width="1" height="1" fill="#e6dfc0"></rect><rect x="5" y="10" width="1" height="1" fill="#e6dfc0"></rect><rect x="7" y="10" width="1" height="1" fill="#e6dfc0"></rect><rect x="9" y="10" width="1" height="1" fill="#e6dfc0"></rect></svg></sc-if><sc-if value="{{sl.cafe}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="0" width="1" height="2" fill="#bdb795"></rect><rect x="6" y="1" width="1" height="2" fill="#bdb795"></rect><rect x="2" y="3" width="7" height="1" fill="#f4f0dc"></rect><rect x="2" y="4" width="7" height="6" fill="#c9a26a"></rect><rect x="2" y="6" width="7" height="1" fill="#7a5a3a"></rect><rect x="9" y="5" width="2" height="1" fill="#c9a26a"></rect><rect x="10" y="6" width="1" height="2" fill="#c9a26a"></rect><rect x="9" y="8" width="2" height="1" fill="#c9a26a"></rect></svg></sc-if><sc-if value="{{sl.food}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="4" fill="#e0a24a"></rect><rect x="8" y="5" width="2" height="3" fill="#c98a3a"></rect><rect x="4" y="4" width="4" height="1" fill="#f0c070"></rect><rect x="3" y="8" width="6" height="1" fill="#a86a2a"></rect><rect x="5" y="5" width="1" height="2" fill="#a86a2a"></rect></svg></sc-if><sc-if value="{{sl.water}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="2" fill="#3bb3e6"></rect><rect x="4" y="2" width="4" height="1" fill="#8ec8f0"></rect><rect x="3" y="3" width="6" height="8" fill="#8ec8f0"></rect><rect x="4" y="5" width="4" height="4" fill="#3b8fd0"></rect><rect x="3" y="11" width="6" height="1" fill="#5a7aa0"></rect></svg></sc-if><sc-if value="{{sl.candy}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="4" width="4" height="4" fill="#e05a4a"></rect><rect x="5" y="5" width="2" height="2" fill="#f4f0dc"></rect><rect x="2" y="4" width="2" height="1" fill="#f2c200"></rect><rect x="1" y="3" width="1" height="3" fill="#f2c200"></rect><rect x="8" y="7" width="2" height="1" fill="#f2c200"></rect><rect x="10" y="6" width="1" height="3" fill="#f2c200"></rect></svg></sc-if><sc-if value="{{sl.dni}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#d8d0b0"></rect><rect x="2" y="4" width="3" height="4" fill="#7d7a62"></rect><rect x="6" y="5" width="4" height="1" fill="#7d7a62"></rect><rect x="6" y="7" width="3" height="1" fill="#7d7a62"></rect></svg></sc-if><sc-if value="{{sl.sube}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#2f7d6d"></rect><rect x="1" y="3" width="10" height="1" fill="#24645a"></rect><rect x="1" y="7" width="10" height="1" fill="#e8b33a"></rect><rect x="2" y="4" width="2" height="2" fill="#d8c27a"></rect></svg></sc-if><sc-if value="{{sl.coins}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="5" width="6" height="6" fill="#b88a20"></rect><rect x="2" y="6" width="4" height="4" fill="#e8b33a"></rect><rect x="5" y="2" width="6" height="6" fill="#b88a20"></rect><rect x="6" y="3" width="4" height="4" fill="#e8b33a"></rect><rect x="7" y="4" width="2" height="2" fill="#b88a20"></rect></svg></sc-if><sc-if value="{{sl.bill}}" hint-placeholder-val="{{ false }}"><svg width="44" height="44" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="0" y="3" width="12" height="6" fill="#3a6a4a"></rect><rect x="1" y="4" width="10" height="4" fill="#7fb48a"></rect><rect x="5" y="5" width="2" height="2" fill="#3a6a4a"></rect><rect x="2" y="5" width="1" height="2" fill="#3a6a4a"></rect><rect x="9" y="5" width="1" height="2" fill="#3a6a4a"></rect></svg></sc-if>
 <sc-if value="{{sl.sube}}" hint-placeholder-val="{{ false }}"><div style="width: 40px; height: 5px; background: #14130f"><div style="width: {{sl.subeW}}; height: 5px; background: #7fd18a"></div></div></sc-if>
 <span style="position: absolute; right: 4px; bottom: 2px; font-family: 'VT323', monospace; font-size: 20px; color: #f4f0dc; text-shadow: 1px 1px 0 #070705">{{sl.n}}</span>
 </div></sc-for>
 <sc-if value="{{bagKeysOn}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 914px; top: {{bagKT}}; display: flex; gap: 6px; align-items: center; z-index: 966; pointer-events: none"><span class="key">&#9664;</span><span class="key">&#9654;</span><span class="key" style="min-width: 40px">&#9251;</span></div></sc-if>
 </sc-if>
 
+<!-- Llevás un café en la mano: cuántos golpes aguanta -->
+<sc-if value="{{cupHud}}" hint-placeholder-val="{{ false }}"><div role="img" aria-label="Llevás un café en la mano. Si te chocan se derrama: {{cupLeft}}" style="position: absolute; left: 20px; top: 270px; z-index: 990; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 10px; background: #14150f; box-shadow: 0 0 0 3px #e8b33a, 0 0 0 6px #070705; transform: {{cupShake}}"><svg width="32" height="40" viewBox="0 0 4 5" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="4" height="1" fill="#f4f0dc"></rect><rect x="0" y="1" width="4" height="4" fill="#c9a26a"></rect><rect x="0" y="2" width="4" height="1" fill="#7a5a3a"></rect></svg><span style="font-family: 'VT323', monospace; font-size: 30px; line-height: 1; color: #c9a26a; letter-spacing: 3px">{{cupLeft}}</span></div></sc-if>
 <!-- Puesto o intercomunicador: elegir, pagar, esperar -->
 <sc-if value="{{menuOn}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 330px; top: 170px; width: 620px; height: 280px; background: #14150f; box-shadow: 0 0 0 4px #3b3d2c, 0 0 0 7px #070705, 0 16px 34px rgba(0,0,0,.55); z-index: 970; transform: translateX({{menuShake}}); pointer-events: none">
-<div style="position: absolute; left: 18px; top: 14px; font-size: 30px; line-height: 1">{{menuHead}}</div>
+<svg aria-hidden="true" style="position: absolute; left: 18px; top: 12px" width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges"><sc-for list="{{menuHead}}" as="r" hint-placeholder-count="3"><rect x="{{r.x}}" y="{{r.y}}" width="{{r.w}}" height="{{r.h}}" fill="{{r.c}}"></rect></sc-for></svg>
+<div role="img" aria-label="Cerrar" style="position: absolute; right: -14px; top: -14px; width: 40px; height: 40px; border-radius: 50%; background: #b8322a; box-shadow: 0 0 0 3px #f2ecd6, 0 4px 0 rgba(0,0,0,.4); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M5 5 L19 19 M19 5 L5 19" stroke="#f2ecd6" stroke-width="5" stroke-linecap="round"></path></svg></div>
 <sc-if value="{{menuShowPay}}" hint-placeholder-val="{{ true }}"><div aria-hidden="true" style="position: absolute; right: 20px; top: 22px; display: flex; gap: 10px; align-items: center"><div style="width: 18px; height: 18px; border-radius: 50%; background: {{menuD1}}"></div><div style="width: 28px; height: 3px; background: #3b3d2c"></div><div style="width: 18px; height: 18px; border-radius: 50%; background: {{menuD2}}"></div><div style="width: 28px; height: 3px; background: #3b3d2c"></div><div style="width: 18px; height: 18px; border-radius: 50%; background: {{menuD3}}"></div></div></sc-if>
-<sc-if value="{{menuPay}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 70px; top: 18px; font-size: 24px; line-height: 1">👛</div></sc-if>
+<sc-if value="{{menuShowPay}}" hint-placeholder-val="{{ true }}"><div role="img" aria-label="Plata que tenés" style="position: absolute; left: 70px; top: 16px; display: flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 12 12" shape-rendering="crispEdges"><sc-for list="{{menuPurse}}" as="r" hint-placeholder-count="3"><rect x="{{r.x}}" y="{{r.y}}" width="{{r.w}}" height="{{r.h}}" fill="{{r.c}}"></rect></sc-for></svg><span style="font-family: 'VT323', monospace; font-size: 24px; line-height: 1; color: #e8b33a; letter-spacing: 2px">{{menuWallet}}</span></div></sc-if>
+<sc-if value="{{menuWarn}}" hint-placeholder-val="{{ false }}"><div class="blink" role="img" aria-label="Atención: te estás quedando sin plata" style="position: absolute; left: 70px; top: 52px; display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 12 12" shape-rendering="crispEdges"><sc-for list="{{menuWarnIc}}" as="r" hint-placeholder-count="3"><rect x="{{r.x}}" y="{{r.y}}" width="{{r.w}}" height="{{r.h}}" fill="{{r.c}}"></rect></sc-for></svg><span style="font-family: 'VT323', monospace; font-size: 26px; line-height: 1; color: #e05a4a; letter-spacing: 2px">{{menuWalletAfter}}</span></div></sc-if>
+<sc-if value="{{menuBroke}}" hint-placeholder-val="{{ false }}"><div class="blink" role="img" aria-label="No te alcanza la plata" style="position: absolute; left: 70px; top: 52px; display: flex; gap: 6px; align-items: center"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 12 12" shape-rendering="crispEdges"><sc-for list="{{menuPurse}}" as="r" hint-placeholder-count="3"><rect x="{{r.x}}" y="{{r.y}}" width="{{r.w}}" height="{{r.h}}" fill="{{r.c}}"></rect></sc-for></svg><span style="font-family: 'VT323', monospace; font-size: 30px; line-height: 1; color: #e05a4a">X</span></div></sc-if>
 </div>
-<sc-for list="{{menuOpts}}" as="mo" hint-placeholder-count="3"><div role="img" aria-label="{{mo.lab}}" style="position: absolute; left: {{mo.l}}; top: 262px; width: 120px; height: 140px; background: #1e2018; box-shadow: 0 0 0 4px {{mo.ring}}; opacity: {{mo.op}}; z-index: 972; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; transform: translateX({{menuShake}}); pointer-events: none"><div style="font-size: 54px; line-height: 1; filter: {{mo.f}}">{{mo.ic}}</div><div style="font-family: 'VT323', monospace; font-size: 26px; line-height: 1; color: #e8b33a; letter-spacing: 2px">{{mo.dots}}</div></div></sc-for>
+<sc-for list="{{menuOpts}}" as="mo" hint-placeholder-count="3"><div role="img" aria-label="{{mo.lab}}" style="position: absolute; left: {{mo.l}}; top: 262px; width: 120px; height: 140px; background: #1e2018; box-shadow: 0 0 0 4px {{mo.ring}}; opacity: {{mo.op}}; z-index: 972; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; transform: translateX({{menuShake}}); pointer-events: none"><svg aria-hidden="true" width="60" height="60" viewBox="0 0 12 12" shape-rendering="crispEdges" style="filter: {{mo.f}}"><sc-for list="{{mo.px}}" as="r" hint-placeholder-count="3"><rect x="{{r.x}}" y="{{r.y}}" width="{{r.w}}" height="{{r.h}}" fill="{{r.c}}"></rect></sc-for></svg><div style="font-family: 'VT323', monospace; font-size: 26px; line-height: 1; color: {{mo.col}}; letter-spacing: 2px">{{mo.dots}}</div></div></sc-for>
 <sc-if value="{{menuWait}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 430px; top: 416px; width: 420px; height: 16px; background: #0b0c09; box-shadow: 0 0 0 3px #3b3d2c; z-index: 972"><div style="width: {{menuProg}}; height: 16px; background: #7fd18a"></div></div></sc-if>
 <sc-if value="{{menuSos}}" hint-placeholder-val="{{ false }}"><div class="blink" aria-hidden="true" style="position: absolute; left: 600px; top: 184px; width: 80px; height: 24px; background: #e05a4a; z-index: 972; font-family: 'Silkscreen', monospace; font-size: 14px; color: #f4f0dc; display: flex; align-items: center; justify-content: center">SOS</div></sc-if>
 <div aria-hidden="true" style="position: absolute; left: 470px; top: 466px; display: flex; gap: 8px; align-items: center; z-index: 972; pointer-events: none"><span class="key">&#9664;</span><span class="key">&#9654;</span><span class="key" style="min-width: 40px">&#9251;</span></div>
+</sc-if>
+
+<!-- SUBE: llevar la tarjeta por la línea hasta el lector -->
+<sc-if value="{{swOn}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 330px; top: 330px; width: 620px; height: 270px; background: #14150f; box-shadow: 0 0 0 4px #3b3d2c, 0 0 0 7px #070705, 0 16px 34px rgba(0,0,0,.55); z-index: 968; transform: {{swShake}}"></div>
+<sc-for list="{{swSegs}}" as="ss" hint-placeholder-count="6"><div aria-hidden="true" style="position: absolute; left: {{ss.l}}; top: {{ss.t}}; width: {{ss.w}}; height: {{ss.h}}; margin-top: {{ss.m}}; background: {{ss.c}}; border-radius: 20px; transform-origin: 0 50%; transform: rotate({{ss.r}}); z-index: 969; pointer-events: none"></div></sc-for>
+<sc-for list="{{swDone}}" as="sd" hint-placeholder-count="0"><div aria-hidden="true" style="position: absolute; left: {{sd.l}}; top: {{sd.t}}; width: {{sd.w}}; height: {{sd.h}}; margin-top: {{sd.m}}; background: {{sd.c}}; transform-origin: 0 50%; transform: rotate({{sd.r}}); z-index: 970; pointer-events: none"></div></sc-for>
+<div role="img" aria-label="Lector de la SUBE" style="position: absolute; left: 870px; top: 340px; width: 56px; height: 76px; background: #2a2c22; box-shadow: 0 0 0 3px #070705; z-index: 970"><div style="position: absolute; left: 10px; top: 10px; width: 36px; height: 24px; background: {{swLed}}"></div><div style="position: absolute; left: 14px; top: 44px; width: 28px; height: 20px; border: 3px solid #e8b33a; box-sizing: border-box"></div></div>
+<div role="img" aria-label="Tu tarjeta SUBE: arrastrala por la línea hasta el lector, o usá las flechas" style="position: absolute; left: {{swL}}; top: {{swT}}; width: 52px; height: 34px; background: #2f7d6d; box-shadow: 0 0 0 3px #070705, 0 6px 0 rgba(0,0,0,.4); z-index: 972; transform: {{swGrab}}; pointer-events: none"><div style="position: absolute; left: 0; right: 0; top: 20px; height: 4px; background: #e8b33a"></div><div style="position: absolute; left: 6px; top: 5px; width: 10px; height: 9px; background: #d8c27a"></div></div>
+<div aria-hidden="true" style="position: absolute; left: 350px; top: 560px; display: flex; gap: 8px; z-index: 972"><span class="key">&#9654;</span><span class="key">&#9650;</span><span class="key">&#9660;</span></div>
 </sc-if>
 
 <!-- Bailar con el artista: los pasos caen hasta la línea -->
@@ -687,7 +710,7 @@ body{margin:0;background:#0a0a07}
 <div class="blink" style="position: absolute; left: {{trNextL}}; top: {{trNextT}}; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 3px solid #f4f0dc; border-radius: 50%; box-sizing: border-box"></div>
 <div style="position: absolute; left: 66px; top: 116px; width: 30px; height: 30px; border-radius: 50%; background: #3bb3e6; display: flex; align-items: center; justify-content: center; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 14px; color: #10110c; box-shadow: 0 0 0 3px #070705">A</div>
 <div style="position: absolute; left: 486px; top: 164px; width: 30px; height: 30px; border-radius: 50%; background: #f2c200; display: flex; align-items: center; justify-content: center; font-family: 'Silkscreen', monospace; font-weight: 700; font-size: 14px; color: #10110c; box-shadow: 0 0 0 3px #070705">H</div>
-<sc-for list="{{trDest}}" as="ds" hint-placeholder-count="3"><div style="position: absolute; left: {{ds.l}}; top: {{ds.t}}; width: 44px; height: 44px; background: #0f110d; box-shadow: 0 0 0 3px {{ds.ring}}, 0 0 0 6px #070705; display: flex; align-items: center; justify-content: center; opacity: {{ds.op}}"><sc-if value="{{ds.hosp}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="1" width="10" height="10" fill="#f4f0dc"></rect><rect x="5" y="2" width="2" height="8" fill="#e05a4a"></rect><rect x="2" y="5" width="8" height="2" fill="#e05a4a"></rect></svg></sc-if><sc-if value="{{ds.estadio}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="3" width="10" height="7" fill="#5aa37a"></rect><rect x="2" y="4" width="8" height="5" fill="#7fd18a"></rect><rect x="5" y="4" width="2" height="5" fill="#f4f0dc"></rect><rect x="1" y="2" width="10" height="1" fill="#bdb795"></rect></svg></sc-if><sc-if value="{{ds.obelisco}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="1" fill="#f4f0dc"></rect><rect x="5" y="1" width="2" height="9" fill="#e6dfc0"></rect><rect x="4" y="4" width="4" height="7" fill="#e6dfc0"></rect><rect x="2" y="11" width="8" height="1" fill="#bdb795"></rect></svg></sc-if></div></sc-for>
+<sc-for list="{{trDest}}" as="ds" hint-placeholder-count="3"><div style="position: absolute; left: {{ds.l}}; top: {{ds.t}}; width: 44px; height: 44px; background: #0f110d; box-shadow: 0 0 0 3px {{ds.ring}}, 0 0 0 6px #070705; display: flex; align-items: center; justify-content: center; opacity: {{ds.op}}"><sc-if value="{{ds.hosp}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="1" width="10" height="10" fill="#f4f0dc"></rect><rect x="5" y="2" width="2" height="8" fill="#e05a4a"></rect><rect x="2" y="5" width="8" height="2" fill="#e05a4a"></rect></svg></sc-if><sc-if value="{{ds.estadio}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="4" fill="#bdb795"></rect><rect x="0" y="0" width="3" height="1" fill="#f2c200"></rect><rect x="10" y="0" width="1" height="4" fill="#bdb795"></rect><rect x="9" y="0" width="3" height="1" fill="#f2c200"></rect><rect x="2" y="4" width="8" height="1" fill="#8a8c7a"></rect><rect x="1" y="5" width="10" height="5" fill="#8a8c7a"></rect><rect x="2" y="10" width="8" height="1" fill="#8a8c7a"></rect><rect x="3" y="5" width="6" height="5" fill="#5aa37a"></rect><rect x="2" y="6" width="8" height="3" fill="#5aa37a"></rect><rect x="5" y="6" width="2" height="3" fill="#f4f0dc"></rect><rect x="6" y="5" width="0" height="0" fill="#f4f0dc"></rect></svg></sc-if><sc-if value="{{ds.obelisco}}" hint-placeholder-val="{{ false }}"><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="5" y="0" width="2" height="1" fill="#f4f0dc"></rect><rect x="5" y="1" width="2" height="9" fill="#e6dfc0"></rect><rect x="4" y="4" width="4" height="7" fill="#e6dfc0"></rect><rect x="2" y="11" width="8" height="1" fill="#bdb795"></rect></svg></sc-if></div></sc-for>
 <sc-if value="{{trPick}}" hint-placeholder-val="{{ false }}"><div class="blink" style="position: absolute; left: 20px; top: 16px; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: #14150f; box-shadow: 0 0 0 3px #e8b33a"><div style="position: relative; width: 44px; height: 40px; background: #d8d0b0; overflow: hidden"><div class="spr" style="left: -2px; top: 0; background-position: -0px -1126px"></div></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 6 6" shape-rendering="crispEdges"><rect x="0" y="2" width="4" height="2" fill="#e6dfc0"></rect><rect x="4" y="1" width="1" height="4" fill="#e6dfc0"></rect><rect x="5" y="2" width="1" height="2" fill="#e6dfc0"></rect></svg><svg width="32" height="32" viewBox="0 0 12 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="1" width="10" height="10" fill="#f4f0dc"></rect><rect x="5" y="2" width="2" height="8" fill="#e05a4a"></rect><rect x="2" y="5" width="8" height="2" fill="#e05a4a"></rect></svg></div></sc-if>
 <div style="position: absolute; right: 22px; bottom: 18px; display: flex; align-items: center; gap: 10px">
 <svg aria-hidden="true" width="26" height="36" viewBox="0 0 8 11" shape-rendering="crispEdges"><rect x="0" y="0" width="8" height="11" fill="#070705"></rect><rect x="1" y="1" width="6" height="9" fill="#e6dfc0"></rect><rect x="1" y="1" width="3" height="4" fill="#e8b33a"></rect><rect x="4" y="1" width="1" height="4" fill="#070705"></rect></svg>
@@ -748,7 +771,8 @@ class Component extends DCLogic {
       puerta: 'assets/snd/puerta.mp3', timbre: 'assets/snd/timbre.mp3', tren: 'assets/snd/tren.mp3', ventiladores: 'assets/snd/ventiladores.mp3'
     };
     // avisos del celular a lo largo del recorrido (segundos reales de juego)
-    this.NOTIFS = [[30, 'ask'], [56, 'group'], [84, 'clock'], [112, 'angry'], [145, 'call'], [180, 'angry'], [220, 'call'], [265, 'late']];
+    // los mensajes llegan a medida que avanzás por la estación (no por el tiempo real: caminar no descuenta)
+    this.NOTIFS = [[0.07, 'ask'], [0.17, 'group'], [0.29, 'clock'], [0.41, 'angry'], [0.53, 'call'], [0.64, 'angry'], [0.76, 'call'], [0.88, 'late']];
     this.mq = (typeof window !== 'undefined' && window.matchMedia) ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
     this.reduced = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
     this.timers = [];
@@ -801,7 +825,7 @@ class Component extends DCLogic {
     // quienes podrían ser el dueño del documento: hay que mirarles la cara
     g.dniC = [{ x: L(1, 330), y: 600, row: 5, owner: false }, { x: L(1, 470), y: 640, row: 13, owner: true }, { x: L(1, 560), y: 500, row: 2, owner: false }, { x: L(1, 250), y: 470, row: 11, owner: false }].map((c) => Object.assign(c, { look: 0, seen: false, shrug: 0, ph: Math.random() * 6 }));
     // adultos en el andén de la H: uno es quien acompañaba al niño
-    g.kidC = [{ x: L(6, 110), y: 660, row: 8, parent: true, hidden: true }, { x: L(6, 760), y: 372, row: 6, parent: false }, { x: L(6, 210), y: 640, row: 11, parent: false }, { x: L(6, 600), y: 530, row: 3, parent: false }].map((c) => Object.assign(c, { look: 0, seen: false, shrug: 0, ph: Math.random() * 6 }));
+    g.kidC = [{ x: L(6, 130), y: 660, row: 8, parent: true, hidden: true }, { x: L(6, 760), y: 372, row: 6, parent: false }, { x: L(6, 210), y: 640, row: 11, parent: false }, { x: L(6, 600), y: 530, row: 3, parent: false }].map((c) => Object.assign(c, { look: 0, seen: false, shrug: 0, ph: Math.random() * 6 }));
     g.ask = { y: 620, moving: false, contact: false, dest: 'hosp' };
     g.art = { coin: false, hits: 0, beats: 0 };
     g.trash = { up: false };
@@ -833,7 +857,7 @@ class Component extends DCLogic {
     crowd.push({ row: 3, x: L(3, 722), y: 348, vx: 0, idle: true, ph: 0, phone: true, rec: true, react: 0, blocker: true });
     crowd.push({ row: 9, x: L(3, 1150), y: 440, vx: 0, idle: true, ph: 1, phone: true, rec: true, react: 0 });
     // grupos que conversan (se miran, gesticulan, murmuran)
-    const talks = [[0, 700, 470], [1, 380, 560], [1, 1080, 640], [2, 620, 600], [2, 1180, 470], [3, 280, 640], [4, 360, 600], [4, 760, 660], [5, 1000, 470], [6, 700, 640], [6, 170, 610], [6, 60, 520]];
+    const talks = [[0, 1010, 670], [1, 380, 560], [1, 1080, 640], [2, 620, 600], [2, 1180, 470], [3, 280, 640], [4, 360, 600], [4, 760, 660], [5, 1000, 470], [6, 700, 640], [6, 170, 610], [6, 60, 520]];
     talks.forEach((p, k) => { const m = 2 + (k % 3 === 0 ? 1 : 0); for (let j = 0; j < m; j++) crowd.push({ row: Math.floor(r() * 12), x: L(p[0], p[1]) + j * 34, y: p[2] + (j === 2 ? 22 : 0), vx: 0, idle: true, talk: k, tj: j, ph: r() * 6, react: 0 }); });
     // vendedores ambulantes que pasan ofreciendo
     [[0, 300], [2, 200], [4, 100], [6, 400]].forEach((p, k) => crowd.push({ row: 16, x: L(p[0], p[1]), y: 380 + k * 70, vx: (k % 2 ? -1 : 1) * 38, idle: false, ph: r() * 6, zone: p[0] === 6 ? 1 : 0, react: 0, seller: true, callT: 1 + k }));
@@ -1091,11 +1115,13 @@ class Component extends DCLogic {
   }
   statics() {
     const L = (s, x) => this.L(s, x);
-    return [[L(0, 448), L(0, 588), 590, 648], [L(0, 832), L(0, 872), 578, 630], [L(6, 448), L(6, 588), 590, 648], [L(6, 832), L(6, 872), 578, 630]];
+    return [[L(1, 676), L(1, 724), 300, 362], [L(2, 150), L(2, 250), 300, 362], [L(0, 448), L(0, 588), 590, 648], [L(0, 832), L(0, 872), 578, 630], [L(6, 448), L(6, 588), 590, 648], [L(6, 832), L(6, 872), 578, 630]];
   }
   free(x, y, px, py) {
     const g = this.g, L = (s, x) => this.L(s, x);
     for (const o of this.statics()) if (x > o[0] - 12 && x < o[1] + 12 && y > o[2] && y < o[3] + 6) return false;
+    // con el niño de la mano no te vas al andén: te tira para atrás, hacia quien lo busca
+    if (g.kid && g.kid.stage === 1 && !g.res[9] && x > px && x > L(6, 660)) { g.kidTug = 0.8; return false; }
     // quien pregunta se te pone adelante
     if (g.res[2] === null && x > px && x > L(1, 930) && x < L(1, 1045) && Math.abs(y - g.ask.y) < 44) return false;
     // la fila de molinetes: solo se pasa por un carril abierto
@@ -1124,6 +1150,7 @@ class Component extends DCLogic {
   }
   help(i) {
     const g = this.g;
+    if (i === 9) g.verbs.acompanar = true;
     g.sinceHelp = 0;
     if (g.res[i]) return;
     g.res[i] = 'help'; g.helps++; (g.helpAt = g.helpAt || {})[i] = g.t; g.ff += 120; g.costT = 1.7; g.costTxt = "-2'00\""; g.live = 'Ayudaste. Dos minutos menos.';
@@ -1209,12 +1236,15 @@ class Component extends DCLogic {
       if (!m.held) g.mini = null; else return;
     }
     if (m && m.type === 'menu') {
+      // la X del panel, o un clic afuera del panel, lo cierra
+      if (Math.hypot(sx - 938, sy - 182) < 26 || sx < 320 || sx > 960 || sy < 160 || sy > 500) { this.closeMini(); return; }
       if (m.step === 'wait') return;
-      const n = m.step === 'pick' ? this.menuDef(m.kind).opts.length : this.payOpts(m.choice.price).length;
+      const n = m.step === 'pick' ? this.menuDef(m.kind).opts.length : m.step === 'warn' ? 2 : this.payOpts(m.choice.price).length;
       const k = [...Array(n).keys()].findIndex((q) => Math.abs(sx - (640 + (q - (n - 1) / 2) * 136)) < 60 && Math.abs(sy - 330) < 70);
       if (k >= 0) { m.sel = k; this.menuChoose(k); }
       return;
     }
+    if (m && m.type === 'swipe') { if (Math.hypot(sx - m.x, sy - m.y) < 50) m.drag = true; return; }
     if (m && m.type === 'dance') {
       const K = ['ArrowLeft', 'ArrowUp', 'ArrowDown', 'ArrowRight'], k = K.findIndex((_, q) => Math.abs(sx - (520 + q * 80)) < 36 && Math.abs(sy - 664) < 36);
       if (k >= 0) this.danceKey(K[k]);
@@ -1229,12 +1259,13 @@ class Component extends DCLogic {
     if (t && Math.hypot(x - t.x, y - (t.y - (t.obj ? 0 : 36))) < 70) {
       g.hold = true; g.mouseHold = true;
       if (g.inRange) this.press();
-      const a = this.approach(i);
+      // con la señora que ya pasó: clic sobre ella es acompañarla, caminar a su lado
+      const a = i === 8 && g.sen.paid ? { x: Math.min(this.L(5, 900), g.sen.x + 60), y: g.sen.y } : this.approach(i);
       if (a && Math.hypot(a.x - g.x, a.y - g.y) > 10) g.walkTo = a;
       return;
     }
     const who = g.crowd.find((c) => Math.abs(c.x - x) < 22 && y > c.y - 78 && y < c.y + 6);
-    if (who && g.act === 7 && g.lift.stage === 1 && !g.res[7] && who.seen && !who.rec && !who.blocker && g.recruits.length < 2) {
+    if (who && g.act === 7 && g.lift.stage === 1 && !g.res[7] && !who.rec && !who.seller && !who.blocker && g.recruits.length < 2) {
       if (this.dist(who.x, who.y, g.x, g.y) < 140) this.recruit(who); else { g.recruitGo = who; g.walkTo = { x: who.x - 40 * Math.sign(who.x - g.x || 1), y: who.y }; }
       return;
     }
@@ -1249,6 +1280,7 @@ class Component extends DCLogic {
     if (!m) return;
     if (m.type === 'bag' && m.held && m.mouse) { const q = this.pointerXY(e); m.hx = q.x; m.hy = q.y; return; }
     if (m.type === 'phone' && m.drag) { const q = this.pointerXY(e); m.lower = Math.max(m.lower, Math.min(1, m.l0 + (q.sy - m.y0) / 110)); if (m.lower >= 1) this.phoneDown(); return; }
+    if (m.type === 'swipe' && m.drag) { const q = this.pointerXY(e); this.swipeTo(q.sx, q.sy); return; }
     if (m.type === 'stairs' && m.drag) { const q = this.pointerXY(e); m.you = Math.max(0, Math.min(1, m.you0 + (m.y0 - q.sy) / 300)); return; }
     if (m.type !== 'trace' || !m.drag) return;
     const { sx, sy } = this.pointerXY(e);
@@ -1261,7 +1293,7 @@ class Component extends DCLogic {
     const m = g.mini;
     if (m && m.type === 'trace' && m.drag) { m.drag = false; m.cur = null; }
     if (m && m.type === 'bag' && m.held && m.mouse) this.bagRelease();
-    if (m && (m.type === 'phone' || m.type === 'stairs')) m.drag = false;
+    if (m && (m.type === 'phone' || m.type === 'stairs' || m.type === 'swipe')) m.drag = false;
   }
   /* ---- plano con el mouse: arrastrar por la línea correcta sin salirse ---- */
   segDist(a, b, px, py) {
@@ -1307,8 +1339,11 @@ class Component extends DCLogic {
   update(dt) {
     const g = this.g;
     g.t += dt;
-    { const base = this.props.zoom ?? 1.5, close = g.mini && g.mini.type !== 'trace' ? 2.05 : (g.act >= 0 && g.seen[g.act] && g.inRange && !g.moving) || g.carry ? 1.8 : base; g.zoom = (g.zoom || base) + (close - (g.zoom || base)) * Math.min(1, dt * 3); }
-    ['callT', 'crouchT', 'reachT', 'spillT', 'wantT', 'newItem'].forEach((k) => { if (g[k] > 0) g[k] -= dt; });
+    { const base = this.props.zoom ?? 1.5, close = g.mini && !['trace', 'bag', 'menu'].includes(g.mini.type) ? 2.05 : g.mini && g.mini.type === 'bag' ? base : (g.act >= 0 && g.seen[g.act] && g.inRange && !g.moving) || g.carry ? 1.8 : base; g.zoom = (g.zoom || base) + (close - (g.zoom || base)) * Math.min(1, dt * 3); }
+    ['callT', 'crouchT', 'reachT', 'spillT', 'wantT', 'newItem', 'kidTug'].forEach((k) => { if (g[k] > 0) g[k] -= dt; });
+    if (g.carry) { g.carry.t += dt; if (g.carry.shake > 0) g.carry.shake -= dt; }
+    // si insistís en irte, el niño te suelta la mano (y queda solo)
+    if (g.kidTug > 0.7) { g.tugAcc = (g.tugAcc || 0) + dt; if (g.tugAcc > 2.5 && !g.res[9]) { g.tugAcc = 0; this.ignore(9); } }
     this.runLater(dt);
     g.sinceHelp += dt;
     if (g.phase === 'play' && !g.paused) g.pt = (g.pt || 0) + dt;
@@ -1334,7 +1369,7 @@ class Component extends DCLogic {
     }
     // el reloj es lo que falta para que salga el tren de la H: solo baja con lo que perdés
     if (g.ff > 0) { const d = Math.min(g.ff, 160 * dt); g.left -= d; g.ff -= d; if (g.ff <= 1e-6) { g.ff = 0; g.left = Math.round(g.left); } }
-    this.NOTIFS.forEach(([th, kind]) => { if (g.pt >= th && !g.peeked[th]) { g.peeked[th] = true; g.notifQ.push({ kind, at: g.pt }); } });
+    this.NOTIFS.forEach(([th, kind]) => { if (g.x / this.W >= th && !g.peeked[th]) { g.peeked[th] = true; g.notifQ.push({ kind: kind === 'late' && g.left > 240 ? 'group' : kind, at: g.pt }); } });
     g.notifQ = g.notifQ.filter((n) => g.pt - n.at < 20);  // los avisos viejos se descartan
     g.peekT -= dt;
     if (g.interrupt) { g.interrupt = false; g.notifQ.unshift({ kind: Math.random() < 0.5 ? 'group' : 'angry', at: g.pt }); g.peekT = Math.min(g.peekT, -2.5); g.forceT = 2.6; }
@@ -1412,7 +1447,7 @@ class Component extends DCLogic {
       } else { g.wpBest = null; g.wpT = 0; }
       if (!g.walkTo) g.dodge = 0;
       // empujar a quien pregunta: a los pocos segundos se corre y seguís de largo
-      if (g.act === 2 && g.ask.contact && !g.res[2] && dx > 0 && g.x === px0) { g.pushT += dt; if (g.pushT > 1.4) { this.ignore(2); g.pushT = 0; } }
+      if (g.act === 2 && g.ask.contact && !g.res[2] && dx > 0 && g.x === px0) { const p0 = g.pushT; g.pushT += dt; if (Math.floor(p0 / 0.35) !== Math.floor(g.pushT / 0.35)) { this.bump(); g.squashT = 0.12; } if (g.pushT > 1.4) { this.ignore(2); g.pushT = 0; } }
       else g.pushT = Math.max(0, g.pushT - dt);
     }
     this.wetLogic(dt);
@@ -1437,14 +1472,16 @@ class Component extends DCLogic {
       g.phase = 'arrive'; g.arriveT = 0; g.mini = null; g.keys = {}; g.hold = false; g.mouseHold = false; g.peekT = 0; this.holdStop();
       g.left = Math.round(g.left - g.ff); g.ff = 0; g.costT = 0;
       g.late = g.left <= 0;
-      if (g.late && g.train.state !== 'stop') { g.train.state = 'stop'; g.train.x = 0; }
+      if (g.late && g.train.state === 'away') { g.train.state = 'gone'; }
       if (!g.late) { this.sfx('timbre', { vol: 0.5, rate: 0.8 }); }
     }
   }
   /* el tren de la H: llega cuando ya no te queda margen, y se va justo cuando llegás */
   updateTrain(dt) {
     const g = this.g, T = g.train;
-    if (T.state === 'away' && g.left <= 0 && g.x > this.L(5, 700) && g.phase === 'play') { T.state = 'in'; T.x = -1400; T.v = 1400; this.sfx('tren', { vol: 0.6, rate: 1.1, pan: -0.5 }); }
+    // si ya no te queda margen, el tren de la H está en el andén cerrando las puertas: al pasar el molinete, arranca
+    if (T.state === 'away' && g.left <= 0 && g.x > this.L(5, 560) && g.phase === 'play') { T.state = 'stop'; T.x = 0; this.sfx('timbre', { vol: 0.6 }); }
+    if (T.state === 'stop' && g.left <= 0 && g.x > this.L(5, 770) && !g.doorsShut) { g.doorsShut = true; this.sfx('puerta', { vol: 0.9 }); this.later(() => { if (T.state === 'stop') { T.state = 'out'; T.v = 60; this.sfx('tren', { vol: 0.9 }); g.shakeT = this.reduced ? 0 : 0.3; } }, 350); }
     if (T.state === 'in') { T.v = Math.max(60, T.v - 900 * dt); T.x = Math.min(0, T.x + T.v * dt); if (T.x >= 0) { T.state = 'stop'; this.sfx('puerta', { vol: 0.6 }); } }
     if (T.state === 'out') { T.v = Math.min(1100, T.v + 260 * dt); T.x += T.v * dt; if (T.x > 1500) T.state = 'gone'; }
   }
@@ -1456,9 +1493,8 @@ class Component extends DCLogic {
     if (Math.abs(d) > 2) { const st = Math.min(Math.abs(d), 150 * dt); g.x += Math.sign(d) * st; g.face = 1; g.moving = true; g.dist += st; } else g.moving = false;
     this.events(dt);
     if (g.late) {
-      if (g.arriveT > 0.4 && !g.doorsShut) { g.doorsShut = true; this.sfx('timbre', { vol: 0.7 }); this.sfx('puerta', { delay: 500, vol: 0.9 }); }
-      if (g.arriveT > 1.4 && T.state === 'stop') { T.state = 'out'; T.v = 40; this.sfx('tren', { vol: 0.9 }); g.shakeT = this.reduced ? 0 : 0.3; }
-      if (g.arriveT > 4.4) g.phase = 'end';
+      if (T.state === 'stop') { T.state = 'out'; T.v = 60; }
+      if (g.arriveT > 3.2) g.phase = 'end';
     } else if (g.arriveT > 3.4) g.phase = 'end';
   }
   updateCam(dt) {
@@ -1474,7 +1510,7 @@ class Component extends DCLogic {
   indicators(dt) {
     const g = this.g;
     if (g.newT > 0) g.newT -= dt;
-    g.batt = Math.max(3, 23 - Math.floor((g.pt || 0) / 11));
+    g.batt = Math.max(3, 23 - Math.round((600 - g.left) / 30));
     if (g.batt !== g.battWas) { if (g.battWas && g.batt <= 10) this.tone('square', 900, 900, 0.06, 0.04, 3000); g.battWas = g.batt; }
     const lost = g.left <= 0;
     if (lost && !g.lostShown) { g.lostShown = true; g.lostT = 2.5; this.vibrate(); if (!this.reduced) g.shakeT = 0.3; }
@@ -1527,11 +1563,17 @@ class Component extends DCLogic {
     g.tripT = (g.tripT ?? 9) - dt;
     if (g.tripT <= 0) {
       g.tripT = 12 + Math.random() * 8;
-      const c = g.crowd.find((q) => !q.idle && !q.seller && !q.fall && this.visible(q.x, -60) && Math.abs(q.x - g.x) > 90);
-      if (c) { c.fall = 3.2; c.vx0 = c.vx; c.drop = { x: c.x + Math.sign(c.vx || 1) * 26, y: c.y + 6, kind: Math.random() < 0.5 ? 'paper' : 'coin' }; this.thump(); this.later(() => this.ouch(c.x), 80); }
+      const c = g.crowd.find((q) => !q.idle && !q.seller && !q.fall && this.visible(q.x, -160) && Math.abs(q.x - g.x) > 90 && Math.abs(q.vx) > 20);
+      // un obstáculo en el piso, adelante de alguien que viene mirando el celular
+      if (c && !g.trip) g.trip = { c, x: c.x + c.vx * 1.6, y: c.y + 4, kind: ['bolsa', 'charco', 'cable'][Math.floor(Math.random() * 3)], t: 0 };
+    }
+    if (g.trip) {
+      const T = g.trip, c = T.c; T.t += dt;
+      if (!c.fall && Math.abs(c.x - T.x) < 10 && Math.abs(c.y - T.y) < 40) { c.fall = 2.6; c.vx0 = c.vx; c.drop = { x: c.x + Math.sign(c.vx || 1) * 26, y: c.y + 6, kind: Math.random() < 0.5 ? 'paper' : 'coin' }; this.thump(); this.later(() => this.ouch(c.x), 80); T.hit = true; }
+      if (T.t > 8 || (T.hit && !(c.fall > 0))) g.trip = null;
     }
     g.crowd.forEach((c) => {
-      if (c.fall > 0) { c.fall -= dt; if (c.fall <= 0) { c.vx = c.vx0 || 60; c.drop = null; if (c.helpedUp) c.rtag = 'ok', c.react = 1; } }
+      if (c.fall > 0) { c.fall -= dt; if (c.fall <= 0) { c.fall = 0; c.vx = c.vx0 || 60; c.drop = null; if (c.helpedUp) c.rtag = 'ok', c.react = 1; } }
       if (c.argue > 0) c.argue -= dt;
     });
     // discusiones: cuantas más veces seguiste de largo, más seguido
@@ -1708,7 +1750,7 @@ class Component extends DCLogic {
       if (this.lookAt(o, dt, best === 3 ? 260 : 210)) { g.seen[best] = true; g.lookTaught = true; this.chime(); g.noticed = -1; }
       // a veces el celular vibra justo cuando estabas por ver a alguien: se pierde lo que ibas mirando
       g.lookInt = g.lookInt || {};
-      if (o.look > 0.3 && o.look < 0.6 && !g.lookInt[best] && g.pt > 12 && g.peekT <= -2.5) { g.lookInt[best] = true; if (Math.random() < 0.45) { o.look = 0; g.interrupt = true; } }
+      if (o.look > 0.3 && o.look < 0.6 && !g.lookInt[best] && g.pt > 12 && g.peekT <= -2.5) { g.lookInt[best] = true; if (Math.random() < 0.45) { g.interrupt = true; } }
       g.lookT[best] = o.look;
     }
     const near = (i) => { const a = this.approach(i); return a && this.dist(g.x, g.y, a.x, a.y) < this.range(i); };
@@ -1840,7 +1882,8 @@ class Component extends DCLogic {
       const v = 120 + g.helps * 25;
       if (d > 3) { r.x += (tx - r.x) / d * Math.min(d, v * dt); r.y += (ty - r.y) / d * Math.min(d, v * dt); r.moving = true; r.face = tx > r.x ? 1 : -1; } else { r.moving = false; r.there = true; r.face = k ? -1 : 1; }
     });
-    if (A.stage === 3) { A.up += 30 * dt; A.ox = (A.ox || 0) + 60 * dt; if (A.up > 76) A.fade = Math.max(0, A.fade - dt * 0.8); }
+    // arriba de la escalera siguen por el pasillo de arriba y entran por la puerta
+    if (A.stage === 3) { A.up = Math.min(84, A.up + 30 * dt); A.ox = (A.ox || 0) + 50 * dt; if (A.ox > 190) A.fade = Math.max(0, A.fade - dt * 0.9); }
     g.recruits.forEach((r) => { if (r.tagT > 0) r.tagT -= dt; });
     if (g.recruitGo) { const c = g.recruitGo; if (!g.crowd.includes(c) || A.stage !== 1) g.recruitGo = null; else if (this.dist(c.x, c.y, g.x, g.y) < 140) this.recruit(c); }
     O.wait -= dt;
@@ -1866,6 +1909,12 @@ class Component extends DCLogic {
     // 9 · niño perdido: acercarte despacio, entender a quién busca y llevarlo de la mano
     const K = g.kid;
     K.t += dt;
+    if (K.stage === 1 && !g.res[9]) {
+      const mom = g.kidC.find((c) => c.parent && !c.hidden);
+      g.momT = (g.momT ?? 1) - dt;
+      if (mom && g.momT <= 0) { g.momT = 2.6; mom.calling = 0.9; const d = mom.x - g.x; this.voice([['a', 0.16, 1.15], ['a', 0.34, 1.35]], { f0: 260, vol: 0.06 * Math.max(0.35, 1 - Math.abs(d) / 900), pan: d / 600, fall: 0.85 }); }
+      if (mom && mom.calling > 0) mom.calling -= dt;
+    }
     g.kidC.forEach((c) => { c.shrug = Math.max(0, c.shrug - dt); if (c.tx != null && Math.abs(c.tx - c.x) > 2) { c.x += Math.sign(c.tx - c.x) * Math.min(Math.abs(c.tx - c.x), 70 * dt); c.walking = true; } else c.walking = false; if (K.stage === 1 && !c.hidden) this.lookAt(c, dt, 150); });
     if (!g.res[9]) {
       if (K.stage === 0) {
@@ -1877,7 +1926,7 @@ class Component extends DCLogic {
         K.calm = g.seen[9];
         if (g.act === 9) g.inRange = d < 90;
         // ya tranquilo, si te quedás a su lado te da la mano
-        if (K.calm && d < 90 && !g.moving) { K.reach = (K.reach || 0) + dt; if (K.reach > 1) { K.stage = 1; g.kidC.forEach((c) => { if (c.hidden) { c.hidden = false; c.x = L(6, -80); c.tx = L(6, 110); } }); g.verbs.acompanar = true; this.chime(); g.noticed = -1; } } else K.reach = 0;
+        if (K.calm && d < 90 && !g.moving) { K.reach = (K.reach || 0) + dt; if (K.reach > 1) { K.stage = 1; g.kidC.forEach((c) => { if (c.hidden) { c.hidden = false; c.x = L(6, 20); c.tx = L(6, 130); g.momT = 0.3; } }); this.chime(); g.noticed = -1; } } else K.reach = 0;
       } else if (K.stage === 1) {
         K.follow += dt;
         const d = this.dist(K.x, K.y, g.x, g.y);
@@ -1900,8 +1949,9 @@ class Component extends DCLogic {
   }
   updateMini(dt, dx, dy) {
     const g = this.g, m = g.mini;
+    if (m.type === 'swipe') { m.t += dt; if (m.shake > 0) m.shake -= dt; return; }
     if (m.type === 'menu') {
-      m.t += dt; if (m.shake > 0) m.shake -= dt;
+      m.t += dt; if (m.shake > 0) m.shake -= dt; if (m.broke > 0) m.broke -= dt;
       if (m.step === 'wait' && m.t >= this.menuDef(m.kind).wait) this.menuDone();
       return;
     }
@@ -1919,7 +1969,12 @@ class Component extends DCLogic {
     if (m.type === 'bag') {
       m.t += dt;
       if (!m.held) return;
-      if (!m.mouse) { m.hx += dx * 160 * dt; m.hy += dy * 160 * dt; const d0 = this.dist(m.hx, m.hy, g.x, g.y - 40); if (d0 > 170) { m.hx = g.x + (m.hx - g.x) * 170 / d0; m.hy = g.y - 40 + (m.hy - g.y + 40) * 170 / d0; } }
+      if (!m.mouse) {
+        m.hx += dx * 120 * dt; m.hy += dy * 120 * dt;
+        // con teclado: cerca de quien lo recibe, la mano se acerca sola (imán)
+        const near = this.bagTargets(m.held).reduce((a, q) => { const d = this.dist(m.hx, m.hy, q.x, q.y); return d < 80 && (!a || d < a.d) ? { q, d } : a; }, null);
+        if (near && !dx && !dy && near.d > 2) { const st = Math.min(near.d, 140 * dt); m.hx += (near.q.x - m.hx) / near.d * st; m.hy += (near.q.y - m.hy) / near.d * st; }
+        const d0 = this.dist(m.hx, m.hy, g.x, g.y - 40); if (d0 > 170) { m.hx = g.x + (m.hx - g.x) * 170 / d0; m.hy = g.y - 40 + (m.hy - g.y + 40) * 170 / d0; } }
       const v = Math.hypot(m.hx - m.px, m.hy - m.py) / Math.max(dt, 1e-3);
       m.spd += (v - m.spd) * Math.min(1, dt * 10);
       m.px = m.hx; m.py = m.hy;
@@ -1965,12 +2020,12 @@ class Component extends DCLogic {
   bagTargets(id) {
     const g = this.g, L = (s, x) => this.L(s, x), out = [];
     const sn = (k) => g.seen[k];
-    if (!g.res[1] && sn(1) && (id === 'manta' || id === 'cafe')) out.push(id === 'manta' ? { who: 1, x: L(1, 150), y: 334, r: 48, mode: 'drop', slow: true } : { who: 1, x: L(1, 214), y: 352, r: 26, mode: 'drop' });
+    if (!g.res[1] && sn(1) && (id === 'manta' || id === 'cafe')) out.push(id === 'manta' ? { who: 1, x: L(1, 150), y: 334, r: 48, mode: 'drop', slow: true } : { who: 1, x: L(1, 150), y: 334, r: 52, mode: 'drop' });
     if (!g.res[3] && sn(3) && (id === 'coins' || id === 'bill')) out.push({ who: 3, x: L(2, 602), y: 326, r: 30, mode: 'drop' });
-    if (!g.res[4] && sn(4) && !g.trash.drop && ['food', 'water'].includes(id)) out.push({ who: 4, x: L(2, 1062), y: 316, r: 28, mode: 'hold', acc: 1.1 });
-    if (id === 'candy' && g.res[6] === 'help') out.push({ who: 'kid6', x: g.vend.kx + 10, y: g.vend.ky - 38, r: 24, mode: 'hold', acc: 0.6 });
-    if (!g.res[8] && sn(8) && !g.sen.paid && id === 'sube') out.push({ who: 8, x: L(5, 708), y: 374, r: 26, mode: 'hold', acc: 0.5 });
-    if (!g.res[0] && id === 'dni') g.dniC.forEach((c) => { if (c.seen) out.push({ who: 0, x: c.x, y: c.y - 40, r: 44, mode: 'hold', acc: 0.7, cand: c }); });
+    if (!g.res[4] && sn(4) && !g.trash.drop && ['food', 'water'].includes(id)) out.push({ who: 4, x: L(2, 1062), y: 316, r: 40, mode: 'drop' });
+    if (id === 'candy' && g.res[6] === 'help') out.push({ who: 'kid6', x: g.vend.kx + 10, y: g.vend.ky - 38, r: 36, mode: 'drop' });
+    if (!g.res[8] && sn(8) && !g.sen.paid && id === 'sube') out.push({ who: 8, x: L(5, 708), y: 374, r: 36, mode: 'drop' });
+    if (!g.res[0] && id === 'dni') g.dniC.forEach((c) => { if (c.seen) out.push({ who: 0, x: c.x, y: c.y - 40, r: 44, mode: 'drop', cand: c }); });
     return out;
   }
   bagTarget(id, x, y) {
@@ -2022,15 +2077,15 @@ class Component extends DCLogic {
     if (m) { m.held = null; m.tgt = null; m.accT = 0; }
     const done = () => { g.mini = null; };
     if (T.who === 1) {
-      g.inv[id]--; g.sleep = Object.assign(g.sleep || {}, { [id]: true }); this.sfx('papel', { rate: id === 'cafe' ? 1.5 : 0.8, vol: 0.7 });
-      if (g.sleep.manta && g.sleep.cafe) { this.help(1); done(); }
+      g.inv[id]--; if (id === 'cafe') g.carry = null; g.sleep = Object.assign(g.sleep || {}, { [id]: true }); this.sfx('papel', { rate: id === 'cafe' ? 1.5 : 0.8, vol: 0.7 });
+      if (g.sleep.cafe) { this.help(1); done(); } else { g.stir = 1.2; this.note(523, 0, 0.1, 0.03, 'triangle', 1600); done(); }
       return;
     }
     if (T.who === 3) { g.inv[id]--; g.art.coin = true; this.sfx('papel', { rate: 1.3 }); this.help(3); done(); return; }
     if (T.who === 4) { g.inv[id]--; g.gave[4] = id; g.trash.up = true; g.trash.got = id; this.help(4); done(); return; }
     if (T.who === 6) { g.inv[id]--; this.sfx('papel', { rate: 1.4 }); this.help(6); g.candy = { t: 0, stage: 'give' }; this.later(() => { if (g.candy) { g.candy.stage = 'have'; g.candy.t = 0; g.inv.candy = 1; } }, 900); done(); return; }
     if (T.who === 'kid6') { g.inv.candy = 0; g.candy = { t: 0, stage: 'shared' }; this.good(); done(); return; }
-    if (T.who === 8) { g.sen.paid = true; g.sube = 0.62; this.note(1318, 0, 0.09, 0.04, 'square', 3000); this.note(1760, 0.1, 0.12, 0.04, 'square', 3000); g.noticed = -1; done(); return; }
+    if (T.who === 8) { done(); g.inv.sube = 0; g.sen.readT = 0.9; this.note(988, 0, 0.05, 0.03, 'square', 3000); this.later(() => { g.inv.sube = 1; this.swipeDone(); }, 900); return; }
     if (T.who === 0) {
       if (T.cand.owner) { g.inv.dni = 0; this.help(0); done(); }
       else { T.cand.shrug = 1.4; this.oops(); }
@@ -2055,13 +2110,42 @@ class Component extends DCLogic {
     b.called = true; b.react = 1.4; b.rtag = 'ex'; this.chime();
     this.later(() => { if (g.res[5]) return; this.siren(); g.fight.phase = 1; g.fight.guard = { x: L(3, 1380), y: 420, face: -1, moving: true }; this.help(5); }, 1600);
   }
+  /* íconos en pixel art (12x12), en vez de emojis del sistema */
+  PIX(name, col) {
+    const D = {
+      cafe: [[2, 4, 7, 6, '#c9a26a'], [2, 4, 7, 1, '#f4f0dc'], [2, 6, 7, 1, '#7a5a3a'], [9, 5, 2, 1, '#c9a26a'], [10, 5, 1, 3, '#c9a26a'], [4, 1, 1, 2, '#bdb795'], [6, 0, 1, 2, '#bdb795']],
+      te: [[2, 4, 7, 6, '#e6dfc0'], [2, 4, 7, 2, '#7fae5a'], [9, 5, 2, 1, '#e6dfc0'], [10, 5, 1, 3, '#e6dfc0'], [6, 1, 1, 3, '#f4f0dc'], [6, 6, 2, 2, '#e8b33a']],
+      agua: [[5, 0, 2, 1, '#3bb3e6'], [4, 1, 4, 1, '#8ec8f0'], [3, 2, 6, 9, '#8ec8f0'], [3, 5, 6, 2, '#3bb3e6'], [4, 3, 1, 6, '#e6f4fc']],
+      sanguche: [[1, 2, 10, 2, '#d8a860'], [1, 4, 10, 1, '#7fd18a'], [1, 5, 10, 1, '#e05a4a'], [1, 6, 10, 1, '#f2c200'], [1, 7, 10, 2, '#d8a860']],
+      alfajor: [[2, 3, 8, 6, '#5a3a22'], [2, 5, 8, 1, '#e6dfc0'], [3, 4, 2, 1, '#8a5a3a']],
+      jugo: [[3, 2, 6, 9, '#e8b33a'], [3, 5, 6, 3, '#e05a4a'], [7, 0, 1, 3, '#f4f0dc']],
+      media: [[4, 1, 4, 6, col], [4, 7, 6, 3, col], [4, 1, 4, 1, '#f4f0dc'], [4, 3, 4, 1, '#f4f0dc'], [9, 8, 1, 2, '#14150f']],
+      pelea: [[1, 4, 4, 4, '#d9a77a'], [1, 4, 4, 1, '#8a5a3a'], [7, 4, 4, 4, '#c9926a'], [7, 4, 4, 1, '#6a4a2a'], [5, 2, 2, 1, '#e8b33a'], [5, 9, 2, 1, '#e8b33a'], [5, 5, 2, 2, '#e8b33a']],
+      fuego: [[5, 0, 2, 2, '#f2c200'], [4, 2, 4, 3, '#e8b33a'], [3, 4, 6, 6, '#e05a4a'], [2, 6, 1, 3, '#e05a4a'], [9, 6, 1, 3, '#e05a4a'], [5, 6, 2, 4, '#f2c200']],
+      herido: [[1, 4, 10, 4, '#d8b48a'], [4, 4, 4, 4, '#f4f0dc'], [5, 5, 1, 1, '#d8b48a'], [6, 6, 1, 1, '#d8b48a']],
+      llave: [[1, 3, 5, 5, '#e8b33a'], [2, 4, 3, 3, '#14150f'], [6, 5, 5, 1, '#e8b33a'], [9, 6, 1, 2, '#e8b33a'], [7, 6, 1, 1, '#e8b33a']],
+      monedas: [[1, 4, 6, 6, '#b88a20'], [3, 6, 2, 2, '#e8b33a'], [5, 1, 6, 6, '#f2c200'], [7, 3, 2, 2, '#b88a20']],
+      billete: [[0, 3, 12, 6, '#7fae5a'], [4, 4, 4, 4, '#4a7a3a'], [5, 5, 2, 2, '#cfe6a0'], [1, 4, 1, 1, '#cfe6a0'], [10, 7, 1, 1, '#cfe6a0']],
+      si: [[1, 6, 2, 2, '#7fd18a'], [3, 8, 2, 2, '#7fd18a'], [5, 6, 2, 2, '#7fd18a'], [7, 4, 2, 2, '#7fd18a'], [9, 2, 2, 2, '#7fd18a']],
+      no: [[2, 2, 2, 2, '#e05a4a'], [4, 4, 2, 2, '#e05a4a'], [6, 6, 2, 2, '#e05a4a'], [8, 8, 2, 2, '#e05a4a'], [8, 2, 2, 2, '#e05a4a'], [6, 4, 2, 2, '#e05a4a'], [4, 6, 2, 2, '#e05a4a'], [2, 8, 2, 2, '#e05a4a']],
+      monedero: [[2, 4, 8, 7, '#8a4a7a'], [3, 2, 6, 2, '#c9a26a'], [4, 3, 4, 1, '#14150f'], [5, 7, 2, 1, '#e8b33a']],
+      aviso: [[5, 1, 2, 2, '#e8b33a'], [4, 3, 4, 2, '#e8b33a'], [3, 5, 6, 2, '#e8b33a'], [2, 7, 8, 3, '#e8b33a'], [5, 4, 2, 3, '#14150f'], [5, 8, 2, 1, '#14150f']],
+      kiosco: [[1, 1, 10, 2, '#e05a4a'], [1, 1, 2, 2, '#f4f0dc'], [5, 1, 2, 2, '#f4f0dc'], [9, 1, 2, 2, '#f4f0dc'], [2, 3, 8, 7, '#3a5a8a'], [3, 5, 6, 3, '#d8d0b0'], [4, 6, 1, 1, '#5a3a22'], [6, 6, 2, 1, '#7fd18a']],
+      maquina: [[3, 0, 6, 12, '#7a2a24'], [4, 1, 4, 3, '#1a1c16'], [5, 2, 1, 1, '#7fd18a'], [4, 5, 1, 1, '#e8b33a'], [6, 5, 1, 1, '#3bb3e6'], [4, 7, 4, 3, '#0b0c09']],
+      sos: [[1, 1, 10, 10, '#e05a4a'], [5, 3, 2, 6, '#f4f0dc'], [3, 5, 6, 2, '#f4f0dc']],
+      ascRoto: [[2, 1, 8, 10, '#55574a'], [3, 2, 6, 8, '#bdb795'], [5, 3, 2, 1, '#14150f'], [4, 4, 4, 1, '#14150f'], [5, 7, 2, 1, '#14150f'], [4, 6, 4, 1, '#14150f'], [0, 0, 2, 2, '#e05a4a'], [2, 2, 2, 2, '#e05a4a'], [4, 4, 2, 2, '#e05a4a'], [6, 6, 2, 2, '#e05a4a'], [8, 8, 2, 2, '#e05a4a'], [10, 10, 2, 2, '#e05a4a']],
+      escRep: [[0, 9, 3, 2, '#bdb795'], [2, 7, 3, 2, '#bdb795'], [4, 5, 3, 2, '#bdb795'], [6, 3, 3, 2, '#bdb795'], [8, 8, 3, 1, '#e8b33a'], [9, 6, 1, 2, '#e8b33a'], [8, 5, 3, 1, '#e8b33a'], [10, 9, 1, 2, '#e8b33a']],
+      mano: [[3, 5, 6, 6, '#d9a77a'], [3, 2, 1, 3, '#d9a77a'], [5, 1, 1, 4, '#d9a77a'], [7, 2, 1, 3, '#d9a77a'], [9, 5, 2, 1, '#d9a77a'], [1, 1, 1, 2, '#e8b33a'], [10, 1, 1, 2, '#e8b33a']],
+    }[name] || [];
+    return D.map(([x, y, w, h, c]) => ({ x, y, w, h, c }));
+  }
   /* ---- puestos: elegir, pagar, esperar ---- */
   menuDef(kind) {
     return {
-      cafe: { opts: [{ ic: '☕', id: 'cafe', price: 1, lab: 'Café' }, { ic: '🍵', id: 'cafe', price: 1, lab: 'Té' }, { ic: '💧', id: 'water', price: 1, lab: 'Agua' }], wait: 2.2 },
-      kiosco: { opts: [{ ic: '🥪', id: 'food', price: 2, lab: 'Sánguche' }, { ic: '🍫', id: 'food', price: 1, lab: 'Alfajor' }, { ic: '🧃', id: 'water', price: 1, lab: 'Jugo' }], wait: 0.9 },
-      medias: { opts: [{ ic: '🧦', id: 'medias', price: 2, lab: 'Medias rojas', hue: 0 }, { ic: '🧦', id: 'medias', price: 2, lab: 'Medias verdes', hue: 120 }, { ic: '🧦', id: 'medias', price: 2, lab: 'Medias azules', hue: 220 }], wait: 0.7 },
-      sos: { opts: [{ ic: '👊', id: 'pelea', lab: 'Pelea' }, { ic: '🔥', id: 'fuego', lab: 'Fuego' }, { ic: '🩹', id: 'herido', lab: 'Alguien herido' }, { ic: '🔑', id: 'perdido', lab: 'Objeto perdido' }], wait: 1.2 }
+      cafe: { opts: [{ px: 'cafe', id: 'cafe', price: 1, lab: 'Café' }, { px: 'te', id: 'cafe', price: 1, lab: 'Té' }, { px: 'agua', id: 'water', price: 1, lab: 'Agua' }], wait: 2.2 },
+      kiosco: { opts: [{ px: 'sanguche', id: 'food', price: 2, lab: 'Sánguche' }, { px: 'alfajor', id: 'food', price: 1, lab: 'Alfajor' }, { px: 'jugo', id: 'water', price: 1, lab: 'Jugo' }], wait: 0.9 },
+      medias: { opts: [{ px: 'media', col: '#e05a4a', id: 'medias', price: 2, lab: 'Medias rojas', hue: 0 }, { px: 'media', col: '#7fd18a', id: 'medias', price: 2, lab: 'Medias verdes', hue: 120 }, { px: 'media', col: '#3bb3e6', id: 'medias', price: 2, lab: 'Medias azules', hue: 220 }], wait: 0.7 },
+      sos: { opts: [{ px: 'pelea', id: 'pelea', lab: 'Pelea' }, { px: 'fuego', id: 'fuego', lab: 'Fuego' }, { px: 'herido', id: 'herido', lab: 'Alguien herido' }, { px: 'llave', id: 'perdido', lab: 'Objeto perdido' }], wait: 1.2 }
     }[kind];
   }
   openMenu(kind) {
@@ -2071,7 +2155,7 @@ class Component extends DCLogic {
     g.walkTo = null; g.hold = false; g.mouseHold = false;
     if (kind === 'sos') this.tone('square', 440, 440, 0.12, 0.04, 2000); else this.note(660, 0, 0.06, 0.03, 'square', 2200);
   }
-  payOpts(price) { const g = this.g, o = []; if (g.inv.coins >= price) o.push({ ic: '🪙', id: 'coins', lab: 'Monedas', n: g.inv.coins }); if (g.inv.bill > 0) o.push({ ic: '💵', id: 'bill', lab: 'Billete', n: g.inv.bill }); return o; }
+  payOpts(price) { const g = this.g, o = []; if (g.inv.coins >= price) o.push({ px: 'monedas', id: 'coins', lab: 'Monedas', n: g.inv.coins }); if (g.inv.bill > 0) o.push({ px: 'billete', id: 'bill', lab: 'Billete', n: g.inv.bill }); return o; }
   menuChoose(k) {
     const g = this.g, m = g.mini, D = this.menuDef(m.kind);
     if (m.step === 'pick') {
@@ -2082,7 +2166,15 @@ class Component extends DCLogic {
         else { m.shake = 0.35; m.wrong++; this.oops(); }
         return;
       }
-      if (!this.payOpts(o.price).length) { m.shake = 0.35; this.oops(); return; }
+      if (!this.payOpts(o.price).length) { m.shake = 0.35; m.broke = 1.4; this.oops(); return; }
+      // antes de gastar lo último: avisar
+      const after = g.inv.coins + g.inv.bill * 5 - o.price;
+      if (after <= 3) { m.step = 'warn'; m.sel = 1; m.after = after; this.tone('square', 330, 260, 0.2, 0.04, 1400); return; }
+      m.step = 'pay'; m.pay = 0; m.sel = 0; this.note(784, 0, 0.06, 0.03, 'square', 2400);
+      return;
+    }
+    if (m.step === 'warn') {
+      if (k === 1) { g.mini = null; this.note(440, 0, 0.06, 0.03, 'square', 2000); return; }
       m.step = 'pay'; m.pay = 0; m.sel = 0; this.note(784, 0, 0.06, 0.03, 'square', 2400);
       return;
     }
@@ -2099,13 +2191,16 @@ class Component extends DCLogic {
     g.mini = null;
     if (m.kind === 'sos') { this.siren(); g.fight.phase = 1; g.fight.guard = { x: this.L(3, 1380), y: 420, face: -1, moving: true }; g.verbs.convocar = true; this.help(5); return; }
     if (m.kind === 'medias') { g.reachT = 0.6; g.socks = o.hue; this.help(6); g.verbs.ofrecer = true; g.candy = { t: 0, stage: 'give' }; this.later(() => { if (g.candy) { g.candy.stage = 'have'; g.candy.t = 0; g.inv.candy = 1; } }, 900); return; }
-    if (o.id === 'cafe') { g.carry = { id: 'cafe', t: 0 }; this.ding(); return; }
+    if (o.id === 'cafe') { g.carry = { id: 'cafe', t: 0, wob: 0, shake: 0 }; g.inv.cafe = 1; g.reachT = 0.8; this.ding(); return; }
     g.inv[o.id] = (g.inv[o.id] || 0) + 1; g.newItem = 1.2; this.sfx('papel', { rate: 0.9, vol: 0.7 });
   }
   spill() {
     const g = this.g;
     if (!g.carry) return;
-    g.carry = null; g.spillT = 1.6; this.oops(); this.noise(0.3, 0.08, 1200, 300);
+    if (g.carry.shake > 0) return;
+    g.carry.wob = (g.carry.wob || 0) + 1; g.carry.shake = 0.9;
+    if (g.carry.wob < 3) { this.note(520, 0, 0.08, 0.04, 'triangle', 1400); this.note(390, 0.09, 0.12, 0.04, 'triangle', 1400); g.puddles.push({ x: g.x + g.face * 16, y: g.y + 4, t: 9 }); return; }
+    g.carry = null; g.inv.cafe = 0; g.spillT = 1.6; this.oops(); this.noise(0.3, 0.08, 1200, 300);
     g.puddles.push({ x: g.x + g.face * 14, y: g.y + 4, t: 6 });
   }
   /* ---- artista: pasos de baile que caen hasta la línea ---- */
@@ -2126,20 +2221,32 @@ class Component extends DCLogic {
   }
   menuVals() {
     const g = this.g, m = g.mini;
-    if (!m || m.type !== 'menu') return { menuOn: false, menuOpts: [], menuWait: false, menuPick: false, menuPay: false, menuShake: '0px', menuHead: '', menuShowPay: false, menuD1: '#3b3d2c', menuD2: '#3b3d2c', menuD3: '#3b3d2c', menuProg: '0%', menuSos: false };
+    if (!m || m.type !== 'menu') return { menuOn: false, menuOpts: [], menuWait: false, menuPick: false, menuPay: false, menuShake: '0px', menuHead: [], menuPurse: [], menuWarnIc: [], menuWarn: false, menuWallet: '', menuWalletAfter: '', menuBroke: false, menuShowPay: false, menuD1: '#3b3d2c', menuD2: '#3b3d2c', menuD3: '#3b3d2c', menuProg: '0%', menuSos: false };
     const D = this.menuDef(m.kind), pay = m.step === 'pay';
-    const list = m.step === 'pick' || m.step === 'wait' && !m.choice ? D.opts : pay ? this.payOpts(m.choice.price) : [m.choice];
+    const warn = m.step === 'warn', money = g.inv.coins + g.inv.bill * 5;
+    const list = m.step === 'pick' || m.step === 'wait' && !m.choice ? D.opts : warn ? [{ px: 'si', lab: 'Comprar igual: te quedan ' + m.after, n: null, yes: true }, { px: 'no', lab: 'No comprar', no: true }] : pay ? this.payOpts(m.choice.price) : [m.choice];
     const n = list.length;
-    const head = { cafe: '☕', kiosco: '🏪', medias: '🧦', sos: '🆘' }[m.kind];
+    const head = this.PIX({ cafe: 'maquina', kiosco: 'kiosco', medias: 'media', sos: 'sos' }[m.kind], '#e05a4a');
     return {
       menuOn: true, menuHead: head, menuSos: m.kind === 'sos',
-      menuPick: m.step === 'pick', menuPay: pay, menuWait: m.step === 'wait',
+      menuPick: m.step === 'pick', menuPay: pay, menuWait: m.step === 'wait', menuWarn: warn,
+      menuWallet: '●'.repeat(Math.min(12, money)), menuWalletAfter: warn ? '●'.repeat(Math.max(0, m.after)) + '○'.repeat(Math.max(0, money - m.after)) : '', menuBroke: m.broke > 0 || (m.step === 'pick' && money === 0),
       menuShake: m.shake > 0 ? (Math.floor(m.t * 40) % 2 ? 6 : -6) + 'px' : '0px',
       menuProg: Math.round(Math.min(1, m.t / D.wait) * 100) + '%',
       menuD1: m.step === 'pick' ? '#e8b33a' : '#7fd18a', menuD2: pay ? '#e8b33a' : m.step === 'wait' ? '#7fd18a' : '#3b3d2c', menuD3: m.step === 'wait' ? '#e8b33a' : '#3b3d2c',
-      menuShowPay: m.kind !== 'sos',
-      menuOpts: list.map((o, k) => ({ l: Math.round(640 + (k - (n - 1) / 2) * 136 - 60) + 'px', ic: o.ic, lab: o.lab + (o.price ? ', ' + o.price + (o.price > 1 ? ' monedas' : ' moneda') : ''), dots: o.price ? '●'.repeat(o.price) : o.n != null ? '×' + o.n : '', ring: (m.step === 'wait' || k === m.sel) ? '#e8b33a' : '#3b3d2c', f: o.hue != null ? 'hue-rotate(' + o.hue + 'deg) saturate(1.4)' : 'none', op: m.step === 'wait' ? 1 : k === m.sel ? 1 : 0.7 }))
+      menuShowPay: m.kind !== 'sos', menuPurse: this.PIX('monedero'), menuWarnIc: this.PIX('aviso'),
+      menuOpts: list.map((o, k) => ({ l: Math.round(640 + (k - (n - 1) / 2) * 136 - 60) + 'px', ic: o.ic, lab: o.lab + (o.price ? ', ' + o.price + (o.price > 1 ? ' monedas' : ' moneda') : ''), dots: o.price ? '●'.repeat(o.price) : o.n != null ? '×' + o.n : '', px: this.PIX(o.px, o.col), ring: (m.step === 'wait' || k === m.sel) ? (o.no ? '#e05a4a' : '#e8b33a') : '#3b3d2c', f: m.step === 'pick' && o.price && o.price > money ? 'grayscale(1) opacity(.5)' : 'none', op: m.step === 'wait' ? 1 : k === m.sel ? 1 : 0.7, col: o.yes ? '#7fd18a' : o.no ? '#e05a4a' : '#e8b33a' }))
     };
+  }
+  swipeVals() {
+    const g = this.g, m = g.mini;
+    if (!m || m.type !== 'swipe') return { swOn: false, swSegs: [], swDone: [], swShake: 'none', swLed: '#e8b33a', swL: '0px', swT: '0px', swGrab: 'none' };
+    const P = this.SWIPE(), seg = (a, b, col, w) => ({ l: a[0] + 'px', t: a[1] + 'px', w: Math.round(Math.hypot(b[0] - a[0], b[1] - a[1])) + 'px', r: Math.atan2(b[1] - a[1], b[0] - a[0]).toFixed(3) + 'rad', c: col, h: w + 'px', m: -w / 2 + 'px' });
+    const segs = [], done = [];
+    for (let i = 0; i < P.length - 1; i++) segs.push(seg(P[i], P[i + 1], '#3b3d2c', 34));
+    for (let i = 0; i < P.length - 1; i++) segs.push(seg(P[i], P[i + 1], '#e8b33a', 6));
+    const steps = Math.ceil(m.p * 60); for (let k = 0; k < steps; k++) done.push(seg(this.swipeAt(k / 60), this.swipeAt(Math.min(m.p, (k + 1) / 60)), '#7fd18a', 8));
+    return { swOn: true, swSegs: segs, swDone: done, swL: Math.round(m.x - 26) + 'px', swT: Math.round(m.y - 17) + 'px', swShake: m.shake > 0 ? (Math.floor(m.t * 40) % 2 ? 'translateX(8px)' : 'translateX(-8px)') : 'none', swGrab: m.drag ? 'scale(1.12)' : 'scale(1)', swLed: m.p >= 0.995 ? '#7fd18a' : m.shake > 0 ? '#e05a4a' : '#e8b33a' };
   }
   danceVals() {
     const g = this.g, m = g.mini;
@@ -2147,6 +2254,38 @@ class Component extends DCLogic {
     const GL = { ArrowLeft: '◀', ArrowUp: '▲', ArrowDown: '▼', ArrowRight: '▶' }, COL = { ArrowLeft: '#e05a4a', ArrowUp: '#7fd18a', ArrowDown: '#3bb3e6', ArrowRight: '#e8b33a' }, IX = { ArrowLeft: 0, ArrowUp: 1, ArrowDown: 2, ArrowRight: 3 };
     const arr = m.seq.filter((q) => q.at - m.t < 2.2 && m.t - q.at < 0.5).map((q) => ({ l: Math.round(520 + IX[q.k] * 80 - 30) + 'px', t: Math.round(664 - 34 - (q.at - m.t) * 210) + 'px', gl: GL[q.k], c: q.hit === 1 ? '#f4f0dc' : COL[q.k], op: q.hit === -1 ? 0.25 : q.hit === 1 ? 0.5 : 1, sc: q.hit === 1 ? 'scale(1.3)' : 'scale(1)' }));
     return { danceOn: true, danceArrows: arr, danceScore: '●'.repeat(m.hits) + '○'.repeat(Math.max(0, 5 - m.hits)), danceRing: m.flash > 0 ? '#9be27a' : m.flash < 0 ? '#e05a4a' : '#f4f0dc' };
+  }
+  /* ---- SUBE: llevar la tarjeta por la línea hasta el lector sin salirse ---- */
+  SWIPE() { return [[380, 520], [470, 470], [540, 540], [630, 470], [700, 540], [790, 460], [880, 380]]; }
+  openSwipe() {
+    const g = this.g;
+    if (g.mini) return;
+    const P = this.SWIPE();
+    g.mini = { type: 'swipe', p: 0, x: P[0][0], y: P[0][1], drag: false, shake: 0, t: 0, fails: 0 };
+    this.sfx('papel', { rate: 1.6, vol: 0.6 });
+  }
+  swipeAt(p) {
+    const P = this.SWIPE(), n = P.length - 1, f = Math.max(0, Math.min(n, p * n)), i = Math.min(n - 1, Math.floor(f)), u = f - i;
+    return [P[i][0] + (P[i + 1][0] - P[i][0]) * u, P[i][1] + (P[i + 1][1] - P[i][1]) * u];
+  }
+  swipeTo(sx, sy) {
+    const g = this.g, m = g.mini;
+    // el punto de la línea más cercano, buscando solo un poco adelante de donde vas
+    let best = m.p, bd = 1e9;
+    for (let q = Math.max(0, m.p - 0.05); q <= Math.min(1, m.p + 0.1); q += 0.005) { const a = this.swipeAt(q), d = Math.hypot(a[0] - sx, a[1] - sy); if (d < bd) { bd = d; best = q; } }
+    if (bd > 30) { this.swipeFail(); return; }
+    m.p = Math.max(m.p, best); const a = this.swipeAt(m.p); m.x = a[0]; m.y = a[1];
+    if (m.p >= 0.995) this.swipeDone();
+  }
+  swipeFail() {
+    const g = this.g, m = g.mini;
+    m.drag = false; m.shake = 0.35; m.fails++; m.p = Math.max(0, m.p - 0.25); const a = this.swipeAt(m.p); m.x = a[0]; m.y = a[1];
+    this.note(180, 0, 0.18, 0.05, 'square', 900);
+  }
+  swipeDone() {
+    const g = this.g;
+    if (g.mini && g.mini.type === 'swipe') g.mini = null; g.sen.paid = true; g.sen.readT = 0; g.sube = 0.62; g.noticed = -1;
+    this.note(1318, 0, 0.09, 0.04, 'square', 3000); this.note(1760, 0.1, 0.12, 0.04, 'square', 3000);
   }
   pickDest(k) {
     const g = this.g, m = g.mini;
@@ -2165,18 +2304,12 @@ class Component extends DCLogic {
     // reaccionar: ayudar a levantarse a quien tropezó (no cuesta tiempo)
     const fallen = nearC(g.crowd.filter((c) => c.fall > 0.6 && !c.helpedUp), 80);
     if (fallen && !(g.inRange && g.act >= 0)) { fallen.helpedUp = true; fallen.fall = Math.min(fallen.fall, 1.4); g.reachT = 0.6; g.crouchT = 0.4; g.reacts = (g.reacts || 0) + 1; this.chime(); if (g.verbs) g.verbs.reaccionar = true; return; }
-    // dejarle el café a quien duerme
-    if (g.carry && g.carry.id === 'cafe' && !g.res[1] && g.seen[1] && this.dist(g.x, g.y, L(1, 250), 362) < 140) {
-      g.carry = null; g.crouchT = 0.6; g.sleep = Object.assign(g.sleep || {}, { cafe: true }); this.sfx('papel', { rate: 1.5, vol: 0.7 }); g.verbs.ofrecer = true;
-      if (g.sleep.manta) this.help(1); else this.note(660, 0, 0.08, 0.03, 'square', 2000);
-      return;
-    }
     // un puesto cerca: máquina de café o kiosco
     const st = g.stalls.find((q) => this.dist(g.x, g.y, q.x, q.y + 30) < 80);
     if (st) { this.openMenu(st.id); return; }
     // pedirle a alguien de la multitud que se sume (ascensor)
     if (i === 7 && !g.res[7] && g.lift.stage === 1 && g.recruits.length < 2) {
-      const c = nearC(g.crowd.filter((q) => !q.recruit && !q.rec && !q.blocker && q.seen), 140);
+      const c = nearC(g.crowd.filter((q) => !q.recruit && !q.rec && !q.blocker && !q.seller && !(q.fall > 0)), 160);
       if (c) { this.recruit(c); return; }
     }
     if (i < 0 || g.res[i] || !g.inRange) {
@@ -2194,7 +2327,7 @@ class Component extends DCLogic {
     if (i === 6) { if (this.near(6)) this.openMenu('medias'); return; }
     if (i === 3) { this.openDance(); return; }
     if (i === 4 && !g.inv.food && !g.inv.water) { g.lookPulse = 0.6; g.wantT = 2.4; this.note(300, 0, 0.1, 0.03, 'triangle', 900); return; }
-    if (i === 1 && !g.carry && !(g.sleep && g.sleep.manta)) { /* manta desde la mochila */ }
+    if (i === 1 && !g.carry) { g.wantT = 2.4; this.note(300, 0, 0.1, 0.03, 'triangle', 900); return; }
     if (i === 7) {
       if (g.lift.stage === 0 && this.near(7)) { g.lift.stage = 1; this.chime(); g.noticed = -1; }
       else if (g.lift.stage === 2 && this.near(7)) { g.mini = { type: 'stairs', t: 0, team: 0, you: 0, tilt: 0, stepDone: 0, wob: 0, drag: false, mouse: false, y0: 0, you0: 0, count: 0 }; g.walkTo = null; }
@@ -2204,7 +2337,7 @@ class Component extends DCLogic {
   needBox(i) {
     const g = this.g;
     if (i === 0) return g.dni.picked ? 'billetera' : null;
-    if (i === 1) return g.carry ? null : 'mochila';
+    if (i === 1) return g.carry ? 'mochila' : null;
     if (i === 4) return g.inv.food || g.inv.water ? 'mochila' : null;
     if (i === 3 || i === 6) return null;
     if (i === 8) return g.sen.paid ? null : 'billetera';
@@ -2223,9 +2356,17 @@ class Component extends DCLogic {
     const g = this.g, m = g.mini;
     if (!m) return false;
     if (m.type === 'dance') { this.danceKey(key); return true; }
+    if (m.type === 'swipe') {
+      const a = this.swipeAt(m.p), b = this.swipeAt(Math.min(1, m.p + 0.04)), dx = b[0] - a[0], dy = b[1] - a[1];
+      // la línea sube y baja: hay que acompañarla con la flecha de arriba o de abajo
+      const want = dy < -0.5 ? 'ArrowUp' : dy > 0.5 ? 'ArrowDown' : 'ArrowRight';
+      if (key === want) { m.p = Math.min(1, m.p + 0.04); const c = this.swipeAt(m.p); m.x = c[0]; m.y = c[1]; this.note(880 + m.p * 600, 0, 0.03, 0.015, 'square', 3000); if (m.p >= 0.995) this.swipeDone(); }
+      else this.swipeFail();
+      return true;
+    }
     if (m.type === 'menu') {
       if (m.step === 'wait') return true;
-      const n = m.step === 'pick' ? this.menuDef(m.kind).opts.length : this.payOpts(m.choice.price).length;
+      const n = m.step === 'pick' ? this.menuDef(m.kind).opts.length : m.step === 'warn' ? 2 : this.payOpts(m.choice.price).length;
       if (key === 'ArrowLeft' || key === 'ArrowUp') m.sel = (m.sel + n - 1) % n; else m.sel = (m.sel + 1) % n;
       this.note(440, 0, 0.04, 0.02, 'square', 2000);
       return true;
@@ -2303,20 +2444,24 @@ class Component extends DCLogic {
       if (mm) { cls = 'px' + mm[1]; f = f.replace(mm[0], '') || 'none'; }
       return { l: P(x - 24), t: P(y - 76 - (o.hop || 0)), z: Math.round(y), bp: '-' + frame * 48 + 'px -' + row * 80 + 'px', tr, sl: P(x - 15 * sc), st: P(y - 4), sw: P(30 * sc), filter: f, cls, label: o.label || 'Persona en la estación' };
     };
-    const walkF = (ph, rate) => [1, 6, 2, 7][Math.floor(g.t * (rate || 7) * 2 + (ph || 0)) % 4];
+    const walkF = (ph, rate) => [1, 0, 2, 0][Math.floor(g.t * (rate || 5) * 1.6 + (ph || 0)) % 4];
     const tags = [];
-    const TAG = { ask: ['?', '#e8b33a'], q: ['?', '#e6dfc0'], ex: ['!', '#e8b33a'], x: ['X', '#e05a4a'], dots: ['...', '#bdb795'], zzz: ['z z', '#8ec8f0'], grr: ['#@$%!', '#ffb09a'], help: ['?!', '#8ec8f0'], hm: ['...', '#bdb795'], ok: [':)', '#9be27a'], steam: ['~', '#f2ecd6'], ouch: ['!!', '#ffb09a'], sock: ['$', '#9be27a'], cafeQ: ['☕ ?', '#e8b33a'], foodQ: ['🥪 ?', '#e8b33a'], menu: ['≡', '#f2ecd6'], up: ['▲ ▲', '#9be27a'], sos: ['SOS', '#e05a4a'] };
+    let obstacle = { on: false, l: '0px', t: '0px', z: 0, kind: '' };
+    const TAG = { ask: ['?', '#e8b33a'], q: ['?', '#e6dfc0'], ex: ['!', '#e8b33a'], x: ['X', '#e05a4a'], dots: ['...', '#bdb795'], zzz: ['z z', '#8ec8f0'], grr: ['#@$%!', '#ffb09a'], help: ['?!', '#8ec8f0'], hm: ['...', '#bdb795'], ok: [':)', '#9be27a'], steam: ['~', '#f2ecd6'], ouch: ['!!', '#ffb09a'], sock: ['$', '#9be27a'], cafeQ: ['☕ ?', '#e8b33a'], foodQ: ['🥪 ?', '#e8b33a'], menu: ['≡', '#f2ecd6'], phone: ['▯', '#8ec8f0'], up: ['▲ ▲', '#9be27a'], sos: ['SOS', '#e05a4a'] };
     const tag = (x, y, kind) => {
       if (!inView(x)) return;
       const t = TAG[kind];
       tags.push({ l: P(x - 11), t: P(y - 108), cls: kind === 'grr' ? 'tag grr' : 'tag', isTxt: !!t, txt: t ? t[0] : '', color: t ? t[1] : '#e6dfc0', heart: kind === 'heart', card: kind === 'card', note: kind === 'note', coin: kind === 'coin', rec: kind === 'rec', tear: kind === 'tear', candy: kind === 'candy', hungry: kind === 'hungry', clap: kind === 'clap', cold: kind === 'cold' });
     };
+    const txtTag = (x, y, txt, color) => { if (inView(x)) tags.push({ l: P(x - 11), t: P(y - 108), cls: 'tag', isTxt: true, txt, color, heart: false }); };
+    const pxTag = (x, y, icon, pre, post, color) => { if (inView(x)) tags.push({ l: P(x - 18), t: P(y - 108), cls: 'tag', isTxt: false, txt: '', color: color || '#e8b33a', heart: false, px: this.PIX(icon), pre: pre || '', post: post || '' }); };
     const actors = [];
     g.crowd.forEach((c) => {
       if (!inView(c.x)) return;
       const lookUp = c.react > 0 || (c.idle && this.dist(c.x, c.y, g.x, g.y) < 64);
       if (c.fall > 0) {
         if (c.drop && inView(c.drop.x)) tags.push({ l: P(c.drop.x - 6), t: P(c.drop.y - 8), cls: 'tag', isTxt: true, txt: c.drop.kind === 'coin' ? '●' : '▭', color: c.drop.kind === 'coin' ? '#e8b33a' : '#e6dfc0', heart: false });
+        if (c.fall <= 0.6) { actors.push(sprite(c.x, c.y, c.row, 10, { flip: c.vx0 < 0 ? -1 : 1, filter: 'saturate(.9)', label: 'Se levanta' })); return; }
         if (c.fall > 0.6) { tag(c.x, c.y, c.helpedUp ? 'ok' : 'ouch'); actors.push(sprite(c.x, c.y, c.row, 0, { flip: c.vx0 < 0 ? -1 : 1, rot: (c.vx0 < 0 ? -1 : 1) * 80, filter: 'saturate(.9)', label: 'Alguien tropezó y se le cayó algo' })); return; }
       }
       if (c.react > 0) tag(c.x, c.y, c.rtag || 'q');
@@ -2334,6 +2479,8 @@ class Component extends DCLogic {
       const flip = c.rec ? (L(3, 985) > c.x ? 1 : -1) : lookUp ? (g.x >= c.x ? 1 : -1) : (c.vx < 0 ? -1 : 1);
       actors.push(sprite(c.x, c.y, c.row, fr, { flip: c.called ? 1 : flip, filter: c.called || c.seen ? seenTint : c.look > 0.45 ? 'saturate(.8)' : crowdF(c), label: c.seen ? 'Persona que te devuelve la mirada' : 'Persona en la estación' }));
     });
+    // lo que hace tropezar: una bolsa, un charco o un cable suelto
+    if (g.trip && inView(g.trip.x)) { const T = g.trip; obstacle = { on: true, l: P(T.x - 14), t: P(T.y - 10), z: Math.round(T.y) - 1, kind: T.kind }; if (!T.hit && Math.floor(g.t * 3) % 2) tag(T.c.x, T.c.y, 'phone'); }
     // apurados que cruzan sin mirar
     g.rush.forEach((q) => { if (!inView(q.x)) return; if (q.react > 0) tag(q.x, q.y, 'grr'); actors.push(sprite(q.x, q.y, q.row, walkF(q.ph, 11), { flip: q.vx < 0 ? -1 : 1, filter: 'saturate(1.05)', label: 'Alguien apurado que se cruza sin mirar' })); });
     // la fila del molinete (se enojan si te colás)
@@ -2374,18 +2521,20 @@ class Component extends DCLogic {
     });
     // 1 · durmiendo
     const wokeT = g.res[1] === 'help' ? g.t - g.helpAt[1] : -1;
-    if (wokeT > 1.2) {
+    if (wokeT > 0.5) {
       // se despierta, se sienta con la manta y toma el café; te saluda
       const sx = L(1, 150);
       if (inView(sx)) actors.push(sprite(sx, 344, 7, wokeT < 4 && Math.floor(wokeT * 2) % 2 ? 9 : wokeT < 4 ? 8 : 10, { filter: 'saturate(1.15)', label: 'La persona se despertó, se tapó con la manta y toma el café', flip: g.x > sx ? 1 : -1 }));
       if (wokeT < 6) tag(sx, 344, Math.floor(wokeT * 1.5) % 2 ? 'heart' : 'ok');
       if (wokeT > 4 && Math.floor(g.t * 1.2) % 2) tag(sx + 18, 330, 'steam');
-    } else prop(Math.floor(g.t * 0.8) % 2 ? this.IMG.sleep2 : this.IMG.sleep1, L(1, 150), 346, 104, 36, 'Persona durmiendo sobre un cartón en un rincón', { f: needyF(1), tr: g.stir > 0 && Math.floor(g.t * 10) % 2 ? 'translateX(2px)' : 'none' });
-    if (wokeT > 0 && wokeT <= 1.2) tag(L(1, 150), 400, 'ex');
+    } else prop(Math.floor(g.t * 0.8) % 2 ? this.IMG.sleep2 : this.IMG.sleep1, L(1, 150), 350, 140, 48, 'Persona durmiendo tapada sobre un cartón en un rincón', { f: g.seen[1] || g.res[1] ? 'saturate(1.1)' : 'grayscale(.45) brightness(.92)', tr: g.stir > 0 && Math.floor(g.t * 10) % 2 ? 'translateX(2px)' : 'none' });
+    if (wokeT > 0 && wokeT <= 0.5) tag(L(1, 150), 420, 'ex');
     else if (g.stir > 0) tag(L(1, 150), 400, 'ex');
-    else if (g.res[1] !== 'help' && Math.floor(g.t * 0.7) % 3 !== 2) tag(L(1, 120), 400, 'zzz');
+    else if (g.res[1] !== 'help' && Math.floor(g.t * 0.7) % 3 !== 2) tag(L(1, 98), 446, 'zzz');
     // 2
-    needy(2, L(1, 985), g.ask.y, 14, g.ask.moving ? walkF(0) : 0, 'Persona que pregunta por la línea');
+    // si la empujás para pasar, se corre de a poco y se enoja
+    if (g.pushT > 0.3 && !g.res[2]) tag(L(1, 985) + g.pushT * 16, g.ask.y, 'grr');
+    needy(2, L(1, 985) + (g.res[2] ? 0 : g.pushT * 16), g.ask.y, 14, g.ask.moving ? walkF(0) : 0, 'Persona que pregunta por la línea');
     // 3
     needy(3, L(2, 590), 330, 15, g.res[3] === 'ignore' ? 0 : (Math.floor(g.t * 4) % 2 ? 5 : 0), 'Artista callejero', { flip: 1 });
     g.fans.forEach((f) => {
@@ -2445,8 +2594,13 @@ class Component extends DCLogic {
     needy(9, K.x, K.y, 23, K.moving ? walkF(0, 9) : 0, 'Niño buscando a su acompañante', { sc: 0.8, flip: K.face });
     if (K.stage === 0 && !g.res[9] && !K.calm) tag(K.x + 26, K.y + 12, Math.floor(g.t * 1.2) % 2 ? 'q' : 'tear');
     if (K.stage === 1 && K.lost > 0.3) tag(K.x + 20, K.y + 12, 'tear');
+    if (g.kidTug > 0 && Math.floor(g.t * 4) % 2) tag(K.x, K.y, 'q');
+    // si quien lo busca está fuera de cuadro, una flecha en el borde dice de qué lado llama
+    { const mom = g.kidC.find((c) => c.parent && !c.hidden);
+      if (mom && K.stage === 1 && !g.res[9] && !inView(mom.x) && Math.floor(g.t * 2) % 2) { const vw = this.viewW(), ex = mom.x < g.camX ? g.camX - vw / 2 + 40 : g.camX + vw / 2 - 40; txtTag(ex, mom.y - 20, mom.x < g.camX ? '◀ ?' : '? ▶', '#e8b33a'); } }
     g.kidC.forEach((c) => {
       if (c.hidden || !inView(c.x)) return;
+      if (c.parent && c.calling > 0) tag(c.x, c.y, 'ex');
       if (c.walking) { actors.push(sprite(c.x, c.y, c.row, walkF(c.ph), { flip: 1, label: 'Alguien que busca entre la gente' })); tag(c.x, c.y, 'q'); return; }
       const sh = c.shrug > 0;
       actors.push(sprite(c.x, c.y, c.row, sh ? 0 : c.parent && c.seen ? (Math.floor(g.t * 1.6) % 2 ? 3 : 0) : 3 + (Math.floor(g.t * 0.7 + c.ph) % 2), { flip: sh ? (Math.floor(g.t * 8) % 2 ? 1 : -1) : (Math.floor(g.t * 0.5 + c.ph) % 2 ? 1 : -1), filter: K.stage === 1 && !g.res[9] ? candF(c) : crowdTint, label: c.parent && c.seen ? 'Persona que busca a alguien con la mirada' : 'Persona esperando el tren' }));
@@ -2456,18 +2610,24 @@ class Component extends DCLogic {
     });
     if (K.parent && inView(K.parent.x)) { actors.push(sprite(K.parent.x, K.parent.y, K.parent.row || 8, K.parent.moving ? walkF(0) : 0, { flip: -1, label: 'Quien acompañaba al niño' })); if (!K.parent.moving) tag(K.parent.x, K.parent.y, 'heart'); }
     // pistas: qué le falta a cada quien y dónde se consigue
-    const txtTag = (x, y, txt, color) => { if (inView(x)) tags.push({ l: P(x - 11), t: P(y - 108), cls: 'tag', isTxt: true, txt, color, heart: false }); };
     const wantCafe = g.seen[1] && !g.res[1] && !g.carry && !(g.sleep && g.sleep.cafe);
     const wantFood = g.seen[4] && !g.res[4] && !g.inv.food && !g.inv.water;
-    if (wantCafe && Math.floor(g.t * 0.8) % 2) tag(L(1, 190), 400, 'cafeQ');
-    if (wantFood && (g.wantT > 0 || Math.floor(g.t * 0.8) % 2)) tag(L(2, 1080), 352, 'foodQ');
+    if (wantCafe && (g.wantT > 0 || Math.floor(g.t * 0.8) % 2)) pxTag(L(1, 190), 420, 'cafe', '', '?');
+    if (wantFood && (g.wantT > 0 || Math.floor(g.t * 0.8) % 2)) pxTag(L(2, 1080), 352, 'sanguche', '', '?');
+    // si lo que falta está fuera de cuadro, una flecha en el borde indica hacia dónde
+    const edgeHint = (x, y, icon) => { if (inView(x) || !(Math.floor(g.t * 2) % 2)) return; const vw = this.viewW(), ex = x < g.camX ? g.camX - vw / 2 + 56 : g.camX + vw / 2 - 56; pxTag(ex, Math.min(640, Math.max(400, y)), icon, x < g.camX ? '◀' : '', x < g.camX ? '' : '▶'); };
+    if (wantCafe && Math.abs(g.x - L(1, 700)) < 1400) edgeHint(L(1, 700), 420, 'maquina');
+    if (wantFood && Math.abs(g.x - L(2, 200)) < 1600) edgeHint(L(2, 200), 420, 'kiosco');
     g.stalls.forEach((q) => { const want = (q.id === 'cafe' && wantCafe) || (q.id === 'kiosco' && wantFood); if (this.dist(g.x, g.y, q.x, q.y + 30) < 80 || (want && Math.floor(g.t * 2) % 2)) tag(q.x, q.y - 40, 'menu'); });
     if (g.carry && g.seen[1] && !g.res[1] && Math.floor(g.t * 2) % 2) tag(L(1, 150), 400, 'ex');
     if (g.spillT > 0) tag(g.x, g.y, 'ouch');
+    else if (g.carry && g.carry.shake > 0) tag(g.x, g.y, 'ex');
     if (!g.res[5] && g.seen[5] && F.phase === 0 && Math.floor(g.t * 2) % 2) tag(L(3, 720), 330, 'sos');
     if (!g.res[7] && g.seen[7]) {
       if (A7.stage === 0 && Math.floor(g.t) % 2) tag(A7.px, A7.py, 'help');
       if (A7.stage === 1) txtTag(A7.px + 30, A7.py, '●'.repeat(g.recruits.length) + '○'.repeat(Math.max(0, 2 - g.recruits.length)), '#9be27a');
+      // a quién le podés pedir: una mano que saluda sobre las personas más cercanas
+      if (A7.stage === 1 && g.recruits.length < 2) g.crowd.filter((q) => !q.recruit && !q.rec && !q.blocker && !q.seller && !(q.fall > 0) && Math.abs(q.x - A7.px) < 520 && inView(q.x)).sort((a, b) => this.dist(a.x, a.y, g.x, g.y) - this.dist(b.x, b.y, g.x, g.y)).slice(0, 3).forEach((q, k) => { if (Math.floor(g.t * 2 + k) % 2) pxTag(q.x, q.y, 'mano', '', '?'); });
       if (A7.stage === 2 && !mL && Math.floor(g.t * 2) % 2) tag(A7.px, A7.py, 'up');
     }
     // el caramelo del hijo del vendedor y el desayuno que regalaste
@@ -2503,7 +2663,7 @@ class Component extends DCLogic {
     // personaje (se cae si pisa lo mojado)
     const fallen = g.slipT > 0;
     const m1 = g.mini;
-    const pframe = g.callT > 0 ? 9 : g.crouchT > 0 ? 10 : (g.carry && !g.moving) || (m1 && m1.type === 'bag' && m1.held) || g.reachT > 0 ? 8 : g.moving ? [1, 6, 2, 7][Math.floor(g.dist / 9) % 4] : (m1 && m1.type === 'stairs') ? 9 : 0;
+    const pframe = g.callT > 0 ? 9 : g.crouchT > 0 ? 10 : (g.carry && !g.moving) || (m1 && m1.type === 'bag' && m1.held) || g.reachT > 0 ? 8 : g.moving ? [1, 0, 2, 0][Math.floor(g.dist / 15) % 4] : (m1 && m1.type === 'stairs') ? 9 : 0;
     const squash = g.squashT > 0;
     const ptr = fallen ? 'scale(' + (g.face < 0 ? -1 : 1) + ',1) rotate(' + (g.slipT > 0.5 ? 90 : 35) + 'deg)' : 'scale(' + ((g.face < 0 ? -1 : 1) * (squash ? 1.07 : 1)).toFixed(2) + ',' + (squash ? '0.92' : '1') + ')';
     // ícono de acción
@@ -2604,23 +2764,21 @@ class Component extends DCLogic {
       glows: vis.map((s) => ({ src: this.SEGS[s].glow, l: (s * 1280) + 'px' })),
       showTrain: g.trainX < 1400 && segIdx <= 1, trainX: Math.round(g.trainX / 4) * 4 + 'px',
       showTrainH: ['in', 'stop', 'out'].includes(g.train.state) && segIdx >= 5, trainHX: (6 * 1280 + Math.round(g.train.x / 4) * 4) + 'px',
-      boardOn: !ended && g.phase !== 'intro',
+      boardOn: false,
       purpleA: (Math.min(1, g.ignores / 7) * 0.22).toFixed(3), purpleB: (Math.min(1, g.ignores / 7) * 0.5).toFixed(3),
       svcBoards: [[1, 560], [3, 160], [5, 1000]].map(([sg, x], k) => {
-        // al ayudar la línea se demora (bien); al seguir de largo, todo se rompe
-        const h = g.helps, ig = g.ignores, cyc = Math.floor(g.t / 3 + k) % 3;
-        const list = h >= 4 ? [['LÍNEA H  DEMORADA', '#e05a4a', 'blink'], ['SERVICIO CON DEMORAS', '#e8b33a', ''], ['ESCALERA EN REPARACIÓN', '#e8b33a', '']]
-          : ig >= 4 ? [['ASCENSOR ROTO', '#e05a4a', ''], ['ESCALERA EN REPARACIÓN', '#e05a4a', 'blink'], ['NO SE DETENGA', '#bdb795', '']]
-          : h >= 2 ? [['LÍNEA H  DEMORADA', '#e8b33a', ''], ['SERVICIO NORMAL', '#7fd18a', ''], ['ASCENSOR EN REPARACIÓN', '#e8b33a', '']]
-          : [['SERVICIO NORMAL', '#7fd18a', ''], ['COMBINACIÓN H  ▸', '#7fd18a', ''], ['ASCENSOR EN REPARACIÓN', '#e8b33a', '']];
-        const it = list[cyc];
-        return { l: (sg * 1280 + x) + 'px', t: '222px', txt: it[0], c: it[1], cls: it[2] };
+        // carteles sin palabras y que no mienten: cuánto falta para la H (el mismo reloj), y qué está roto
+        const cyc = Math.floor(g.t / 3 + k) % 2, left = Math.round(g.left - g.ff), mood = g.ignores >= 4;
+        const showH = cyc === 0;
+        const tm = Math.max(0, Math.floor(left / 60)) + "'" + String(Math.max(0, left % 60)).padStart(2, '0') + '"';
+        return { l: (sg * 1280 + x) + 'px', t: '222px', isH: showH, txt: left > 0 ? tm : '0\'00"', c: left <= 0 ? '#e05a4a' : left < 120 ? '#e8b33a' : '#7fd18a', cls: left <= 0 ? 'blink' : '',
+          px: showH ? [] : this.PIX(mood ? 'ascRoto' : (k % 2 ? 'ascRoto' : 'escRep')), pxOn: !showH, lab: showH ? 'Línea H: falta ' + tm : 'Ascensor o escalera fuera de servicio' };
       }),
       boardTxt: g.phase === 'arrive' || ended ? (g.late ? 'SALIENDO' : 'DEMORADO') : clock, boardC: g.phase === 'arrive' || ended ? (g.late ? '#e8b33a' : '#e05a4a') : left > 120 ? '#7fd18a' : '#e8b33a', boardCls: g.phase === 'arrive' || ended ? 'blink' : '',
       // al guardar el celular, la estación pasa de mancha de puntos a nítida
       worldFilter: (g.phase === 'play' && (g.pt || 0) < 1.3 ? ((g.pt || 0) < 0.6 ? 'blur(5px) ' : 'blur(2px) ') : '') + 'grayscale(' + Math.min(0.5, g.ignores * 0.06).toFixed(2) + ') saturate(' + ((1 + g.helps * 0.05) * (g.peekT > 0 && !ended ? 0.55 : 1)).toFixed(2) + ') brightness(' + (1 - g.focus * 0.16).toFixed(2) + ')' + (g.peekT > 0 && !ended ? ' blur(1.6px)' : ''),
       sosL: P(L(3, 706)), sosFx: !g.res[5] && g.act === 5 ? 'filter: drop-shadow(0 0 6px #e05a4a)' : F.phase === 1 ? 'filter: brightness(1.6) drop-shadow(0 0 10px #e05a4a)' : '',
-      puddles, gates, props, tags,
+      puddles, gates, props, tags: tags.map((t) => Object.assign({ px: [], pxOn: false, pre: '', post: '' }, t, { pxOn: !!(t.px && t.px.length) })),
       showDni: !g.dni.picked && !g.res[0], dniL: P(g.dni.x - 14), dniT: P(g.dni.y - 10), dniRot: Math.round((g.dni.rot % 40) - 20) + 'deg',
       carryDni: false, cdL: P(g.x + (g.face > 0 ? 6 : -24)), cdT: P(g.y - 44),
       showNotes: g.res[3] !== 'ignore' && inView(L(2, 590)), noteColor: g.res[3] === 'help' ? '#e8b33a' : '#c9d97a',
@@ -2632,21 +2790,21 @@ class Component extends DCLogic {
       pulseL: P(tgt ? tgt.x - 45 : 0), pulseT: P(tgt ? tgt.y - 45 - (tgt.obj ? 0 : 30) : 0),
       actors,
       prl: P(g.x - 23), prt: P(g.y - 8),
-      showMe: g.sceneT < 3.2 && g.phase === 'play', meL: P(g.x - 10), meT: P(g.y - 100),
+      showMe: g.phase === 'play' && !fallen, meL: P(g.x - 12), meT: P(g.y - 104 + Math.sin(g.t * 4) * 2),
       wtOn: !!g.walkTo, wtL: P(g.walkTo ? g.walkTo.x - 10 : 0), wtT: P(g.walkTo ? g.walkTo.y - 4 : 0),
-      pl: P(g.x - 24), pt: P(g.y - 76), pz: Math.round(g.y) + 3, psl: P(g.x - 17), pst: P(g.y - 4),
+      pl: P(g.x - 24), pt: P(g.y - 76), pz: Math.round(g.y) + (m && m.type === 'stairs' ? 60 : 3), psl: P(g.x - 17), pst: P(g.y - 4),
       pbp: '-' + pframe * 48 + 'px -' + 12 * 80 + 'px', ptr,
       parts: g.parts.map((p) => ({ l: P(p.x), t: P(p.y), s: P(p.s), c: p.c, o: Math.max(0, 1 - p.t / p.life).toFixed(2) })),
       listenOn: !g.res[3] && g.seen[3] && g.act === 3 && this.dist(g.x, g.y, L(2, 590), 330) < 240 && !g.moving, lnL: P(L(2, 560)), lnT: '228px',
-      bagOn, bagIsWallet, bagIsBag: bagOn && !bagIsWallet, bagBgT: m && m.top ? '20px' : '566px', bagSlT: m && m.top ? '48px' : '594px', bagKT: m && m.top ? '70px' : '616px', bagOp: m && m.type === 'bag' && m.held ? '.4' : '1', bagShadeT: m && m.top ? '0px' : '590px', bagSlots, bagEmpty: bagOn && !bagSlots.length, bagHeld, bhL, bhT, bTon, bTL, bTT, bTS, bAcc, bagHints,
+      bagOn, bagIsWallet, bagIsBag: bagOn && !bagIsWallet, bagBgT: m && m.top ? '176px' : '566px', bagSlT: m && m.top ? '204px' : '594px', bagKT: m && m.top ? '226px' : '616px', bagOp: m && m.type === 'bag' && m.held ? '.4' : '1', bagShadeT: m && m.top ? '156px' : '590px', bagSlots, bagEmpty: bagOn && !bagSlots.length, bagHeld, bhL, bhT, bTon, bTL, bTT, bTS, bAcc, bagHints,
       hManta: bHid === 'manta', hCafe: bHid === 'cafe', hFood: bHid === 'food', hWater: bHid === 'water', hCandy: bHid === 'candy', hDni: bHid === 'dni', hSube: bHid === 'sube', hCoins: bHid === 'coins', hBill: bHid === 'bill', bagKeysOn: bagOn && !(m && m.mouse),
       phoneOn, phL, phT, phMe: phoneOn && g.inFrame, phFight: phoneOn && !g.inFrame, frameOn, frPoly, frL, frT, frW, frH, frOp,
-      stairsOn, stTeam, stYou, stOk, stCount, stL, stCL, stCT, stairsDrawn: g.lift.stage >= 2 || !!g.res[7], stR1: '-144px -' + ((g.recruits[0] || { row: 4 }).row * 80) + 'px', stR2: '-144px -' + ((g.recruits[1] || { row: 9 }).row * 80) + 'px',
+      stairsOn, stTeam, stYou, stOk, stCount, stL, stCL, stCT, stairsDrawn: true, stR1: '-144px -' + ((g.recruits[0] || { row: 4 }).row * 80) + 'px', stR2: '-144px -' + ((g.recruits[1] || { row: 9 }).row * 80) + 'px',
       boxesOn: g.phase === 'play' && !(m && (m.type === 'trace' || m.type === 'stairs')), boxMochila: (e) => { e.stopPropagation(); this.openBox('mochila'); this.focus(); }, boxBilletera: (e) => { e.stopPropagation(); this.openBox('billetera'); this.focus(); },
       mochilaOpen: !!(m && m.type === 'bag' && m.box === 'mochila'), billeteraOpen: !!(m && m.type === 'bag' && m.box === 'billetera'), boxHint: g.inRange && seenI && !m ? (this.needBox(i) || '') : '', boxHintM: g.inRange && seenI && !m && this.needBox(i) === 'mochila', boxHintB: g.inRange && seenI && !m && this.needBox(i) === 'billetera',
       trPick, trDest, askHosp: g.ask.dest === 'hosp',
       holdPct: Math.round(Math.min(1, Math.max(0, g.prog)) * 100) + '%',
-      altOn: g.phase === 'play' && !m && i === 2 && g.ask.contact && g.pushT > 0.15, alL: P(g.x - 48), arL: P(g.x + 27), alT: P(g.y - 58),
+      altOn: false, alL: P(g.x - 48), arL: P(g.x + 27), alT: P(g.y - 58),
       showBubble, bL: P(tgt ? tgt.x - 26 : 0), bT: P(bubbleTop),
       bS: g.lookPulse > 0 ? '1.15' : g.inRange ? '1' : '0.62', bOp: g.inRange ? '1' : '0.9', bRing: g.inRange ? '#e8b33a' : '#8f8c72', bGlow: g.inRange ? '.6' : '0',
       iLook: !seenI, lookPct: Math.round(Math.min(1, i >= 0 ? g.lookT[i] : 0) * 100) + '%', lookTeach: !seenI && !g.lookTaught && g.near > 0.4,
@@ -2656,12 +2814,17 @@ class Component extends DCLogic {
       vigAt: Math.round(fS[0]) + 'px ' + Math.round(fS[1]) + 'px', vigIn: Math.round(62 - g.focus * 34) + '%',
       flashAt: Math.round(flS[0]) + 'px ' + Math.round(flS[1]) + 'px',
       warmOp: Math.max(0, g.warmT / 0.9).toFixed(2), grayOp: Math.max(0, g.grayT / 0.8).toFixed(2),
-      ffOn: g.ff > 0 && !ended, costTxt: g.costTxt, hudOn: !(m && (m.type === 'trace' || m.type === 'stairs' || (m.type === 'bag' && m.top))), pauseOn: g.paused, pauseLabel: g.paused ? 'Reanudar' : 'Pausa', pausePressed: g.paused ? 'true' : 'false',
-      carryOn: !!g.carry, carryL: P(g.x + g.face * 16 - 8), carryT: P(g.y - 50 + (g.moving ? Math.abs(Math.sin(g.dist / 9)) * -2 : 0)), carryZ: Math.round(g.y) + 2,
+      clkStill: g.phase === 'play' && g.moving && !(g.ff > 0) && g.helps + g.ignores < 2 && Math.floor(g.t * 2) % 2 === 0,
+      ffOn: g.ff > 0 && !ended, costTxt: g.costTxt, hudOn: !(m && (m.type === 'trace' || m.type === 'stairs')), pauseOn: g.paused, pauseLabel: g.paused ? 'Reanudar' : 'Pausa', pausePressed: g.paused ? 'true' : 'false',
+      carryOn: !!g.carry, carryL: P(g.x + g.face * 18 - 10 + (g.carry && g.carry.shake > 0 ? Math.sin(g.t * 50) * 3 : 0)), carryT: P(g.y - 54), carryZ: Math.round(g.y) + 2,
+      carryRot: g.carry && g.carry.shake > 0 ? 'rotate(' + Math.round(Math.sin(g.t * 40) * 18) + 'deg)' : 'none',
+      carryGlow: g.carry && g.carry.t < 2.5 ? 'drop-shadow(0 0 6px rgba(242,194,0,.9))' : 'drop-shadow(1px 1px 0 #070705)',
+      cupHud: !!g.carry, cupLeft: g.carry ? '●'.repeat(3 - (g.carry.wob || 0)) + '○'.repeat(g.carry.wob || 0) : '', cupShake: g.carry && g.carry.shake > 0 ? 'translateX(' + Math.round(Math.sin(g.t * 50) * 4) + 'px)' : 'none',
       macGlow: g.seen[1] && !g.res[1] && !g.carry && !(g.sleep && g.sleep.cafe) ? 'drop-shadow(0 0 8px rgba(232,179,58,' + (0.5 + 0.4 * Math.sin(g.t * 5)).toFixed(2) + '))' : 'none',
       kioGlow: g.seen[4] && !g.res[4] && !g.inv.food && !g.inv.water ? 'drop-shadow(0 0 8px rgba(232,179,58,' + (0.5 + 0.4 * Math.sin(g.t * 5)).toFixed(2) + '))' : 'none',
-      ...this.menuVals(), ...this.danceVals(),
-      escOn: !!(m && (m.type === 'trace' || m.type === 'bag' || m.type === 'phone' || m.type === 'stairs' || m.type === 'menu' || m.type === 'dance')),
+      ...this.menuVals(), ...this.danceVals(), ...this.swipeVals(),
+      obOn: obstacle.on, obL: obstacle.l, obT: obstacle.t, obZ: obstacle.z, obBolsa: obstacle.kind === 'bolsa', obCharco: obstacle.kind === 'charco', obCable: obstacle.kind === 'cable',
+      escOn: !!(m && (m.type === 'trace' || m.type === 'bag' || m.type === 'phone' || m.type === 'stairs' || m.type === 'menu' || m.type === 'dance' || m.type === 'swipe')),
       timerColor: left > 240 ? '#e6dfc0' : left > 0 ? '#e8b33a' : '#e05a4a',
       clock, phoneTime,
       clockCls: !ended && (g.ff > 0 || (left < 120 && left > -30)) ? 'beat' : (g.lostT > 0 ? 'shk' : ''),

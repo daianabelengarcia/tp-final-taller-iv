@@ -18,9 +18,9 @@ La estación se ve en baja resolución, como los carteles de LED del subte. Lo �
 
 - Flechas o clic para caminar.
 - Quedate quieto cerca de alguien (o dejá el cursor encima) para mirarlo.
-- M abre la mochila y B la billetera (también con los botones de abajo a la izquierda). Arrastrá lo que necesites hasta la persona; con teclado, flechas para elegir, espacio para tomar, flechas para mover y espacio para soltar.
+- M abre la mochila y B la billetera (también con los botones de abajo a la izquierda). Dar es siempre el mismo gesto: arrastrá lo que necesites hasta la persona y soltalo. Con teclado: flechas para elegir, espacio para tomar, flechas para mover y espacio para soltar. La SUBE se apoya en el lector.
 - Espacio o clic para hablarle a alguien o pedirle que se sume.
-- En la máquina de café, el kiosco, el puesto de medias y el intercomunicador: flechas o clic para elegir, espacio para confirmar y pagar. Si te chocan con el café en la mano, se vuelca.
+- En la máquina de café, el kiosco, el puesto de medias y el intercomunicador: flechas o clic para elegir, espacio para confirmar y pagar. Si te chocan con el café en la mano se derrama, y al tercer golpe se vuelca.
 - Con el artista, apretá la flecha de cada paso cuando llega a la línea.
 - Si alguien tropieza, espacio cerca para ayudarlo a levantarse (no cuesta tiempo).
 - En el plano, elegí el destino y seguí el camino con el mouse o con las flechas.
